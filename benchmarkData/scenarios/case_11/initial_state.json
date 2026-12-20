@@ -1,0 +1,14 @@
+{
+  "entities": {
+    "Hero1": {"entityType":"player","inventory":{"Potion1":{"description":"A standard Potion1"}},"entityName":"Hero1"},
+    "Hero2": {"entityType":"player","inventory":{"Gold2":{"description":"A standard Gold2"}},"entityName":"Hero2"},
+    "Hero3": {"entityType":"player","inventory":{"Shield3":{"description":"A standard Shield3"}},"entityName":"Hero3"},
+    "Hero4": {"entityType":"player","inventory":{"Potion4":{"description":"A standard Potion4"}},"entityName":"Hero4"},
+    "Hero5": {"entityType":"player","inventory":{"Gem5":{"description":"A standard Gem5"}},"entityName":"Hero5"},
+    "Hero6": {"entityType":"player","inventory":{"Sword6":{"description":"A standard Sword6"}},"entityName":"Hero6"},
+    "Hero7": {"entityType":"player","inventory":{"Potion7":{"description":"A standard Potion7"}},"entityName":"Hero7"},
+    "Hero8": {"entityType":"player","inventory":{"Shield8":{"description":"A standard Shield8"}},"entityName":"Hero8"},
+    "Hero9": {"entityType":"player","inventory":{"Gold9":{"description":"A standard Gold9"}},"entityName":"Hero9"},
+    "Hero10": {"entityType":"player","inventory":{"Potion10":{"description":"A standard Potion10"}},"entityName":"Hero10"}
+  }
+}

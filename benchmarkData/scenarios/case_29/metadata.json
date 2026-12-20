@@ -1,0 +1,8 @@
+{
+  "id": "case_29",
+  "aiGenerated": true,
+  "complexity": "medium",
+  "goal": "Atomic rejection of a six-transfer chain across nine entities when one mid-chain handoff requests an unowned item",
+  "expectedActionResult": "failure",
+  "operationCount": 12
+}

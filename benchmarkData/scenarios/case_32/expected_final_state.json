@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "Alden": {
+      "entityType": "player",
+      "inventory": {
+        "Vault Pass": {
+          "description": "A stamped brass pass for the inner vault",
+          "type": "access token",
+          "tags": ["official","restricted"],
+          "properties": {"clearance":"inner vault","issued_by":"fortress clerk"},
+          "origin": "Fortress records office"
+        }
+      },
+      "location": "Records room",
+      "flags": {"party_leader":true},
+      "entityName": "Alden"
+    },
+    "Briar": {
+      "entityType": "player",
+      "inventory": {
+        "Torch": {
+          "description": "A wax-coated torch",
+          "quantity": 3,
+          "type": "light source",
+          "tags": ["fire","portable"],
+          "properties": {"burn_time_minutes":45},
+          "consumable": true,
+          "origin": "Gatehouse supply chest"
+        }
+      },
+      "entityName": "Briar"
+    },
+    "Corin": {
+      "entityType": "player",
+      "inventory": {
+        "Rations": {
+          "description": "A bundle of trail rations",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["travel","provisions"],
+          "properties": {"servings":4},
+          "consumable": true,
+          "origin": "Roadside provisions stall"
+        }
+      },
+      "entityName": "Corin"
+    },
+    "Della": {
+      "entityType": "player",
+      "inventory": {
+        "Rope": {
+          "description": "A sturdy hemp rope",
+          "quantity": 1,
+          "type": "utility",
+          "tags": ["climbing","hemp"],
+          "properties": {"length_feet":50},
+          "origin": "Quartermaster store"
+        }
+      },
+      "entityName": "Della"
+    },
+    "Eamon": {
+      "entityType": "player",
+      "inventory": {
+        "Lantern": {
+          "description": "A hooded brass lantern",
+          "type": "light source",
+          "tags": ["metal","portable"],
+          "properties": {"fuel":"oil","wind_protected":true},
+          "equipped": true,
+          "origin": "Old fortress armory"
+        }
+      },
+      "entityName": "Eamon"
+    },
+    "Fara": {
+      "entityType": "player",
+      "inventory": {
+        "Compass": {
+          "description": "A reliable brass compass",
+          "type": "navigation",
+          "tags": ["direction","metal"],
+          "properties": {"needle":"magnetic","case":"brass"},
+          "equipped": true,
+          "origin": "Surveyor's kit"
+        }
+      },
+      "entityName": "Fara"
+    },
+    "Garrick": {
+      "entityType": "player",
+      "inventory": {
+        "Map Case": {
+          "description": "A leather map case",
+          "type": "container",
+          "tags": ["leather","maps"],
+          "properties": {"capacity":"small"},
+          "origin": "Traveling cartographer"
+        }
+      },
+      "entityName": "Garrick"
+    },
+    "Hester": {
+      "entityType": "player",
+      "inventory": {
+        "Canteen": {
+          "description": "A full steel canteen",
+          "quantity": 2,
+          "type": "container",
+          "tags": ["water","metal"],
+          "properties": {"capacity_liters":1},
+          "origin": "Expedition outfitter"
+        }
+      },
+      "location": "East corridor",
+      "entityName": "Hester"
+    },
+    "Ilan": {
+      "entityType": "player",
+      "inventory": {
+        "Cloak": {
+          "description": "A weatherproof travel cloak",
+          "type": "clothing",
+          "tags": ["rainproof","travel"],
+          "properties": {"color":"charcoal","fastening":"silver clasp"},
+          "equipped": true,
+          "origin": "Northern tailor"
+        }
+      },
+      "flags": {"on_watch":true},
+      "entityName": "Ilan"
+    },
+    "Jora": {
+      "entityType": "player",
+      "inventory": {
+        "Chalk": {
+          "description": "A small piece of white chalk",
+          "quantity": 5,
+          "type": "writing tool",
+          "tags": ["marking","fragile"],
+          "properties": {"color":"white"},
+          "consumable": true,
+          "origin": "Gatehouse desk"
+        }
+      },
+      "entityName": "Jora"
+    },
+    "Kellan": {
+      "entityType": "player",
+      "inventory": {
+        "Hammer": {
+          "description": "A compact iron hammer",
+          "type": "tool",
+          "tags": ["iron","repair"],
+          "properties": {"head_weight":"one pound"},
+          "equipped": true,
+          "origin": "Blacksmith's bench"
+        }
+      },
+      "entityName": "Kellan"
+    },
+    "Liora": {
+      "entityType": "player",
+      "inventory": {
+        "Oil Flask": {
+          "description": "A stoppered flask of lamp oil",
+          "quantity": 2,
+          "type": "fuel",
+          "tags": ["flammable","lamp fuel"],
+          "properties": {"volume":"half pint"},
+          "consumable": true,
+          "origin": "Fortress kitchen stores"
+        }
+      },
+      "entityName": "Liora"
+    },
+    "Marek": {
+      "entityType": "player",
+      "inventory": {
+        "Bandages": {
+          "description": "A clean roll of bandages",
+          "quantity": 2,
+          "type": "medical",
+          "tags": ["healing","cloth"],
+          "properties": {"sterile":true},
+          "consumable": true,
+          "origin": "Field medic's kit"
+        }
+      },
+      "entityName": "Marek"
+    },
+    "Nessa": {
+      "entityType": "player",
+      "inventory": {
+        "Bell": {
+          "description": "A small silver bell",
+          "type": "signal",
+          "tags": ["silver","audible"],
+          "properties": {"tone":"high"},
+          "origin": "Temple donation box"
+        }
+      },
+      "entityName": "Nessa"
+    },
+    "Orin": {
+      "entityType": "player",
+      "inventory": {
+        "Notebook": {
+          "description": "A blank leather notebook",
+          "quantity": 1,
+          "type": "writing tool",
+          "tags": ["paper","records"],
+          "properties": {"pages":40},
+          "origin": "Records room desk"
+        }
+      },
+      "entityName": "Orin"
+    },
+    "Petra": {
+      "entityType": "player",
+      "inventory": {
+        "Gloves": {
+          "description": "A pair of work gloves",
+          "quantity": 1,
+          "type": "clothing",
+          "tags": ["leather","workwear"],
+          "properties": {"insulated":true},
+          "equipped": true,
+          "origin": "Expedition outfitter"
+        }
+      },
+      "entityName": "Petra"
+    }
+  }
+}

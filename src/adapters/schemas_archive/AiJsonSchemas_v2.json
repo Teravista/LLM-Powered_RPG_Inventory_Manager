@@ -1,0 +1,65 @@
+{
+  "jsonResponseSchemaVersion": 2,
+  "storageStateSchemaSource": "StorageStateSchema.json",
+  "name": "storage_state",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "entities": {
+        "type": "array",
+        "description": "Complete final set of tracked players and NPCs.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "description": "Storage-generated stable entity identity."
+            },
+            "entityName": {
+              "type": "string",
+              "description": "Display name of this entity; distinct from entityId."
+            },
+            "entityType": {
+              "type": "string",
+              "enum": [
+                "player",
+                "npc"
+              ]
+            },
+            "inventory": {
+              "type": "array",
+              "description": "Complete final inventory for this entity.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "itemName": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "itemName",
+                  "description"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "entityId",
+            "entityName",
+            "entityType",
+            "inventory"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "entities"
+    ],
+    "additionalProperties": false
+  }
+}

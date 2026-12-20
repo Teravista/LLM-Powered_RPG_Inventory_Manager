@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "Garrick": {
+      "entityType": "npc",
+      "inventory": {
+        "Coil of Rope": {"description":"A long coil of hemp rope"},
+        "Waterskin": {"description":"A leather pouch for carrying water"}
+      },
+      "entityName": "Garrick"
+    },
+    "Elyra": {
+      "entityType": "player",
+      "inventory": {"Iron Torch":{"description":"A pitch-soaked torch ready to be lit"}},
+      "entityName": "Elyra"
+    },
+    "Dain": {
+      "entityType": "player",
+      "inventory": {
+        "Leather Map Case": {"description":"A weathered case for protecting maps"},
+        "Torn Cloak": {"description":"A cloak torn along one seam"}
+      },
+      "entityName": "Dain"
+    },
+    "Sella": {
+      "entityType": "player",
+      "inventory": {"Bronze Compass":{"description":"A tarnished compass that still points true"}},
+      "entityName": "Sella"
+    },
+    "Old Rurik": {
+      "entityType": "npc",
+      "inventory": {"Fishing Net":{"description":"A tangled net used for catching fish"}},
+      "entityName": "Old Rurik"
+    },
+    "Pell": {"entityType":"player","inventory":{},"entityName":"Pell"}
+  }
+}

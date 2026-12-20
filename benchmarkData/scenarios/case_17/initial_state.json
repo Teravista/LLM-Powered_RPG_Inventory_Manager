@@ -1,0 +1,20 @@
+{
+  "entities": {
+    "Sylas": {
+      "entityType": "player",
+      "inventory": {"Iron Arrows":{"description":"A bundle of iron-tipped arrows","quantity":12}},
+      "entityName": "Sylas"
+    },
+    "Branwen": {
+      "entityType": "player",
+      "inventory": {"Spare Bowstring":{"description":"A tightly wound spare bowstring"}},
+      "entityName": "Branwen"
+    },
+    "Tamsin": {"entityType":"player","inventory":{"Whetstone":{"description":"A small sharpening stone"}},"entityName":"Tamsin"},
+    "Old Gorm": {
+      "entityType": "npc",
+      "inventory": {"Walking Cane":{"description":"A sturdy cane he leans on constantly"}},
+      "entityName": "Old Gorm"
+    }
+  }
+}

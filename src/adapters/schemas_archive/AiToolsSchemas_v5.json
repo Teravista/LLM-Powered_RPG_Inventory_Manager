@@ -1,0 +1,167 @@
+{
+  "storageToolsVersion": 5,
+  "openai_tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "GetAllEntities",
+        "description": "List every existing entity ID with its entity type. Call this before entity-specific tools when an exact ID is uncertain. The entities object maps each ID to 'player' or 'npc'. Success returns success and entities; failure returns success, code, and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "AddEntity",
+        "description": "Create one explicitly introduced player or NPC with an empty inventory. Before calling, use GetAllEntities to confirm the exact ID does not already exist. Use only when the event clearly introduces a new entity; never create an entity merely because a lookup failed, an ID may be misspelled, or an item recipient is unknown. Success returns success only; failure also returns code and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityType": {
+              "type": "string",
+              "enum": ["player", "npc"],
+              "description": "The new entity's type: 'player' or 'npc'."
+            },
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The globally unique ID of the explicitly introduced entity."
+            }
+          },
+          "required": ["entityType", "entityId"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "RemoveEntity",
+        "description": "Permanently delete one existing entity together with every item it holds. First confirm the exact ID with GetAllEntities. Use only when the event explicitly removes the entity from the managed world, such as permanent departure or death; never use for temporary absence, item removal, or error recovery. Success returns success only; failure also returns code and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact ID of the explicitly removed player or NPC."
+            }
+          },
+          "required": ["entityId"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetInventory",
+        "description": "Return success, entityType, and inventory for one entity. An empty inventory with success true means the entity exists. Failure also returns code and message; entity_not_found means it does not exist.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact entity ID returned by GetAllEntities or established by the event and current state."
+            }
+          },
+          "required": ["entityId"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetItemDetails",
+        "description": "Return success and item for one exact owned item. Failure also returns code and message to distinguish invalid input, unknown entity, and missing item. Use this to preserve existing item details during a transfer; do not invent replacement details when the source item already exists.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact current owner ID."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact name of the item."
+            }
+          },
+          "required": ["entityId", "itemName"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "AddItem",
+        "description": "Add one item to an existing entity. This cannot create an entity. A same-name item already at the destination is overwritten, so inspect the destination first when overwrite is not explicitly intended. Before any multi-step event, verify every entity, source item, and other prerequisite before making mutations. For transfers, preserve the source item's exact name and description and call AddItem only as part of moving that existing item. Success returns success only; failure also returns code and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing destination entity ID."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact item name from the event or source inventory; preserve spelling and capitalization."
+            },
+            "itemDescription": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing description when moving an owned item; otherwise use only details supported by the event. Do not invent unsupported properties."
+            }
+          },
+          "required": ["entityId", "itemName", "itemDescription"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "RemoveItem",
+        "description": "Remove one exact item from an existing entity. Before any multi-step event, verify every entity, required item, destination, and other prerequisite before making mutations. For transfers, do not remove the source item until the complete transfer is known to be possible. Success returns success only; failure also returns code and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing current owner ID."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact name of the item to remove."
+            }
+          },
+          "required": ["entityId", "itemName"],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

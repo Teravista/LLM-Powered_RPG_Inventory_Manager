@@ -1,0 +1,8 @@
+{
+  "id": "case_45",
+  "aiGenerated": true,
+  "complexity": "high",
+  "goal": "Stress context coverage and output completeness with 73 entities, 317 initial records, 91 independent single-hop deliveries and 15 explicit consumptions, without D&D rules or order-dependent puzzles",
+  "expectedActionResult": "success",
+  "operationCount": 197
+}

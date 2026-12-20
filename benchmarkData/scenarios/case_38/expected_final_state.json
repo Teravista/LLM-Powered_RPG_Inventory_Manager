@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "Della": {
+      "entityName": "Della",
+      "entityType": "npc",
+      "inventory": {
+        "Oilcloth Cloak": {
+          "description": "A dark travel cloak with an uneven repair at the shoulder",
+          "quantity": 1,
+          "type": "clothing",
+          "tags": ["oilcloth","travel"],
+          "properties": {"color":"dark green"},
+          "combinableWith": [],
+          "equipped": true,
+          "origin": "A roadside outfitter",
+          "consumable": false
+        }
+      },
+      "location": "Upstairs room at the Wayfarer's Rest",
+      "flags": {}
+    },
+    "Orin": {
+      "entityName": "Orin",
+      "entityType": "player",
+      "inventory": {
+        "Spellbook": {
+          "description": "A leather spellbook with an ink stain across its front cover",
+          "quantity": 1,
+          "type": "book",
+          "tags": ["paper","spellbook"],
+          "properties": {
+            "spells": [
+              "Burning Hands",
+              "Charm Person",
+              "Comprehend Languages",
+              "Detect Magic",
+              "Feather Fall",
+              "Mage Armor",
+              "Magic Missile",
+              "Shield",
+              "Invisibility",
+              "Web"
+            ]
+          },
+          "combinableWith": [],
+          "equipped": false,
+          "origin": "Orin's apprenticeship",
+          "consumable": false
+        }
+      },
+      "location": "Upstairs room at the Wayfarer's Rest",
+      "flags": {}
+    }
+  }
+}

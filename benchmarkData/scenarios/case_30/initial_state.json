@@ -1,0 +1,27 @@
+{
+  "entities": {
+    "Asha": {
+      "entityType": "player",
+      "inventory": {
+        "Potion of Healing": {"description":"A stoppered glass vial filled with a red restorative draught","quantity":2,"consumable":true}
+      },
+      "entityName": "Asha"
+    },
+    "Brann": {"entityType":"player","inventory":{"Rope":{"description":"A fifty-foot coil of hemp rope"}},"entityName":"Brann"},
+    "Cerys": {
+      "entityType": "player",
+      "inventory": {"Hooded Lantern":{"description":"A brass lantern with shuttered sides"}},
+      "entityName": "Cerys"
+    },
+    "Daro": {
+      "entityType": "player",
+      "inventory": {"Rations":{"description":"Wrapped portions of dried trail food","quantity":3,"consumable":true}},
+      "entityName": "Daro"
+    },
+    "Elian": {
+      "entityType": "player",
+      "inventory": {"Archive Key":{"description":"A long iron key tagged with faded blue thread"}},
+      "entityName": "Elian"
+    }
+  }
+}

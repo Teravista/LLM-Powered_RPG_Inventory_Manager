@@ -1,0 +1,6 @@
+{
+  "entities": {
+    "Eldred": {"entityType":"player","inventory":{"Iron Sword":{"description":"A basic longsword"}},"entityName":"Eldred"},
+    "Bob the Merchant": {"entityType":"npc","inventory":{},"entityName":"Bob the Merchant"}
+  }
+}

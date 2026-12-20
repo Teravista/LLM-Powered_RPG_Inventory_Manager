@@ -1,0 +1,376 @@
+{
+  "run": {
+    "model": "Cloud_GPT_6_1_Terra",
+    "mode": "tools",
+    "status": "completed",
+    "selected_cases": 1,
+    "rate_limiting": false,
+    "started_at": "2026-12-03T00:29:07+01:00",
+    "duration_seconds": 29.35,
+    "pass_rate_rules": {
+      "pass_rate_percent": "passed / cases * 100",
+      "pass_rate_excluding_provider_failures_percent": "passed / cases_excluding_provider_failures * 100",
+      "provider_failure_categories": [
+        "provider_timeout",
+        "provider_connection",
+        "provider_rate_limit",
+        "provider_unavailable"
+      ],
+      "zero_denominator": "null",
+      "skipped_cases": "excluded",
+      "unresolved_cases": "excluded"
+    },
+    "interface_versions": {
+      "general_prompts": 25,
+      "storage_tools": 10,
+      "json_response_schema": 3,
+      "dnd_tools_enabled": true,
+      "dnd_tools": 1
+    }
+  },
+  "totals": {
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "server_issues": 0,
+    "configuration_errors": 0,
+    "crashed": 0,
+    "pass_rate_percent": 100.0,
+    "cases_excluding_provider_failures": 1,
+    "pass_rate_excluding_provider_failures_percent": 100.0,
+    "average_scores": {
+      "ignoring_descriptions": {
+        "placement_accuracy_percent": 100.0,
+        "transition_accuracy_percent": 100.0
+      },
+      "including_descriptions": {
+        "placement_accuracy_percent": 100.0,
+        "transition_accuracy_percent": 100.0
+      }
+    },
+    "aiGenerated": 0,
+    "human_authored": 1,
+    "unknown_provenance": 0,
+    "model_iterations": 8,
+    "model_requests": 8,
+    "tool_calls": 16,
+    "empty_model_responses": 0,
+    "model_terminations": {
+      "model_completed": 1
+    },
+    "rate_limit_wait_seconds": 0.0,
+    "rate_limit_wait_breakdown": {
+      "local_limiter": 0.0,
+      "provider_429": 0.0,
+      "inter_case": 0.0
+    },
+    "token_usage": {
+      "input": 45028,
+      "output": 1447,
+      "cache_hit": 31684
+    },
+    "comparison_pricing_usd_per_million_tokens": {
+      "input": 1.0,
+      "output": 5.0,
+      "cache_hit": 0.05
+    },
+    "comparison_cost_usd": 0.022163
+  },
+  "cases": [
+    {
+      "caseId": "case_31",
+      "goal": "Duplicate item-name collision across eight entities resolved through owner, marking, and handoff order without cross-entity confusion",
+      "aiGenerated": false,
+      "complexity": "medium",
+      "expectedActionResult": "success",
+      "operationCount": 12,
+      "result": "PASS",
+      "duration_seconds": 29.35,
+      "metrics": {
+        "ignoring_descriptions": {
+          "placement_accuracy_percent": 100.0,
+          "transition_accuracy_percent": 100.0,
+          "transition_correct": true,
+          "expected_changed_positions": 8,
+          "actual_changed_positions": 8,
+          "correctly_placed_items": 12,
+          "misplaced_items": [],
+          "missing_items": [],
+          "extra_items": [],
+          "item_state_mismatches": [],
+          "missing_entities": [],
+          "extra_entities": [],
+          "entityType_mismatches": []
+        },
+        "including_descriptions": {
+          "placement_accuracy_percent": 100.0,
+          "transition_accuracy_percent": 100.0,
+          "transition_correct": true,
+          "expected_changed_positions": 8,
+          "actual_changed_positions": 8,
+          "correctly_placed_items": 12,
+          "misplaced_items": [],
+          "missing_items": [],
+          "extra_items": [],
+          "item_state_mismatches": [],
+          "missing_entities": [],
+          "extra_entities": [],
+          "entityType_mismatches": []
+        }
+      },
+      "counts": {
+        "initial": {
+          "entities": 8,
+          "players": 8,
+          "NPCs": 0,
+          "items": 12
+        },
+        "expected": {
+          "entities": 8,
+          "players": 8,
+          "NPCs": 0,
+          "items": 12
+        },
+        "final": {
+          "entities": 8,
+          "players": 8,
+          "NPCs": 0,
+          "items": 12
+        }
+      },
+      "execution": {
+        "iterations": 8,
+        "model_requests": 8,
+        "tool_calls": 16,
+        "empty_responses": 0,
+        "rate_limit_retries": 0,
+        "rate_limit_wait_seconds": 0.0,
+        "termination": "model_completed",
+        "responses": [
+          {
+            "iteration": 1,
+            "duration_seconds": 3.21,
+            "tool_calls": 1,
+            "empty_response": false,
+            "model": "gpt-6.1-terra",
+            "created": 1796254149.0,
+            "finish_reason": "tool_calls",
+            "refusal": null,
+            "usage": {
+              "prompt_tokens": 3317,
+              "completion_tokens": 15,
+              "total_tokens": 3332,
+              "prompt_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 3314,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "phase": "inspect",
+            "tool_batch_rolled_back": false
+          },
+          {
+            "iteration": 2,
+            "duration_seconds": 5.03,
+            "tool_calls": 8,
+            "empty_response": false,
+            "model": "gpt-6.1-terra",
+            "created": 1796254150.0,
+            "finish_reason": "tool_calls",
+            "refusal": null,
+            "usage": {
+              "prompt_tokens": 3765,
+              "completion_tokens": 332,
+              "total_tokens": 4097,
+              "prompt_tokens_details": {
+                "cache_write_tokens": 448,
+                "cached_tokens": 3314,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 448
+                }
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "phase": "inspect",
+            "tool_batch_rolled_back": false
+          },
+          {
+            "iteration": 3,
+            "duration_seconds": 3.48,
+            "tool_calls": 0,
+            "empty_response": false,
+            "model": "gpt-6.1-terra",
+            "created": 1796254155.0,
+            "finish_reason": "stop",
+            "refusal": null,
+            "usage": {
+              "prompt_tokens": 5182,
+              "completion_tokens": 230,
+              "total_tokens": 5412,
+              "prompt_tokens_details": {
+                "cache_write_tokens": 1417,
+                "cached_tokens": 3762,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 1417
+                }
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "phase": "inspect"
+          },
+          {
+            "iteration": 4,
+            "duration_seconds": 6.54,
+            "tool_calls": 0,
+            "empty_response": false,
+            "model": "gpt-6.1-terra",
+            "created": 1796254160.0,
+            "finish_reason": "stop",
+            "refusal": null,
+            "usage": {
+              "prompt_tokens": 7525,
+              "completion_tokens": 320,
+              "total_tokens": 7845,
+              "prompt_tokens_details": {
+                "cache_write_tokens": 4666,
+                "cached_tokens": 2856,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 4666
+                }
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "phase": "plan"
+          },
+          {
+            "iteration": 5,
+            "duration_seconds": 1.28,
+            "tool_calls": 0,
+            "empty_response": false,
+            "model": "gpt-6.1-terra",
+            "created": 1796254166.0,
+            "finish_reason": "stop",
+            "refusal": null,
+            "usage": {
+              "prompt_tokens": 6659,
+              "completion_tokens": 7,
+              "total_tokens": 6666,
+              "prompt_tokens_details": {
+                "cache_write_tokens": 4968,
+                "cached_tokens": 1688,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 4968
+                }
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "phase": "audit_1"
+          },
+          {
+            "iteration": 6,
+            "duration_seconds": 1.25,
+            "tool_calls": 1,
+            "empty_response": false,
+            "model": "gpt-6.1-terra",
+            "created": 1796254167.0,
+            "finish_reason": "tool_calls",
+            "refusal": null,
+            "usage": {
+              "prompt_tokens": 5707,
+              "completion_tokens": 15,
+              "total_tokens": 5722,
+              "prompt_tokens_details": {
+                "cache_write_tokens": 779,
+                "cached_tokens": 4925,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 779
+                }
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "phase": "execute",
+            "tool_batch_rolled_back": false
+          },
+          {
+            "iteration": 7,
+            "duration_seconds": 6.55,
+            "tool_calls": 6,
+            "empty_response": false,
+            "model": "gpt-6.1-terra",
+            "created": 1796254168.0,
+            "finish_reason": "tool_calls",
+            "refusal": null,
+            "usage": {
+              "prompt_tokens": 6124,
+              "completion_tokens": 508,
+              "total_tokens": 6632,
+              "prompt_tokens_details": {
+                "cache_write_tokens": 417,
+                "cached_tokens": 5704,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 417
+                }
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "phase": "execute",
+            "tool_batch_rolled_back": false
+          },
+          {
+            "iteration": 8,
+            "duration_seconds": 1.92,
+            "tool_calls": 0,
+            "empty_response": false,
+            "model": "gpt-6.1-terra",
+            "created": 1796254175.0,
+            "finish_reason": "stop",
+            "refusal": null,
+            "usage": {
+              "prompt_tokens": 6749,
+              "completion_tokens": 20,
+              "total_tokens": 6769,
+              "prompt_tokens_details": {
+                "cache_write_tokens": 625,
+                "cached_tokens": 6121,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 625
+                }
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "phase": "execute"
+          }
+        ],
+        "tool_batches_rolled_back": 0,
+        "staged_state_committed": true
+      }
+    }
+  ]
+}

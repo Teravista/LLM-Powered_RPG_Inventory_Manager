@@ -1,0 +1,19 @@
+{
+  "entities": {
+    "Roderick": {
+      "entityType": "player",
+      "inventory": {"Healing Potion":{"description":"Restores a small amount of health","quantity":5}},
+      "entityName": "Roderick"
+    },
+    "Wren": {"entityType":"player","inventory":{},"entityName":"Wren"},
+    "Yara": {"entityType":"player","inventory":{"Fishing Rod":{"description":"A slender bamboo fishing rod"}},"entityName":"Yara"},
+    "Corin": {
+      "entityType": "player",
+      "inventory": {"Iron Skillet":{"description":"A heavy iron skillet for cooking"}},
+      "entityName": "Corin"
+    },
+    "Old Fenwick": {"entityType":"npc","inventory":{"Pipe":{"description":"A well-worn wooden smoking pipe"}},"entityName":"Old Fenwick"},
+    "Bettina": {"entityType":"npc","inventory":{"Ball of Yarn":{"description":"A ball of soft grey yarn"}},"entityName":"Bettina"},
+    "Pip": {"entityType":"npc","inventory":{"Wooden Whistle":{"description":"A small carved wooden whistle"}},"entityName":"Pip"}
+  }
+}

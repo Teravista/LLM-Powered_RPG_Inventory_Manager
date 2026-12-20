@@ -1,0 +1,8 @@
+{
+  "id": "case_26",
+  "aiGenerated": true,
+  "complexity": "low",
+  "goal": "GetInventory: query an entity's full inventory by ID",
+  "expectedActionResult": "success",
+  "operationCount": 6
+}

@@ -1,0 +1,4075 @@
+{
+  "entities": {
+    "Asha": {
+      "entityName": "Asha",
+      "entityType": "player",
+      "location": "Brambleford",
+      "flags": {"role":"caravan scout","festivalVolunteer":true},
+      "inventory": {
+        "Amber Cloth Bundle": {
+          "description": "A closed amber cloth bundle assigned to the festival, containing folded tablecloths",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Amber Cloth Bundle","closed":true,"contentsSummary":"folded tablecloths"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Asha at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Asha"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Comb": {
+          "description": "A familiar comb marked with Asha's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Asha","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Asha",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Asha","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Ribbon Scrap": {
+          "description": "A personal ribbon scrap belonging to Asha",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Asha","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Feather": {
+          "description": "A personal feather belonging to Asha",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Asha","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Brann": {
+      "entityName": "Brann",
+      "entityType": "player",
+      "location": "Brambleford",
+      "flags": {"role":"caravan guard","festivalVolunteer":true},
+      "inventory": {
+        "Blue Cloth Bundle": {
+          "description": "A closed blue cloth bundle assigned to the festival, containing painted wooden signs",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Blue Cloth Bundle","closed":true,"contentsSummary":"painted wooden signs"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Brann at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Brann"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tin Cup": {
+          "description": "A familiar tin cup marked with Brann's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Brann","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Cerys": {
+      "entityName": "Cerys",
+      "entityType": "player",
+      "location": "Brambleford",
+      "flags": {"role":"caravan navigator","festivalVolunteer":true},
+      "inventory": {
+        "Copper Cloth Bundle": {
+          "description": "A closed copper cloth bundle assigned to the festival, containing unlit decorative lanterns",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Copper Cloth Bundle","closed":true,"contentsSummary":"unlit decorative lanterns"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Cerys at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Cerys"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Scarf": {
+          "description": "A familiar scarf marked with Cerys's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Cerys","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Sewing Thread": {
+          "description": "A personal sewing thread belonging to Cerys",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Cerys","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Daro": {
+      "entityName": "Daro",
+      "entityType": "player",
+      "location": "Brambleford",
+      "flags": {"role":"caravan courier","festivalVolunteer":true},
+      "inventory": {
+        "Crimson Cloth Bundle": {
+          "description": "A closed crimson cloth bundle assigned to the festival, containing spools of ribbon",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Crimson Cloth Bundle","closed":true,"contentsSummary":"spools of ribbon"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Daro at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Daro"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pocket Notebook": {
+          "description": "A familiar pocket notebook marked with Daro's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Daro","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Spare Buckle": {
+          "description": "A personal spare buckle belonging to Daro",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Daro","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Elian": {
+      "entityName": "Elian",
+      "entityType": "player",
+      "location": "Brambleford",
+      "flags": {"role":"caravan bookkeeper","festivalVolunteer":true},
+      "inventory": {
+        "Emerald Cloth Bundle": {
+          "description": "A closed emerald cloth bundle assigned to the festival, containing bundles of napkins",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Emerald Cloth Bundle","closed":true,"contentsSummary":"bundles of napkins"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Elian at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Elian"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Bone Dice": {
+          "description": "A familiar bone dice marked with Elian's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Elian","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Olive Wicker Hamper": {
+          "description": "A closed olive wicker hamper containing small wooden cups",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Olive Wicker Hamper","closed":true,"contentsSummary":"small wooden cups"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Elian at start"
+        }
+      }
+    },
+    "Fara": {
+      "entityName": "Fara",
+      "entityType": "player",
+      "location": "Brambleford",
+      "flags": {"role":"caravan cook","festivalVolunteer":true},
+      "inventory": {
+        "Gold Cloth Bundle": {
+          "description": "A closed gold cloth bundle assigned to the festival, containing spare apron ties",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Gold Cloth Bundle","closed":true,"contentsSummary":"spare apron ties"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Fara at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 5,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Fara"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Needle Case": {
+          "description": "A familiar needle case marked with Fara's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Fara","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Brass Button": {
+          "description": "A personal brass button belonging to Fara",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Fara","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Fara",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Fara","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tea Strainer": {
+          "description": "A personal tea strainer belonging to Fara",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Fara","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Garrick": {
+      "entityName": "Garrick",
+      "entityType": "player",
+      "location": "Brambleford",
+      "flags": {"role":"caravan driver","festivalVolunteer":true},
+      "inventory": {
+        "Gray Cloth Bundle": {
+          "description": "A closed gray cloth bundle assigned to the festival, containing small wooden cups",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Gray Cloth Bundle","closed":true,"contentsSummary":"small wooden cups"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Garrick at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 7,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Garrick"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Token": {
+          "description": "A familiar wooden token marked with Garrick's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Garrick","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Hesta": {
+      "entityName": "Hesta",
+      "entityType": "player",
+      "location": "Brambleford",
+      "flags": {"role":"caravan lookout","festivalVolunteer":true},
+      "inventory": {
+        "Indigo Cloth Bundle": {
+          "description": "A closed indigo cloth bundle assigned to the festival, containing paper place cards",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Indigo Cloth Bundle","closed":true,"contentsSummary":"paper place cards"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Hesta at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 5,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Hesta"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Handkerchief": {
+          "description": "A familiar handkerchief marked with Hesta's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Hesta","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tea Strainer": {
+          "description": "A personal tea strainer belonging to Hesta",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Hesta","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Feather": {
+          "description": "A personal feather belonging to Hesta",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Hesta","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Spare Buckle": {
+          "description": "A personal spare buckle belonging to Hesta",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Hesta","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Hesta",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Hesta","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Ribbon Scrap": {
+          "description": "A personal ribbon scrap belonging to Hesta",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Hesta","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Iven": {
+      "entityName": "Iven",
+      "entityType": "player",
+      "location": "Brambleford",
+      "flags": {"role":"caravan medic","festivalVolunteer":true},
+      "inventory": {
+        "Ivory Cloth Bundle": {
+          "description": "A closed ivory cloth bundle assigned to the festival, containing plain candle holders",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Ivory Cloth Bundle","closed":true,"contentsSummary":"plain candle holders"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Iven at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Iven"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Boot Brush": {
+          "description": "A familiar boot brush marked with Iven's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Iven","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Teal Canvas Parcel": {
+          "description": "A closed teal canvas parcel containing bundles of napkins",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Teal Canvas Parcel","closed":true,"contentsSummary":"bundles of napkins"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Iven at start"
+        },
+        "Tea Strainer": {
+          "description": "A personal tea strainer belonging to Iven",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Iven","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Jora": {
+      "entityName": "Jora",
+      "entityType": "player",
+      "location": "Brambleford",
+      "flags": {"role":"caravan porter","festivalVolunteer":true},
+      "inventory": {
+        "Lilac Cloth Bundle": {
+          "description": "A closed lilac cloth bundle assigned to the festival, containing festival bunting",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Lilac Cloth Bundle","closed":true,"contentsSummary":"festival bunting"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Jora at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 7,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Jora"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Small Mirror": {
+          "description": "A familiar small mirror marked with Jora's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Jora","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Saffron Canvas Parcel": {
+          "description": "A closed saffron canvas parcel containing painted wooden signs",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Saffron Canvas Parcel","closed":true,"contentsSummary":"painted wooden signs"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Jora at start"
+        },
+        "Sewing Thread": {
+          "description": "A personal sewing thread belonging to Jora",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Jora","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Spare Buckle": {
+          "description": "A personal spare buckle belonging to Jora",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Jora","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Kellan": {
+      "entityName": "Kellan",
+      "entityType": "player",
+      "location": "Brambleford",
+      "flags": {"role":"caravan guide","festivalVolunteer":true},
+      "inventory": {
+        "Maroon Cloth Bundle": {
+          "description": "A closed maroon cloth bundle assigned to the festival, containing cloth pennants",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Maroon Cloth Bundle","closed":true,"contentsSummary":"cloth pennants"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Kellan at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Kellan"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Shell Pendant": {
+          "description": "A familiar shell pendant marked with Kellan's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Kellan","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Ivory Wicker Hamper": {
+          "description": "A closed ivory wicker hamper containing unlit decorative lanterns",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Ivory Wicker Hamper","closed":true,"contentsSummary":"unlit decorative lanterns"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Kellan at start"
+        },
+        "Folded Receipt": {
+          "description": "A personal folded receipt belonging to Kellan",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Kellan","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Lysa": {
+      "entityName": "Lysa",
+      "entityType": "player",
+      "location": "Brambleford",
+      "flags": {"role":"caravan negotiator","festivalVolunteer":true},
+      "inventory": {
+        "Ochre Cloth Bundle": {
+          "description": "A closed ochre cloth bundle assigned to the festival, containing spare serving spoons",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Ochre Cloth Bundle","closed":true,"contentsSummary":"spare serving spoons"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Lysa at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Lysa"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Leather Bookmark": {
+          "description": "A familiar leather bookmark marked with Lysa's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Lysa","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Marek": {
+      "entityName": "Marek",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"baker","festivalVolunteer":true},
+      "inventory": {
+        "Olive Cloth Bundle": {
+          "description": "A closed olive cloth bundle assigned to the festival, containing folded tablecloths",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Olive Cloth Bundle","closed":true,"contentsSummary":"folded tablecloths"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Marek at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Marek"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Comb": {
+          "description": "A familiar comb marked with Marek's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Marek","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Folded Receipt": {
+          "description": "A personal folded receipt belonging to Marek",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Marek","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Twine Ball": {
+          "description": "A personal twine ball belonging to Marek",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Marek","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Nessa": {
+      "entityName": "Nessa",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"cooper","festivalVolunteer":true},
+      "inventory": {
+        "Orange Cloth Bundle": {
+          "description": "A closed orange cloth bundle assigned to the festival, containing painted wooden signs",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Orange Cloth Bundle","closed":true,"contentsSummary":"painted wooden signs"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Nessa at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Nessa"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tin Cup": {
+          "description": "A familiar tin cup marked with Nessa's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Nessa","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Nessa",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Nessa","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Sewing Thread": {
+          "description": "A personal sewing thread belonging to Nessa",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Nessa","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Orin": {
+      "entityName": "Orin",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"carpenter","festivalVolunteer":true},
+      "inventory": {
+        "Pearl Cloth Bundle": {
+          "description": "A closed pearl cloth bundle assigned to the festival, containing unlit decorative lanterns",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Pearl Cloth Bundle","closed":true,"contentsSummary":"unlit decorative lanterns"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Orin at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Orin"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Scarf": {
+          "description": "A familiar scarf marked with Orin's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Orin","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Pella": {
+      "entityName": "Pella",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"innkeeper","festivalVolunteer":true},
+      "inventory": {
+        "Pink Cloth Bundle": {
+          "description": "A closed pink cloth bundle assigned to the festival, containing spools of ribbon",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Pink Cloth Bundle","closed":true,"contentsSummary":"spools of ribbon"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Pella at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Pella"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pocket Notebook": {
+          "description": "A familiar pocket notebook marked with Pella's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Pella","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Twine Ball": {
+          "description": "A personal twine ball belonging to Pella",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Pella","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Quill": {
+      "entityName": "Quill",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"tavern server","festivalVolunteer":true},
+      "inventory": {
+        "Plum Cloth Bundle": {
+          "description": "A closed plum cloth bundle assigned to the festival, containing bundles of napkins",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Plum Cloth Bundle","closed":true,"contentsSummary":"bundles of napkins"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Quill at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Quill"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Bone Dice": {
+          "description": "A familiar bone dice marked with Quill's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Quill","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Folded Receipt": {
+          "description": "A personal folded receipt belonging to Quill",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Quill","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Quill",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Quill","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Cloth Pouch": {
+          "description": "A personal cloth pouch belonging to Quill",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Quill","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Rhea": {
+      "entityName": "Rhea",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"stable hand","festivalVolunteer":true},
+      "inventory": {
+        "Purple Cloth Bundle": {
+          "description": "A closed purple cloth bundle assigned to the festival, containing spare apron ties",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Purple Cloth Bundle","closed":true,"contentsSummary":"spare apron ties"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Rhea at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Rhea"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Needle Case": {
+          "description": "A familiar needle case marked with Rhea's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Rhea","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Soren": {
+      "entityName": "Soren",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"tailor","festivalVolunteer":true},
+      "inventory": {
+        "Red Cloth Bundle": {
+          "description": "A closed red cloth bundle assigned to the festival, containing small wooden cups",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Red Cloth Bundle","closed":true,"contentsSummary":"small wooden cups"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Soren at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 7,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Soren"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Token": {
+          "description": "A familiar wooden token marked with Soren's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Soren","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Silver Canvas Parcel": {
+          "description": "A closed silver canvas parcel containing spools of ribbon",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Silver Canvas Parcel","closed":true,"contentsSummary":"spools of ribbon"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Soren at start"
+        }
+      }
+    },
+    "Tamsin": {
+      "entityName": "Tamsin",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"weaver","festivalVolunteer":true},
+      "inventory": {
+        "Rose Cloth Bundle": {
+          "description": "A closed rose cloth bundle assigned to the festival, containing paper place cards",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Rose Cloth Bundle","closed":true,"contentsSummary":"paper place cards"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Tamsin at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 5,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Tamsin"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Handkerchief": {
+          "description": "A familiar handkerchief marked with Tamsin's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Tamsin","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Ochre Wicker Hamper": {
+          "description": "A closed ochre wicker hamper containing spare apron ties",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Ochre Wicker Hamper","closed":true,"contentsSummary":"spare apron ties"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Tamsin at start"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Tamsin",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Tamsin","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Feather": {
+          "description": "A personal feather belonging to Tamsin",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Tamsin","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Cork Stopper": {
+          "description": "A personal cork stopper belonging to Tamsin",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Tamsin","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Ulric": {
+      "entityName": "Ulric",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"potter","festivalVolunteer":true},
+      "inventory": {
+        "Russet Cloth Bundle": {
+          "description": "A closed russet cloth bundle assigned to the festival, containing plain candle holders",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Russet Cloth Bundle","closed":true,"contentsSummary":"plain candle holders"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Ulric at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Ulric"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Boot Brush": {
+          "description": "A familiar boot brush marked with Ulric's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Ulric","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Twine Ball": {
+          "description": "A personal twine ball belonging to Ulric",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Ulric","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Vela": {
+      "entityName": "Vela",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"market clerk","festivalVolunteer":true},
+      "inventory": {
+        "Saffron Cloth Bundle": {
+          "description": "A closed saffron cloth bundle assigned to the festival, containing festival bunting",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Saffron Cloth Bundle","closed":true,"contentsSummary":"festival bunting"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Vela at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Vela"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Small Mirror": {
+          "description": "A familiar small mirror marked with Vela's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Vela","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Vela",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Vela","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Wren": {
+      "entityName": "Wren",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"gate guard","festivalVolunteer":true},
+      "inventory": {
+        "Scarlet Cloth Bundle": {
+          "description": "A closed scarlet cloth bundle assigned to the festival, containing cloth pennants",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Scarlet Cloth Bundle","closed":true,"contentsSummary":"cloth pennants"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Wren at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Wren"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Shell Pendant": {
+          "description": "A familiar shell pendant marked with Wren's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Wren","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Xara": {
+      "entityName": "Xara",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"ferryman","festivalVolunteer":true},
+      "inventory": {
+        "Silver Cloth Bundle": {
+          "description": "A closed silver cloth bundle assigned to the festival, containing spare serving spoons",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Silver Cloth Bundle","closed":true,"contentsSummary":"spare serving spoons"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Xara at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 5,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Xara"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Leather Bookmark": {
+          "description": "A familiar leather bookmark marked with Xara's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Xara","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Yorik": {
+      "entityName": "Yorik",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"scribe","festivalVolunteer":true},
+      "inventory": {
+        "Teal Cloth Bundle": {
+          "description": "A closed teal cloth bundle assigned to the festival, containing folded tablecloths",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Teal Cloth Bundle","closed":true,"contentsSummary":"folded tablecloths"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Yorik at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 5,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Yorik"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Comb": {
+          "description": "A familiar comb marked with Yorik's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Yorik","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Scarlet Canvas Parcel": {
+          "description": "A closed scarlet canvas parcel containing unlit decorative lanterns",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Scarlet Canvas Parcel","closed":true,"contentsSummary":"unlit decorative lanterns"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Yorik at start"
+        }
+      }
+    },
+    "Zara": {
+      "entityName": "Zara",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"laundress","festivalVolunteer":true},
+      "inventory": {
+        "Violet Cloth Bundle": {
+          "description": "A closed violet cloth bundle assigned to the festival, containing painted wooden signs",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Violet Cloth Bundle","closed":true,"contentsSummary":"painted wooden signs"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Zara at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Zara"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tin Cup": {
+          "description": "A familiar tin cup marked with Zara's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Zara","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Feather": {
+          "description": "A personal feather belonging to Zara",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Zara","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Ansel": {
+      "entityName": "Ansel",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"cartwright","festivalVolunteer":true},
+      "inventory": {
+        "Amber Wooden Case": {
+          "description": "A closed amber wooden case assigned to the festival, containing unlit decorative lanterns",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Amber Wooden Case","closed":true,"contentsSummary":"unlit decorative lanterns"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Ansel at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Ansel"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Scarf": {
+          "description": "A familiar scarf marked with Ansel's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Ansel","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Twine Ball": {
+          "description": "A personal twine ball belonging to Ansel",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Ansel","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tea Strainer": {
+          "description": "A personal tea strainer belonging to Ansel",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Ansel","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Brass Button": {
+          "description": "A personal brass button belonging to Ansel",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Ansel","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Bex": {
+      "entityName": "Bex",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"miller","festivalVolunteer":true},
+      "inventory": {
+        "Blue Wooden Case": {
+          "description": "A closed blue wooden case assigned to the festival, containing spools of ribbon",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Blue Wooden Case","closed":true,"contentsSummary":"spools of ribbon"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Bex at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Bex"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pocket Notebook": {
+          "description": "A familiar pocket notebook marked with Bex's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Bex","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Cork Stopper": {
+          "description": "A personal cork stopper belonging to Bex",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Bex","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Corin": {
+      "entityName": "Corin",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"cook","festivalVolunteer":true},
+      "inventory": {
+        "Copper Wooden Case": {
+          "description": "A closed copper wooden case assigned to the festival, containing bundles of napkins",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Copper Wooden Case","closed":true,"contentsSummary":"bundles of napkins"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Corin at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Corin"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Bone Dice": {
+          "description": "A familiar bone dice marked with Corin's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Corin","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Cork Stopper": {
+          "description": "A personal cork stopper belonging to Corin",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Corin","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Della": {
+      "entityName": "Della",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"herbalist","festivalVolunteer":true},
+      "inventory": {
+        "Crimson Wooden Case": {
+          "description": "A closed crimson wooden case assigned to the festival, containing spare apron ties",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Crimson Wooden Case","closed":true,"contentsSummary":"spare apron ties"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Della at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Della"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Needle Case": {
+          "description": "A familiar needle case marked with Della's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Della","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Eamon": {
+      "entityName": "Eamon",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"musician","festivalVolunteer":true},
+      "inventory": {
+        "Emerald Wooden Case": {
+          "description": "A closed emerald wooden case assigned to the festival, containing small wooden cups",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Emerald Wooden Case","closed":true,"contentsSummary":"small wooden cups"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Eamon at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Eamon"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Token": {
+          "description": "A familiar wooden token marked with Eamon's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Eamon","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Lilac Wicker Hamper": {
+          "description": "A closed lilac wicker hamper containing spools of ribbon",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Lilac Wicker Hamper","closed":true,"contentsSummary":"spools of ribbon"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Eamon at start"
+        },
+        "Tea Strainer": {
+          "description": "A personal tea strainer belonging to Eamon",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Eamon","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Fenna": {
+      "entityName": "Fenna",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"festival steward","festivalVolunteer":true},
+      "inventory": {
+        "Gold Wooden Case": {
+          "description": "A closed gold wooden case assigned to the festival, containing paper place cards",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Gold Wooden Case","closed":true,"contentsSummary":"paper place cards"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Fenna at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Fenna"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Handkerchief": {
+          "description": "A familiar handkerchief marked with Fenna's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Fenna","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Gold Wicker Hamper": {
+          "description": "A closed gold wicker hamper containing spare serving spoons",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Gold Wicker Hamper","closed":true,"contentsSummary":"spare serving spoons"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Fenna at start"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Fenna",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Fenna","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Galen": {
+      "entityName": "Galen",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"flower seller","festivalVolunteer":true},
+      "inventory": {
+        "Gray Wooden Case": {
+          "description": "A closed gray wooden case assigned to the festival, containing plain candle holders",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Gray Wooden Case","closed":true,"contentsSummary":"plain candle holders"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Galen at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Galen"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Boot Brush": {
+          "description": "A familiar boot brush marked with Galen's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Galen","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Hobb": {
+      "entityName": "Hobb",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"messenger","festivalVolunteer":true},
+      "inventory": {
+        "Indigo Wooden Case": {
+          "description": "A closed indigo wooden case assigned to the festival, containing festival bunting",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Indigo Wooden Case","closed":true,"contentsSummary":"festival bunting"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Hobb at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Hobb"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Small Mirror": {
+          "description": "A familiar small mirror marked with Hobb's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Hobb","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Spare Buckle": {
+          "description": "A personal spare buckle belonging to Hobb",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Hobb","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Ribbon Scrap": {
+          "description": "A personal ribbon scrap belonging to Hobb",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Hobb","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Cork Stopper": {
+          "description": "A personal cork stopper belonging to Hobb",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Hobb","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tea Strainer": {
+          "description": "A personal tea strainer belonging to Hobb",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Hobb","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Ilyra": {
+      "entityName": "Ilyra",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"fishmonger","festivalVolunteer":true},
+      "inventory": {
+        "Ivory Wooden Case": {
+          "description": "A closed ivory wooden case assigned to the festival, containing cloth pennants",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Ivory Wooden Case","closed":true,"contentsSummary":"cloth pennants"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Ilyra at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Ilyra"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Shell Pendant": {
+          "description": "A familiar shell pendant marked with Ilyra's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Ilyra","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Brass Button": {
+          "description": "A personal brass button belonging to Ilyra",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Ilyra","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Joss": {
+      "entityName": "Joss",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"cobbler","festivalVolunteer":true},
+      "inventory": {
+        "Lilac Wooden Case": {
+          "description": "A closed lilac wooden case assigned to the festival, containing spare serving spoons",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Lilac Wooden Case","closed":true,"contentsSummary":"spare serving spoons"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Joss at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Joss"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Leather Bookmark": {
+          "description": "A familiar leather bookmark marked with Joss's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Joss","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Emerald Wicker Hamper": {
+          "description": "A closed emerald wicker hamper containing cloth pennants",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Emerald Wicker Hamper","closed":true,"contentsSummary":"cloth pennants"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Joss at start"
+        },
+        "Twine Ball": {
+          "description": "A personal twine ball belonging to Joss",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Joss","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Kora": {
+      "entityName": "Kora",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"orchard keeper","festivalVolunteer":true},
+      "inventory": {
+        "Maroon Wooden Case": {
+          "description": "A closed maroon wooden case assigned to the festival, containing folded tablecloths",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Maroon Wooden Case","closed":true,"contentsSummary":"folded tablecloths"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Kora at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Kora"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Comb": {
+          "description": "A familiar comb marked with Kora's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Kora","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Leif": {
+      "entityName": "Leif",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"brewer","festivalVolunteer":true},
+      "inventory": {
+        "Ochre Wooden Case": {
+          "description": "A closed ochre wooden case assigned to the festival, containing painted wooden signs",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Ochre Wooden Case","closed":true,"contentsSummary":"painted wooden signs"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Leif at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Leif"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tin Cup": {
+          "description": "A familiar tin cup marked with Leif's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Leif","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Mabel": {
+      "entityName": "Mabel",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"merchant","festivalVolunteer":true},
+      "inventory": {
+        "Olive Wooden Case": {
+          "description": "A closed olive wooden case assigned to the festival, containing unlit decorative lanterns",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Olive Wooden Case","closed":true,"contentsSummary":"unlit decorative lanterns"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Mabel at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Mabel"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Scarf": {
+          "description": "A familiar scarf marked with Mabel's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Mabel","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Mabel",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Mabel","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Noll": {
+      "entityName": "Noll",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"teamster","festivalVolunteer":true},
+      "inventory": {
+        "Orange Wooden Case": {
+          "description": "A closed orange wooden case assigned to the festival, containing spools of ribbon",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Orange Wooden Case","closed":true,"contentsSummary":"spools of ribbon"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Noll at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Noll"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pocket Notebook": {
+          "description": "A familiar pocket notebook marked with Noll's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Noll","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Sewing Thread": {
+          "description": "A personal sewing thread belonging to Noll",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Noll","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Twine Ball": {
+          "description": "A personal twine ball belonging to Noll",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Noll","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Noll",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Noll","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Osha": {
+      "entityName": "Osha",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"lantern keeper","festivalVolunteer":true},
+      "inventory": {
+        "Pearl Wooden Case": {
+          "description": "A closed pearl wooden case assigned to the festival, containing bundles of napkins",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Pearl Wooden Case","closed":true,"contentsSummary":"bundles of napkins"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Osha at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Osha"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Bone Dice": {
+          "description": "A familiar bone dice marked with Osha's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Osha","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Folded Receipt": {
+          "description": "A personal folded receipt belonging to Osha",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Osha","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Feather": {
+          "description": "A personal feather belonging to Osha",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Osha","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Sewing Thread": {
+          "description": "A personal sewing thread belonging to Osha",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Osha","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Perrin": {
+      "entityName": "Perrin",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"rope maker","festivalVolunteer":true},
+      "inventory": {
+        "Pink Wooden Case": {
+          "description": "A closed pink wooden case assigned to the festival, containing spare apron ties",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Pink Wooden Case","closed":true,"contentsSummary":"spare apron ties"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Perrin at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 5,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Perrin"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Needle Case": {
+          "description": "A familiar needle case marked with Perrin's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Perrin","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Crimson Wicker Hamper": {
+          "description": "A closed crimson wicker hamper containing festival bunting",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Crimson Wicker Hamper","closed":true,"contentsSummary":"festival bunting"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Perrin at start"
+        },
+        "Pipe Cleaner": {
+          "description": "A personal pipe cleaner belonging to Perrin",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Perrin","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Quinlan": {
+      "entityName": "Quinlan",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"schoolteacher","festivalVolunteer":true},
+      "inventory": {
+        "Plum Wooden Case": {
+          "description": "A closed plum wooden case assigned to the festival, containing small wooden cups",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Plum Wooden Case","closed":true,"contentsSummary":"small wooden cups"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Quinlan at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Quinlan"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Token": {
+          "description": "A familiar wooden token marked with Quinlan's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Quinlan","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Quinlan",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Quinlan","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Rusk": {
+      "entityName": "Rusk",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"baker","festivalVolunteer":true},
+      "inventory": {
+        "Purple Wooden Case": {
+          "description": "A closed purple wooden case assigned to the festival, containing paper place cards",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Purple Wooden Case","closed":true,"contentsSummary":"paper place cards"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Rusk at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Rusk"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Handkerchief": {
+          "description": "A familiar handkerchief marked with Rusk's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Rusk","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Brass Button": {
+          "description": "A personal brass button belonging to Rusk",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Rusk","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Sella": {
+      "entityName": "Sella",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"cooper","festivalVolunteer":true},
+      "inventory": {
+        "Red Wooden Case": {
+          "description": "A closed red wooden case assigned to the festival, containing plain candle holders",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Red Wooden Case","closed":true,"contentsSummary":"plain candle holders"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Sella at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 5,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Sella"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Boot Brush": {
+          "description": "A familiar boot brush marked with Sella's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Sella","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Blue Wicker Hamper": {
+          "description": "A closed blue wicker hamper containing paper place cards",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Blue Wicker Hamper","closed":true,"contentsSummary":"paper place cards"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Sella at start"
+        }
+      }
+    },
+    "Toren": {
+      "entityName": "Toren",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"carpenter","festivalVolunteer":true},
+      "inventory": {
+        "Rose Wooden Case": {
+          "description": "A closed rose wooden case assigned to the festival, containing festival bunting",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Rose Wooden Case","closed":true,"contentsSummary":"festival bunting"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Toren at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Toren"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Small Mirror": {
+          "description": "A familiar small mirror marked with Toren's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Toren","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Toren",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Toren","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Una": {
+      "entityName": "Una",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"innkeeper","festivalVolunteer":true},
+      "inventory": {
+        "Russet Wooden Case": {
+          "description": "A closed russet wooden case assigned to the festival, containing cloth pennants",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Russet Wooden Case","closed":true,"contentsSummary":"cloth pennants"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Una at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 7,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Una"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Shell Pendant": {
+          "description": "A familiar shell pendant marked with Una's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Una","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Vasha": {
+      "entityName": "Vasha",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"tavern server","festivalVolunteer":true},
+      "inventory": {
+        "Saffron Wooden Case": {
+          "description": "A closed saffron wooden case assigned to the festival, containing spare serving spoons",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Saffron Wooden Case","closed":true,"contentsSummary":"spare serving spoons"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Vasha at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Vasha"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Leather Bookmark": {
+          "description": "A familiar leather bookmark marked with Vasha's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Vasha","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tea Strainer": {
+          "description": "A personal tea strainer belonging to Vasha",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Vasha","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Wilma": {
+      "entityName": "Wilma",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"stable hand","festivalVolunteer":true},
+      "inventory": {
+        "Scarlet Wooden Case": {
+          "description": "A closed scarlet wooden case assigned to the festival, containing folded tablecloths",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Scarlet Wooden Case","closed":true,"contentsSummary":"folded tablecloths"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Wilma at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 7,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Wilma"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Comb": {
+          "description": "A familiar comb marked with Wilma's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Wilma","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Violet Canvas Parcel": {
+          "description": "A closed violet canvas parcel containing spare apron ties",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Violet Canvas Parcel","closed":true,"contentsSummary":"spare apron ties"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Wilma at start"
+        },
+        "Brass Button": {
+          "description": "A personal brass button belonging to Wilma",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Wilma","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Xenia": {
+      "entityName": "Xenia",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"tailor","festivalVolunteer":true},
+      "inventory": {
+        "Silver Wooden Case": {
+          "description": "A closed silver wooden case assigned to the festival, containing painted wooden signs",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Silver Wooden Case","closed":true,"contentsSummary":"painted wooden signs"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Xenia at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Xenia"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tin Cup": {
+          "description": "A familiar tin cup marked with Xenia's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Xenia","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Xenia",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Xenia","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Spare Buckle": {
+          "description": "A personal spare buckle belonging to Xenia",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Xenia","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Cork Stopper": {
+          "description": "A personal cork stopper belonging to Xenia",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Xenia","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Yori": {
+      "entityName": "Yori",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"weaver","festivalVolunteer":true},
+      "inventory": {
+        "Teal Wooden Case": {
+          "description": "A closed teal wooden case assigned to the festival, containing unlit decorative lanterns",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Teal Wooden Case","closed":true,"contentsSummary":"unlit decorative lanterns"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Yori at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Yori"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Scarf": {
+          "description": "A familiar scarf marked with Yori's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Yori","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Folded Receipt": {
+          "description": "A personal folded receipt belonging to Yori",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Yori","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Spare Buckle": {
+          "description": "A personal spare buckle belonging to Yori",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Yori","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pipe Cleaner": {
+          "description": "A personal pipe cleaner belonging to Yori",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Yori","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Zella": {
+      "entityName": "Zella",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"potter","festivalVolunteer":true},
+      "inventory": {
+        "Violet Wooden Case": {
+          "description": "A closed violet wooden case assigned to the festival, containing spools of ribbon",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Violet Wooden Case","closed":true,"contentsSummary":"spools of ribbon"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Zella at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 5,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Zella"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pocket Notebook": {
+          "description": "A familiar pocket notebook marked with Zella's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Zella","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Sewing Thread": {
+          "description": "A personal sewing thread belonging to Zella",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Zella","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Alden": {
+      "entityName": "Alden",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"market clerk","festivalVolunteer":true},
+      "inventory": {
+        "Amber Canvas Parcel": {
+          "description": "A closed amber canvas parcel assigned to the festival, containing bundles of napkins",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Amber Canvas Parcel","closed":true,"contentsSummary":"bundles of napkins"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Alden at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Alden"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Bone Dice": {
+          "description": "A familiar bone dice marked with Alden's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Alden","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tea Strainer": {
+          "description": "A personal tea strainer belonging to Alden",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Alden","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Berit": {
+      "entityName": "Berit",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"gate guard","festivalVolunteer":true},
+      "inventory": {
+        "Blue Canvas Parcel": {
+          "description": "A closed blue canvas parcel assigned to the festival, containing spare apron ties",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Blue Canvas Parcel","closed":true,"contentsSummary":"spare apron ties"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Berit at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Berit"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Needle Case": {
+          "description": "A familiar needle case marked with Berit's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Berit","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Cedric": {
+      "entityName": "Cedric",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"ferryman","festivalVolunteer":true},
+      "inventory": {
+        "Copper Canvas Parcel": {
+          "description": "A closed copper canvas parcel assigned to the festival, containing small wooden cups",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Copper Canvas Parcel","closed":true,"contentsSummary":"small wooden cups"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Cedric at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 7,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Cedric"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Token": {
+          "description": "A familiar wooden token marked with Cedric's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Cedric","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Davia": {
+      "entityName": "Davia",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"scribe","festivalVolunteer":true},
+      "inventory": {
+        "Crimson Canvas Parcel": {
+          "description": "A closed crimson canvas parcel assigned to the festival, containing paper place cards",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Crimson Canvas Parcel","closed":true,"contentsSummary":"paper place cards"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Davia at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 7,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Davia"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Handkerchief": {
+          "description": "A familiar handkerchief marked with Davia's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Davia","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Feather": {
+          "description": "A personal feather belonging to Davia",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Davia","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Edda": {
+      "entityName": "Edda",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"laundress","festivalVolunteer":true},
+      "inventory": {
+        "Emerald Canvas Parcel": {
+          "description": "A closed emerald canvas parcel assigned to the festival, containing plain candle holders",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Emerald Canvas Parcel","closed":true,"contentsSummary":"plain candle holders"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Edda at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 7,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Edda"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Boot Brush": {
+          "description": "A familiar boot brush marked with Edda's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Edda","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pipe Cleaner": {
+          "description": "A personal pipe cleaner belonging to Edda",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Edda","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Feather": {
+          "description": "A personal feather belonging to Edda",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Edda","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Finn": {
+      "entityName": "Finn",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"cartwright","festivalVolunteer":true},
+      "inventory": {
+        "Gold Canvas Parcel": {
+          "description": "A closed gold canvas parcel assigned to the festival, containing festival bunting",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Gold Canvas Parcel","closed":true,"contentsSummary":"festival bunting"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Finn at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Finn"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Small Mirror": {
+          "description": "A familiar small mirror marked with Finn's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Finn","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Feather": {
+          "description": "A personal feather belonging to Finn",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Finn","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Greta": {
+      "entityName": "Greta",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"miller","festivalVolunteer":true},
+      "inventory": {
+        "Gray Canvas Parcel": {
+          "description": "A closed gray canvas parcel assigned to the festival, containing cloth pennants",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Gray Canvas Parcel","closed":true,"contentsSummary":"cloth pennants"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Greta at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Greta"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Shell Pendant": {
+          "description": "A familiar shell pendant marked with Greta's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Greta","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Halden": {
+      "entityName": "Halden",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"cook","festivalVolunteer":true},
+      "inventory": {
+        "Indigo Canvas Parcel": {
+          "description": "A closed indigo canvas parcel assigned to the festival, containing spare serving spoons",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Indigo Canvas Parcel","closed":true,"contentsSummary":"spare serving spoons"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Halden at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Halden"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Leather Bookmark": {
+          "description": "A familiar leather bookmark marked with Halden's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Halden","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Iris": {
+      "entityName": "Iris",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"herbalist","festivalVolunteer":true},
+      "inventory": {
+        "Ivory Canvas Parcel": {
+          "description": "A closed ivory canvas parcel assigned to the festival, containing folded tablecloths",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Ivory Canvas Parcel","closed":true,"contentsSummary":"folded tablecloths"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Iris at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Iris"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Comb": {
+          "description": "A familiar comb marked with Iris's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Iris","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Ribbon Scrap": {
+          "description": "A personal ribbon scrap belonging to Iris",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Iris","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Whistle": {
+          "description": "A personal wooden whistle belonging to Iris",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Iris","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Jalen": {
+      "entityName": "Jalen",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"musician","festivalVolunteer":true},
+      "inventory": {
+        "Lilac Canvas Parcel": {
+          "description": "A closed lilac canvas parcel assigned to the festival, containing painted wooden signs",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Lilac Canvas Parcel","closed":true,"contentsSummary":"painted wooden signs"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Jalen at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Jalen"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tin Cup": {
+          "description": "A familiar tin cup marked with Jalen's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Jalen","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Cork Stopper": {
+          "description": "A personal cork stopper belonging to Jalen",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Jalen","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Kestrel": {
+      "entityName": "Kestrel",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"festival steward","festivalVolunteer":true},
+      "inventory": {
+        "Maroon Canvas Parcel": {
+          "description": "A closed maroon canvas parcel assigned to the festival, containing unlit decorative lanterns",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Maroon Canvas Parcel","closed":true,"contentsSummary":"unlit decorative lanterns"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Kestrel at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Kestrel"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Scarf": {
+          "description": "A familiar scarf marked with Kestrel's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Kestrel","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Loran": {
+      "entityName": "Loran",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"flower seller","festivalVolunteer":true},
+      "inventory": {
+        "Ochre Canvas Parcel": {
+          "description": "A closed ochre canvas parcel assigned to the festival, containing spools of ribbon",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Ochre Canvas Parcel","closed":true,"contentsSummary":"spools of ribbon"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Loran at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Loran"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pocket Notebook": {
+          "description": "A familiar pocket notebook marked with Loran's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Loran","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Spare Buckle": {
+          "description": "A personal spare buckle belonging to Loran",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Loran","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Marn": {
+      "entityName": "Marn",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"messenger","festivalVolunteer":true},
+      "inventory": {
+        "Olive Canvas Parcel": {
+          "description": "A closed olive canvas parcel assigned to the festival, containing bundles of napkins",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Olive Canvas Parcel","closed":true,"contentsSummary":"bundles of napkins"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Marn at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 5,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Marn"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Bone Dice": {
+          "description": "A familiar bone dice marked with Marn's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Marn","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Maroon Wicker Hamper": {
+          "description": "A closed maroon wicker hamper containing bundles of napkins",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Maroon Wicker Hamper","closed":true,"contentsSummary":"bundles of napkins"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Marn at start"
+        },
+        "Cork Stopper": {
+          "description": "A personal cork stopper belonging to Marn",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Marn","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Norah": {
+      "entityName": "Norah",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"fishmonger","festivalVolunteer":true},
+      "inventory": {
+        "Orange Canvas Parcel": {
+          "description": "A closed orange canvas parcel assigned to the festival, containing spare apron ties",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Orange Canvas Parcel","closed":true,"contentsSummary":"spare apron ties"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Norah at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 7,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Norah"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Needle Case": {
+          "description": "A familiar needle case marked with Norah's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Norah","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Copper Wicker Hamper": {
+          "description": "A closed copper wicker hamper containing plain candle holders",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Copper Wicker Hamper","closed":true,"contentsSummary":"plain candle holders"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Norah at start"
+        }
+      }
+    },
+    "Oren": {
+      "entityName": "Oren",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"cobbler","festivalVolunteer":true},
+      "inventory": {
+        "Pearl Canvas Parcel": {
+          "description": "A closed pearl canvas parcel assigned to the festival, containing small wooden cups",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Pearl Canvas Parcel","closed":true,"contentsSummary":"small wooden cups"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Oren at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 4,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Oren"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Token": {
+          "description": "A familiar wooden token marked with Oren's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Oren","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Twine Ball": {
+          "description": "A personal twine ball belonging to Oren",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Oren","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Petra": {
+      "entityName": "Petra",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"orchard keeper","festivalVolunteer":true},
+      "inventory": {
+        "Pink Canvas Parcel": {
+          "description": "A closed pink canvas parcel assigned to the festival, containing paper place cards",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Pink Canvas Parcel","closed":true,"contentsSummary":"paper place cards"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Petra at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 7,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Petra"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Handkerchief": {
+          "description": "A familiar handkerchief marked with Petra's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Petra","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Cloth Pouch": {
+          "description": "A personal cloth pouch belonging to Petra",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Petra","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Rolf": {
+      "entityName": "Rolf",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"brewer","festivalVolunteer":true},
+      "inventory": {
+        "Plum Canvas Parcel": {
+          "description": "A closed plum canvas parcel assigned to the festival, containing plain candle holders",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Plum Canvas Parcel","closed":true,"contentsSummary":"plain candle holders"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Rolf at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Rolf"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Boot Brush": {
+          "description": "A familiar boot brush marked with Rolf's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Rolf","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tea Strainer": {
+          "description": "A personal tea strainer belonging to Rolf",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Rolf","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Sable": {
+      "entityName": "Sable",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"merchant","festivalVolunteer":true},
+      "inventory": {
+        "Purple Canvas Parcel": {
+          "description": "A closed purple canvas parcel assigned to the festival, containing festival bunting",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Purple Canvas Parcel","closed":true,"contentsSummary":"festival bunting"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Sable at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 8,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Sable"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Small Mirror": {
+          "description": "A familiar small mirror marked with Sable's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Sable","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Indigo Wicker Hamper": {
+          "description": "A closed indigo wicker hamper containing painted wooden signs",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Indigo Wicker Hamper","closed":true,"contentsSummary":"painted wooden signs"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Sable at start"
+        }
+      }
+    },
+    "Tovin": {
+      "entityName": "Tovin",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"teamster","festivalVolunteer":true},
+      "inventory": {
+        "Red Canvas Parcel": {
+          "description": "A closed red canvas parcel assigned to the festival, containing cloth pennants",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Red Canvas Parcel","closed":true,"contentsSummary":"cloth pennants"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Tovin at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 5,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Tovin"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Shell Pendant": {
+          "description": "A familiar shell pendant marked with Tovin's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Tovin","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Twine Ball": {
+          "description": "A personal twine ball belonging to Tovin",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Tovin","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Feather": {
+          "description": "A personal feather belonging to Tovin",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Tovin","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    },
+    "Ulla": {
+      "entityName": "Ulla",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"lantern keeper","festivalVolunteer":true},
+      "inventory": {
+        "Rose Canvas Parcel": {
+          "description": "A closed rose canvas parcel assigned to the festival, containing spare serving spoons",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Rose Canvas Parcel","closed":true,"contentsSummary":"spare serving spoons"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Ulla at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Ulla"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Leather Bookmark": {
+          "description": "A familiar leather bookmark marked with Ulla's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Ulla","condition":"scratched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Amber Wicker Hamper": {
+          "description": "A closed amber wicker hamper containing small wooden cups",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Amber Wicker Hamper","closed":true,"contentsSummary":"small wooden cups"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Ulla at start"
+        }
+      }
+    },
+    "Venn": {
+      "entityName": "Venn",
+      "entityType": "npc",
+      "location": "Brambleford",
+      "flags": {"role":"rope maker","festivalVolunteer":true},
+      "inventory": {
+        "Russet Canvas Parcel": {
+          "description": "A closed russet canvas parcel assigned to the festival, containing folded tablecloths",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Russet Canvas Parcel","closed":true,"contentsSummary":"folded tablecloths"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Venn at start"
+        },
+        "Rations": {
+          "description": "Individually wrapped oatcakes and dried fruit",
+          "quantity": 7,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Venn"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Comb": {
+          "description": "A familiar comb marked with Venn's initials",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Venn","condition":"patched"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Gray Wicker Hamper": {
+          "description": "A closed gray wicker hamper containing folded tablecloths",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"label":"Gray Wicker Hamper","closed":true,"contentsSummary":"folded tablecloths"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Festival consignment carried by Venn at start"
+        },
+        "Cork Stopper": {
+          "description": "A personal cork stopper belonging to Venn",
+          "quantity": 1,
+          "type": "mundane equipment",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Venn","keptFor":"everyday use"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      }
+    }
+  }
+}

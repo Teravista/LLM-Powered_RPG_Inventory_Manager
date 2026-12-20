@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "Elara": {"entityType":"player","inventory":{},"entityName":"Elara"},
+    "Zephyr": {"entityType":"player","inventory":{},"entityName":"Zephyr"},
+    "Kael": {
+      "entityType": "player",
+      "inventory": {"Dagger":{"description":"A standard Dagger"},"Lost Relic":{"description":"A standard Lost Relic"}},
+      "entityName": "Kael"
+    },
+    "Sylas": {"entityType":"player","inventory":{},"entityName":"Sylas"},
+    "Thorin": {"entityType":"player","inventory":{"Crystal Ball":{"description":"A standard Crystal Ball"}},"entityName":"Thorin"},
+    "Lyra": {"entityType":"player","inventory":{"Mithril Axe":{"description":"A standard Mithril Axe"}},"entityName":"Lyra"},
+    "Bran": {"entityType":"player","inventory":{"Bear Trap":{"description":"A standard Bear Trap"}},"entityName":"Bran"},
+    "Morwen": {"entityType":"player","inventory":{"Oaken Staff":{"description":"A standard Oaken Staff"}},"entityName":"Morwen"},
+    "Seraphina": {"entityType":"player","inventory":{},"entityName":"Seraphina"},
+    "Thorne": {"entityType":"player","inventory":{},"entityName":"Thorne"},
+    "Vex": {"entityType":"player","inventory":{"Smoke Bomb":{"description":"A standard Smoke Bomb"}},"entityName":"Vex"},
+    "Rowan": {
+      "entityType": "player",
+      "inventory": {"Clockwork Gadget":{"description":"A standard Clockwork Gadget"},"Smoke Bomb":{"description":"A standard Smoke Bomb"}},
+      "entityName": "Rowan"
+    },
+    "Silas": {"entityType":"player","inventory":{},"entityName":"Silas"},
+    "Elyse": {"entityType":"player","inventory":{"Hellfire Wand":{"description":"A standard Hellfire Wand"}},"entityName":"Elyse"},
+    "Draven": {
+      "entityType": "player",
+      "inventory": {"Greatsword of Light":{"description":"A standard Greatsword of Light"}},
+      "entityName": "Draven"
+    },
+    "Caelum": {
+      "entityType": "player",
+      "inventory": {"Orb of Elements":{"description":"A standard Orb of Elements"},"Bronze Coin":{"description":"A standard Bronze Coin"}},
+      "entityName": "Caelum"
+    },
+    "Niamh": {"entityType":"player","inventory":{},"entityName":"Niamh"},
+    "Orin": {
+      "entityType": "player",
+      "inventory": {"Halberd":{"description":"A standard Halberd"},"Bo Staff":{"description":"A standard Bo Staff"}},
+      "entityName": "Orin"
+    },
+    "Riven": {"entityType":"player","inventory":{"Poison":{"description":"A standard Poison"}},"entityName":"Riven"},
+    "Maeve": {"entityType":"player","inventory":{"Cauldron":{"description":"A standard Cauldron"}},"entityName":"Maeve"}
+  }
+}

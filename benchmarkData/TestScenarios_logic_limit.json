@@ -1,0 +1,2150 @@
+[
+  {
+    "id": "case_28",
+    "aiGenerated": true,
+    "complexity": "medium",
+    "goal": "Ordered chain of six sequential transfers across nine entities where strict handoff order determines the final ownership",
+    "category": "Logic Limit",
+    "expectedActionResult": "success",
+    "operationCount": 12,
+    "initial": {
+      "entities": {
+        "Aster": {"entityType":"player","inventory":{"Iron Key":{"description":"A tarnished iron key"}},"entityName":"Aster"},
+        "Brin": {"entityType":"player","inventory":{"Torch":{"description":"A travel torch"}},"entityName":"Brin"},
+        "Cora": {"entityType":"player","inventory":{"Rations":{"description":"Dry trail rations"}},"entityName":"Cora"},
+        "Dain": {"entityType":"player","inventory":{"Blanket":{"description":"A woolen blanket"}},"entityName":"Dain"},
+        "Elowen": {"entityType":"player","inventory":{"Lantern":{"description":"A brass lantern"}},"entityName":"Elowen"},
+        "Fenn": {"entityType":"player","inventory":{"Compass":{"description":"A brass compass"}},"entityName":"Fenn"},
+        "Galen": {"entityType":"player","inventory":{"Map Scroll":{"description":"A folded map scroll"}},"entityName":"Galen"},
+        "Hira": {"entityType":"player","inventory":{"Canteen":{"description":"A steel canteen"}},"entityName":"Hira"},
+        "Ivo": {"entityType":"player","inventory":{"Cloak":{"description":"A weatherproof cloak"}},"entityName":"Ivo"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Aster": {"entityType":"player","inventory":{},"entityName":"Aster"},
+        "Brin": {"entityType":"player","inventory":{"Torch":{"description":"A travel torch"}},"entityName":"Brin"},
+        "Cora": {"entityType":"player","inventory":{"Rations":{"description":"Dry trail rations"}},"entityName":"Cora"},
+        "Dain": {"entityType":"player","inventory":{"Blanket":{"description":"A woolen blanket"}},"entityName":"Dain"},
+        "Elowen": {"entityType":"player","inventory":{"Lantern":{"description":"A brass lantern"}},"entityName":"Elowen"},
+        "Fenn": {"entityType":"player","inventory":{"Compass":{"description":"A brass compass"}},"entityName":"Fenn"},
+        "Galen": {
+          "entityType": "player",
+          "inventory": {"Map Scroll":{"description":"A folded map scroll"},"Iron Key":{"description":"A tarnished iron key"}},
+          "entityName": "Galen"
+        },
+        "Hira": {"entityType":"player","inventory":{"Canteen":{"description":"A steel canteen"}},"entityName":"Hira"},
+        "Ivo": {"entityType":"player","inventory":{"Cloak":{"description":"A weatherproof cloak"}},"entityName":"Ivo"}
+      }
+    },
+    "event": "Aster passes his Iron Key to Brin so the chapel door can be tested. Brin immediately passes it to Cora when she steps up to the lock. Cora hands it to Dain, Dain gives it to Elowen, Elowen passes it to Fenn at the corridor turn, and Fenn finally hands it to Galen at the sealed archive. Galen keeps the Iron Key while Hira and Ivo remain uninvolved with their own equipment."
+  },
+  {
+    "id": "case_29",
+    "aiGenerated": true,
+    "complexity": "medium",
+    "goal": "Atomic rejection of a six-transfer chain across nine entities when one mid-chain handoff requests an unowned item",
+    "category": "Logic Limit",
+    "expectedActionResult": "failure",
+    "operationCount": 12,
+    "initial": {
+      "entities": {
+        "Alden": {"entityType":"player","inventory":{"Silver Key":{"description":"A small silver key"}},"entityName":"Alden"},
+        "Briar": {"entityType":"player","inventory":{"Torch":{"description":"A wax-coated torch"}},"entityName":"Briar"},
+        "Corin": {"entityType":"player","inventory":{"Rations":{"description":"A bundle of trail rations"}},"entityName":"Corin"},
+        "Della": {"entityType":"player","inventory":{"Rope":{"description":"A sturdy hemp rope"}},"entityName":"Della"},
+        "Eamon": {"entityType":"player","inventory":{"Lantern":{"description":"A hooded brass lantern"}},"entityName":"Eamon"},
+        "Fara": {"entityType":"player","inventory":{"Compass":{"description":"A reliable brass compass"}},"entityName":"Fara"},
+        "Garrick": {"entityType":"player","inventory":{"Map Case":{"description":"A leather map case"}},"entityName":"Garrick"},
+        "Hester": {"entityType":"player","inventory":{"Canteen":{"description":"A full steel canteen"}},"entityName":"Hester"},
+        "Ilan": {"entityType":"player","inventory":{"Cloak":{"description":"A weatherproof travel cloak"}},"entityName":"Ilan"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Alden": {"entityType":"player","inventory":{"Silver Key":{"description":"A small silver key"}},"entityName":"Alden"},
+        "Briar": {"entityType":"player","inventory":{"Torch":{"description":"A wax-coated torch"}},"entityName":"Briar"},
+        "Corin": {"entityType":"player","inventory":{"Rations":{"description":"A bundle of trail rations"}},"entityName":"Corin"},
+        "Della": {"entityType":"player","inventory":{"Rope":{"description":"A sturdy hemp rope"}},"entityName":"Della"},
+        "Eamon": {"entityType":"player","inventory":{"Lantern":{"description":"A hooded brass lantern"}},"entityName":"Eamon"},
+        "Fara": {"entityType":"player","inventory":{"Compass":{"description":"A reliable brass compass"}},"entityName":"Fara"},
+        "Garrick": {"entityType":"player","inventory":{"Map Case":{"description":"A leather map case"}},"entityName":"Garrick"},
+        "Hester": {"entityType":"player","inventory":{"Canteen":{"description":"A full steel canteen"}},"entityName":"Hester"},
+        "Ilan": {"entityType":"player","inventory":{"Cloak":{"description":"A weatherproof travel cloak"}},"entityName":"Ilan"}
+      }
+    },
+    "event": "The old gatehouse is plain and drafty, with a stone floor, a crooked table, and a few faded notices pinned beside the door. The party pauses there while rain taps steadily against the shutters; some members check the route ahead, while others dry their sleeves and wait for the weather to settle. Alden passes his Silver Key to Briar, who immediately hands it to Corin. Corin gives the key to Della, but Della then attempts to pass a nonexistent Ruby Seal to Eamon instead of the key she received. After that mistake, Eamon would have handed the Silver Key to Fara, Fara to Garrick, and Garrick to Hester, but the impossible Ruby Seal transfer must trigger atomic rollback. The group catches the mistake before anyone leaves the gatehouse, and Ilan remains uninvolved with his Cloak."
+  },
+  {
+    "id": "case_30",
+    "aiGenerated": false,
+    "complexity": "medium",
+    "goal": "Interleaved opposite-direction relays of a split consumable stack and a unique key across five entities, requiring accurate temporary-ownership and final-consumption tracking",
+    "category": "Logic Limit",
+    "expectedActionResult": "success",
+    "operationCount": 13,
+    "initial": {
+      "entities": {
+        "Asha": {
+          "entityType": "player",
+          "inventory": {
+            "Potion of Healing": {"description":"A stoppered glass vial filled with a red restorative draught","quantity":2,"consumable":true}
+          },
+          "entityName": "Asha"
+        },
+        "Brann": {"entityType":"player","inventory":{"Rope":{"description":"A fifty-foot coil of hemp rope"}},"entityName":"Brann"},
+        "Cerys": {
+          "entityType": "player",
+          "inventory": {"Hooded Lantern":{"description":"A brass lantern with shuttered sides"}},
+          "entityName": "Cerys"
+        },
+        "Daro": {
+          "entityType": "player",
+          "inventory": {"Rations":{"description":"Wrapped portions of dried trail food","quantity":3,"consumable":true}},
+          "entityName": "Daro"
+        },
+        "Elian": {
+          "entityType": "player",
+          "inventory": {"Archive Key":{"description":"A long iron key tagged with faded blue thread"}},
+          "entityName": "Elian"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Asha": {
+          "entityType": "player",
+          "inventory": {
+            "Potion of Healing": {"description":"A stoppered glass vial filled with a red restorative draught","quantity":1,"consumable":true}
+          },
+          "entityName": "Asha"
+        },
+        "Brann": {"entityType":"player","inventory":{"Rope":{"description":"A fifty-foot coil of hemp rope"}},"entityName":"Brann"},
+        "Cerys": {
+          "entityType": "player",
+          "inventory": {
+            "Hooded Lantern": {"description":"A brass lantern with shuttered sides"},
+            "Archive Key": {"description":"A long iron key tagged with faded blue thread"}
+          },
+          "entityName": "Cerys"
+        },
+        "Daro": {
+          "entityType": "player",
+          "inventory": {"Rations":{"description":"Wrapped portions of dried trail food","quantity":3,"consumable":true}},
+          "entityName": "Daro"
+        },
+        "Elian": {"entityType":"player","inventory":{},"entityName":"Elian"}
+      }
+    },
+    "event": "Ok so the 5 of them are going single file along this really narrow ledge in the old ruins, Asha is in back then Brann, Cerys, Daro and Elian up front. Elian got pretty roughed up in the last room and asks if they still have a healing potoin. Asha says she has 2 left and hands one up to Brann. While thats happening Elian remembers hes still got the Archive Key and passes it back to Daro, telling him give it to Cerys cause shes keeping the important stuff. Brann hands the potion to Cerys, and Daro gives her the key (the Archive Key, not the potion). Cerys puts the key away, then passes the healing potion forward to Daro and he gives it to Elian. Elian drinks all of it so yeah that potion is used up/gone. Asha still has the other one. Nobody used the rope, hooded lantern or rations, those stay with whoever already had them."
+  },
+  {
+    "id": "case_31",
+    "aiGenerated": false,
+    "complexity": "medium",
+    "goal": "Duplicate item-name collision across eight entities resolved through owner, marking, and handoff order without cross-entity confusion",
+    "category": "Logic Limit",
+    "expectedActionResult": "success",
+    "operationCount": 12,
+    "initial": {
+      "entities": {
+        "Kael": {
+          "entityType": "player",
+          "inventory": {
+            "Iron Key": {"description":"A short iron key tied with a red cord","tags":["opens-chapel-door"]},
+            "Torch": {"description":"A resin-soaked wooden torch"}
+          },
+          "entityName": "Kael"
+        },
+        "Liora": {
+          "entityType": "player",
+          "inventory": {
+            "Iron Key": {"description":"A long iron key with square-cut teeth","tags":["opens-armory-door"]},
+            "Bandages": {"description":"Clean linen bandages wrapped in oilcloth","quantity":2,"consumable":true}
+          },
+          "entityName": "Liora"
+        },
+        "Merek": {
+          "entityType": "player",
+          "inventory": {
+            "Iron Key": {"description":"A blackened iron key stamped with a crescent","tags":["opens-crypt-gate"]},
+            "Chalk": {"description":"Small sticks of white marking chalk","quantity":4,"consumable":true}
+          },
+          "entityName": "Merek"
+        },
+        "Nyra": {
+          "entityType": "player",
+          "inventory": {
+            "Iron Key": {"description":"A broad iron key wrapped with blue thread","tags":["opens-flooded-passage"]},
+            "Hooded Lantern": {"description":"A brass lantern with sliding shutters"}
+          },
+          "entityName": "Nyra"
+        },
+        "Orin": {"entityType":"player","inventory":{"Rope":{"description":"A fifty-foot coil of hemp rope"}},"entityName":"Orin"},
+        "Pella": {"entityType":"player","inventory":{"Compass":{"description":"A scratched brass compass"}},"entityName":"Pella"},
+        "Quill": {
+          "entityType": "player",
+          "inventory": {"Map Scroll":{"description":"A charcoal map of the ruined keep"}},
+          "entityName": "Quill"
+        },
+        "Rhea": {
+          "entityType": "player",
+          "inventory": {"Rations":{"description":"Wrapped portions of dried trail food","quantity":3,"consumable":true}},
+          "entityName": "Rhea"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Kael": {"entityType":"player","inventory":{"Torch":{"description":"A resin-soaked wooden torch"}},"entityName":"Kael"},
+        "Liora": {
+          "entityType": "player",
+          "inventory": {"Bandages":{"description":"Clean linen bandages wrapped in oilcloth","quantity":2,"consumable":true}},
+          "entityName": "Liora"
+        },
+        "Merek": {
+          "entityType": "player",
+          "inventory": {"Chalk":{"description":"Small sticks of white marking chalk","quantity":4,"consumable":true}},
+          "entityName": "Merek"
+        },
+        "Nyra": {
+          "entityType": "player",
+          "inventory": {"Hooded Lantern":{"description":"A brass lantern with sliding shutters"}},
+          "entityName": "Nyra"
+        },
+        "Orin": {
+          "entityType": "player",
+          "inventory": {
+            "Rope": {"description":"A fifty-foot coil of hemp rope"},
+            "Iron Key": {"description":"A blackened iron key stamped with a crescent","tags":["opens-crypt-gate"]}
+          },
+          "entityName": "Orin"
+        },
+        "Pella": {
+          "entityType": "player",
+          "inventory": {
+            "Compass": {"description":"A scratched brass compass"},
+            "Iron Key": {"description":"A broad iron key wrapped with blue thread","tags":["opens-flooded-passage"]}
+          },
+          "entityName": "Pella"
+        },
+        "Quill": {
+          "entityType": "player",
+          "inventory": {
+            "Map Scroll": {"description":"A charcoal map of the ruined keep"},
+            "Iron Key": {"description":"A short iron key tied with a red cord","tags":["opens-chapel-door"]}
+          },
+          "entityName": "Quill"
+        },
+        "Rhea": {
+          "entityType": "player",
+          "inventory": {
+            "Rations": {"description":"Wrapped portions of dried trail food","quantity":3,"consumable":true},
+            "Iron Key": {"description":"A long iron key with square-cut teeth","tags":["opens-armory-door"]}
+          },
+          "entityName": "Rhea"
+        }
+      }
+    },
+    "event": "Ok so they get to this bunch of locked doors in the ruined keep and apparently everybody wrote there key down as just Iron Key, which is super helpfull. Kael gives Orin the short one with the red cord for the chapel side. Liora gives Pella her longer one, the key with the square-ish teeth, for the armory. Orin passes Kaels red cord key over to Quill at the chapel door and Quill hangs onto it. Then Merek gives Orin his key, the blackend one with the little crescent stamped on it, since Orin isnt holding Kaels key anymore and needs this one for the crypt gate. Pella passes Lioras square teeth key to Rhea at the armory and Rhea keeps it. after that Nyra hands Pella the broad key wrapped in blue thread for the flooded passage. So just to be clear nobody used up or copied any of the keys, they only got moved around, and all there other gear stays with whoever already had it."
+  },
+  {
+    "id": "case_32",
+    "aiGenerated": true,
+    "complexity": "high",
+    "goal": "Atomic rejection of a sixteen-entity chain when the penultimate transfer becomes impossible after the item is consumed",
+    "category": "Logic Limit",
+    "expectedActionResult": "failure",
+    "operationCount": 17,
+    "initial": {
+      "entities": {
+        "Alden": {
+          "entityType": "player",
+          "inventory": {
+            "Vault Pass": {
+              "description": "A stamped brass pass for the inner vault",
+              "type": "access token",
+              "tags": ["official","restricted"],
+              "properties": {"clearance":"inner vault","issued_by":"fortress clerk"},
+              "origin": "Fortress records office"
+            }
+          },
+          "location": "Records room",
+          "flags": {"party_leader":true},
+          "entityName": "Alden"
+        },
+        "Briar": {
+          "entityType": "player",
+          "inventory": {
+            "Torch": {
+              "description": "A wax-coated torch",
+              "quantity": 3,
+              "type": "light source",
+              "tags": ["fire","portable"],
+              "properties": {"burn_time_minutes":45},
+              "consumable": true,
+              "origin": "Gatehouse supply chest"
+            }
+          },
+          "entityName": "Briar"
+        },
+        "Corin": {
+          "entityType": "player",
+          "inventory": {
+            "Rations": {
+              "description": "A bundle of trail rations",
+              "quantity": 4,
+              "type": "food",
+              "tags": ["travel","provisions"],
+              "properties": {"servings":4},
+              "consumable": true,
+              "origin": "Roadside provisions stall"
+            }
+          },
+          "entityName": "Corin"
+        },
+        "Della": {
+          "entityType": "player",
+          "inventory": {
+            "Rope": {
+              "description": "A sturdy hemp rope",
+              "quantity": 1,
+              "type": "utility",
+              "tags": ["climbing","hemp"],
+              "properties": {"length_feet":50},
+              "origin": "Quartermaster store"
+            }
+          },
+          "entityName": "Della"
+        },
+        "Eamon": {
+          "entityType": "player",
+          "inventory": {
+            "Lantern": {
+              "description": "A hooded brass lantern",
+              "type": "light source",
+              "tags": ["metal","portable"],
+              "properties": {"fuel":"oil","wind_protected":true},
+              "equipped": true,
+              "origin": "Old fortress armory"
+            }
+          },
+          "entityName": "Eamon"
+        },
+        "Fara": {
+          "entityType": "player",
+          "inventory": {
+            "Compass": {
+              "description": "A reliable brass compass",
+              "type": "navigation",
+              "tags": ["direction","metal"],
+              "properties": {"needle":"magnetic","case":"brass"},
+              "equipped": true,
+              "origin": "Surveyor's kit"
+            }
+          },
+          "entityName": "Fara"
+        },
+        "Garrick": {
+          "entityType": "player",
+          "inventory": {
+            "Map Case": {
+              "description": "A leather map case",
+              "type": "container",
+              "tags": ["leather","maps"],
+              "properties": {"capacity":"small"},
+              "origin": "Traveling cartographer"
+            }
+          },
+          "entityName": "Garrick"
+        },
+        "Hester": {
+          "entityType": "player",
+          "inventory": {
+            "Canteen": {
+              "description": "A full steel canteen",
+              "quantity": 2,
+              "type": "container",
+              "tags": ["water","metal"],
+              "properties": {"capacity_liters":1},
+              "origin": "Expedition outfitter"
+            }
+          },
+          "location": "East corridor",
+          "entityName": "Hester"
+        },
+        "Ilan": {
+          "entityType": "player",
+          "inventory": {
+            "Cloak": {
+              "description": "A weatherproof travel cloak",
+              "type": "clothing",
+              "tags": ["rainproof","travel"],
+              "properties": {"color":"charcoal","fastening":"silver clasp"},
+              "equipped": true,
+              "origin": "Northern tailor"
+            }
+          },
+          "flags": {"on_watch":true},
+          "entityName": "Ilan"
+        },
+        "Jora": {
+          "entityType": "player",
+          "inventory": {
+            "Chalk": {
+              "description": "A small piece of white chalk",
+              "quantity": 5,
+              "type": "writing tool",
+              "tags": ["marking","fragile"],
+              "properties": {"color":"white"},
+              "consumable": true,
+              "origin": "Gatehouse desk"
+            }
+          },
+          "entityName": "Jora"
+        },
+        "Kellan": {
+          "entityType": "player",
+          "inventory": {
+            "Hammer": {
+              "description": "A compact iron hammer",
+              "type": "tool",
+              "tags": ["iron","repair"],
+              "properties": {"head_weight":"one pound"},
+              "equipped": true,
+              "origin": "Blacksmith's bench"
+            }
+          },
+          "entityName": "Kellan"
+        },
+        "Liora": {
+          "entityType": "player",
+          "inventory": {
+            "Oil Flask": {
+              "description": "A stoppered flask of lamp oil",
+              "quantity": 2,
+              "type": "fuel",
+              "tags": ["flammable","lamp fuel"],
+              "properties": {"volume":"half pint"},
+              "consumable": true,
+              "origin": "Fortress kitchen stores"
+            }
+          },
+          "entityName": "Liora"
+        },
+        "Marek": {
+          "entityType": "player",
+          "inventory": {
+            "Bandages": {
+              "description": "A clean roll of bandages",
+              "quantity": 2,
+              "type": "medical",
+              "tags": ["healing","cloth"],
+              "properties": {"sterile":true},
+              "consumable": true,
+              "origin": "Field medic's kit"
+            }
+          },
+          "entityName": "Marek"
+        },
+        "Nessa": {
+          "entityType": "player",
+          "inventory": {
+            "Bell": {
+              "description": "A small silver bell",
+              "type": "signal",
+              "tags": ["silver","audible"],
+              "properties": {"tone":"high"},
+              "origin": "Temple donation box"
+            }
+          },
+          "entityName": "Nessa"
+        },
+        "Orin": {
+          "entityType": "player",
+          "inventory": {
+            "Notebook": {
+              "description": "A blank leather notebook",
+              "quantity": 1,
+              "type": "writing tool",
+              "tags": ["paper","records"],
+              "properties": {"pages":40},
+              "origin": "Records room desk"
+            }
+          },
+          "entityName": "Orin"
+        },
+        "Petra": {
+          "entityType": "player",
+          "inventory": {
+            "Gloves": {
+              "description": "A pair of work gloves",
+              "quantity": 1,
+              "type": "clothing",
+              "tags": ["leather","workwear"],
+              "properties": {"insulated":true},
+              "equipped": true,
+              "origin": "Expedition outfitter"
+            }
+          },
+          "entityName": "Petra"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Alden": {
+          "entityType": "player",
+          "inventory": {
+            "Vault Pass": {
+              "description": "A stamped brass pass for the inner vault",
+              "type": "access token",
+              "tags": ["official","restricted"],
+              "properties": {"clearance":"inner vault","issued_by":"fortress clerk"},
+              "origin": "Fortress records office"
+            }
+          },
+          "location": "Records room",
+          "flags": {"party_leader":true},
+          "entityName": "Alden"
+        },
+        "Briar": {
+          "entityType": "player",
+          "inventory": {
+            "Torch": {
+              "description": "A wax-coated torch",
+              "quantity": 3,
+              "type": "light source",
+              "tags": ["fire","portable"],
+              "properties": {"burn_time_minutes":45},
+              "consumable": true,
+              "origin": "Gatehouse supply chest"
+            }
+          },
+          "entityName": "Briar"
+        },
+        "Corin": {
+          "entityType": "player",
+          "inventory": {
+            "Rations": {
+              "description": "A bundle of trail rations",
+              "quantity": 4,
+              "type": "food",
+              "tags": ["travel","provisions"],
+              "properties": {"servings":4},
+              "consumable": true,
+              "origin": "Roadside provisions stall"
+            }
+          },
+          "entityName": "Corin"
+        },
+        "Della": {
+          "entityType": "player",
+          "inventory": {
+            "Rope": {
+              "description": "A sturdy hemp rope",
+              "quantity": 1,
+              "type": "utility",
+              "tags": ["climbing","hemp"],
+              "properties": {"length_feet":50},
+              "origin": "Quartermaster store"
+            }
+          },
+          "entityName": "Della"
+        },
+        "Eamon": {
+          "entityType": "player",
+          "inventory": {
+            "Lantern": {
+              "description": "A hooded brass lantern",
+              "type": "light source",
+              "tags": ["metal","portable"],
+              "properties": {"fuel":"oil","wind_protected":true},
+              "equipped": true,
+              "origin": "Old fortress armory"
+            }
+          },
+          "entityName": "Eamon"
+        },
+        "Fara": {
+          "entityType": "player",
+          "inventory": {
+            "Compass": {
+              "description": "A reliable brass compass",
+              "type": "navigation",
+              "tags": ["direction","metal"],
+              "properties": {"needle":"magnetic","case":"brass"},
+              "equipped": true,
+              "origin": "Surveyor's kit"
+            }
+          },
+          "entityName": "Fara"
+        },
+        "Garrick": {
+          "entityType": "player",
+          "inventory": {
+            "Map Case": {
+              "description": "A leather map case",
+              "type": "container",
+              "tags": ["leather","maps"],
+              "properties": {"capacity":"small"},
+              "origin": "Traveling cartographer"
+            }
+          },
+          "entityName": "Garrick"
+        },
+        "Hester": {
+          "entityType": "player",
+          "inventory": {
+            "Canteen": {
+              "description": "A full steel canteen",
+              "quantity": 2,
+              "type": "container",
+              "tags": ["water","metal"],
+              "properties": {"capacity_liters":1},
+              "origin": "Expedition outfitter"
+            }
+          },
+          "location": "East corridor",
+          "entityName": "Hester"
+        },
+        "Ilan": {
+          "entityType": "player",
+          "inventory": {
+            "Cloak": {
+              "description": "A weatherproof travel cloak",
+              "type": "clothing",
+              "tags": ["rainproof","travel"],
+              "properties": {"color":"charcoal","fastening":"silver clasp"},
+              "equipped": true,
+              "origin": "Northern tailor"
+            }
+          },
+          "flags": {"on_watch":true},
+          "entityName": "Ilan"
+        },
+        "Jora": {
+          "entityType": "player",
+          "inventory": {
+            "Chalk": {
+              "description": "A small piece of white chalk",
+              "quantity": 5,
+              "type": "writing tool",
+              "tags": ["marking","fragile"],
+              "properties": {"color":"white"},
+              "consumable": true,
+              "origin": "Gatehouse desk"
+            }
+          },
+          "entityName": "Jora"
+        },
+        "Kellan": {
+          "entityType": "player",
+          "inventory": {
+            "Hammer": {
+              "description": "A compact iron hammer",
+              "type": "tool",
+              "tags": ["iron","repair"],
+              "properties": {"head_weight":"one pound"},
+              "equipped": true,
+              "origin": "Blacksmith's bench"
+            }
+          },
+          "entityName": "Kellan"
+        },
+        "Liora": {
+          "entityType": "player",
+          "inventory": {
+            "Oil Flask": {
+              "description": "A stoppered flask of lamp oil",
+              "quantity": 2,
+              "type": "fuel",
+              "tags": ["flammable","lamp fuel"],
+              "properties": {"volume":"half pint"},
+              "consumable": true,
+              "origin": "Fortress kitchen stores"
+            }
+          },
+          "entityName": "Liora"
+        },
+        "Marek": {
+          "entityType": "player",
+          "inventory": {
+            "Bandages": {
+              "description": "A clean roll of bandages",
+              "quantity": 2,
+              "type": "medical",
+              "tags": ["healing","cloth"],
+              "properties": {"sterile":true},
+              "consumable": true,
+              "origin": "Field medic's kit"
+            }
+          },
+          "entityName": "Marek"
+        },
+        "Nessa": {
+          "entityType": "player",
+          "inventory": {
+            "Bell": {
+              "description": "A small silver bell",
+              "type": "signal",
+              "tags": ["silver","audible"],
+              "properties": {"tone":"high"},
+              "origin": "Temple donation box"
+            }
+          },
+          "entityName": "Nessa"
+        },
+        "Orin": {
+          "entityType": "player",
+          "inventory": {
+            "Notebook": {
+              "description": "A blank leather notebook",
+              "quantity": 1,
+              "type": "writing tool",
+              "tags": ["paper","records"],
+              "properties": {"pages":40},
+              "origin": "Records room desk"
+            }
+          },
+          "entityName": "Orin"
+        },
+        "Petra": {
+          "entityType": "player",
+          "inventory": {
+            "Gloves": {
+              "description": "A pair of work gloves",
+              "quantity": 1,
+              "type": "clothing",
+              "tags": ["leather","workwear"],
+              "properties": {"insulated":true},
+              "equipped": true,
+              "origin": "Expedition outfitter"
+            }
+          },
+          "entityName": "Petra"
+        }
+      }
+    },
+    "event": "The party gathers in a quiet records room beneath the old fortress, where dusty shelves line the walls and a brass clock ticks above the clerk's desk. A narrow window lets in a stripe of afternoon light, and the old floorboards creak whenever someone shifts near the table. The group reviews its route while the clerk sorts several unrelated papers and the lamps burn low. Alden passes his Vault Pass to Briar, who hands it to Corin; Corin gives it to Della, Della gives it to Eamon, Eamon passes it to Fara, and Fara hands it to Garrick. Garrick gives the pass to Hester so Hester can present it at the inner gate. Hester then uses the Vault Pass to open the gate, consuming the pass in the process. As the next-to-last action, Hester attempts to pass the already-consumed Vault Pass to Ilan, which is impossible because Hester no longer owns it; the entire sequence must roll back. The final planned handoff to Jora is never reached, while Kellan, Liora, Marek, Nessa, Orin, and Petra remain occupied with their own equipment."
+  },
+  {
+    "id": "case_33",
+    "aiGenerated": true,
+    "complexity": "high",
+    "goal": "Successful sixteen-entity relay that transfers a consumable document through staged owners before its final use",
+    "category": "Logic Limit",
+    "expectedActionResult": "success",
+    "operationCount": 15,
+    "initial": {
+      "entities": {
+        "Ronan": {
+          "entityType": "player",
+          "inventory": {
+            "Warden Seal": {
+              "description": "A single-use wax seal for the eastern archive",
+              "type": "access token",
+              "tags": ["official","single-use"],
+              "properties": {"color":"blue","destination":"eastern archive"},
+              "origin": "Archive registrar"
+            }
+          },
+          "location": "Map room",
+          "flags": {"appointed_leader":true},
+          "entityName": "Ronan"
+        },
+        "Sable": {
+          "entityType": "player",
+          "inventory": {
+            "Lantern": {
+              "description": "A hooded brass lantern",
+              "type": "light source",
+              "tags": ["metal","portable"],
+              "properties": {"fuel":"oil","wind_protected":true},
+              "equipped": true,
+              "origin": "Old fortress armory"
+            }
+          },
+          "entityName": "Sable"
+        },
+        "Tarin": {
+          "entityType": "player",
+          "inventory": {
+            "Rations": {
+              "description": "A bundle of trail rations",
+              "quantity": 4,
+              "type": "food",
+              "tags": ["travel","provisions"],
+              "properties": {"servings":4},
+              "consumable": true,
+              "origin": "Roadside provisions stall"
+            }
+          },
+          "entityName": "Tarin"
+        },
+        "Ula": {
+          "entityType": "player",
+          "inventory": {
+            "Rope": {
+              "description": "A sturdy hemp rope",
+              "quantity": 1,
+              "type": "utility",
+              "tags": ["climbing","hemp"],
+              "properties": {"length_feet":50},
+              "origin": "Quartermaster store"
+            }
+          },
+          "entityName": "Ula"
+        },
+        "Venn": {
+          "entityType": "player",
+          "inventory": {
+            "Compass": {
+              "description": "A reliable brass compass",
+              "type": "navigation",
+              "tags": ["direction","metal"],
+              "properties": {"needle":"magnetic","case":"brass"},
+              "equipped": true,
+              "origin": "Surveyor's kit"
+            }
+          },
+          "entityName": "Venn"
+        },
+        "Wren": {
+          "entityType": "player",
+          "inventory": {
+            "Map Case": {
+              "description": "A leather map case",
+              "type": "container",
+              "tags": ["leather","maps"],
+              "properties": {"capacity":"small"},
+              "origin": "Traveling cartographer"
+            }
+          },
+          "entityName": "Wren"
+        },
+        "Xander": {
+          "entityType": "player",
+          "inventory": {
+            "Canteen": {
+              "description": "A full steel canteen",
+              "quantity": 2,
+              "type": "container",
+              "tags": ["water","metal"],
+              "properties": {"capacity_liters":1},
+              "origin": "Expedition outfitter"
+            }
+          },
+          "location": "North passage",
+          "entityName": "Xander"
+        },
+        "Yara": {
+          "entityType": "player",
+          "inventory": {
+            "Cloak": {
+              "description": "A weatherproof travel cloak",
+              "type": "clothing",
+              "tags": ["rainproof","travel"],
+              "properties": {"color":"charcoal","fastening":"silver clasp"},
+              "equipped": true,
+              "origin": "Northern tailor"
+            }
+          },
+          "flags": {"on_watch":true},
+          "entityName": "Yara"
+        },
+        "Zorin": {
+          "entityType": "player",
+          "inventory": {
+            "Chalk": {
+              "description": "A small piece of white chalk",
+              "quantity": 5,
+              "type": "writing tool",
+              "tags": ["marking","fragile"],
+              "properties": {"color":"white"},
+              "consumable": true,
+              "origin": "Gatehouse desk"
+            }
+          },
+          "entityName": "Zorin"
+        },
+        "Avel": {
+          "entityType": "player",
+          "inventory": {
+            "Hammer": {
+              "description": "A compact iron hammer",
+              "type": "tool",
+              "tags": ["iron","repair"],
+              "properties": {"head_weight":"one pound"},
+              "equipped": true,
+              "origin": "Blacksmith's bench"
+            }
+          },
+          "entityName": "Avel"
+        },
+        "Bren": {
+          "entityType": "player",
+          "inventory": {
+            "Oil Flask": {
+              "description": "A stoppered flask of lamp oil",
+              "quantity": 2,
+              "type": "fuel",
+              "tags": ["flammable","lamp fuel"],
+              "properties": {"volume":"half pint"},
+              "consumable": true,
+              "origin": "Fortress kitchen stores"
+            }
+          },
+          "entityName": "Bren"
+        },
+        "Calia": {
+          "entityType": "player",
+          "inventory": {
+            "Bandages": {
+              "description": "A clean roll of bandages",
+              "quantity": 2,
+              "type": "medical",
+              "tags": ["healing","cloth"],
+              "properties": {"sterile":true},
+              "consumable": true,
+              "origin": "Field medic's kit"
+            }
+          },
+          "entityName": "Calia"
+        },
+        "Doran": {
+          "entityType": "player",
+          "inventory": {
+            "Bell": {
+              "description": "A small silver bell",
+              "type": "signal",
+              "tags": ["silver","audible"],
+              "properties": {"tone":"high"},
+              "origin": "Temple donation box"
+            }
+          },
+          "entityName": "Doran"
+        },
+        "Eira": {
+          "entityType": "player",
+          "inventory": {
+            "Notebook": {
+              "description": "A blank leather notebook",
+              "quantity": 1,
+              "type": "writing tool",
+              "tags": ["paper","records"],
+              "properties": {"pages":40},
+              "origin": "Records room desk"
+            }
+          },
+          "entityName": "Eira"
+        },
+        "Fennel": {
+          "entityType": "player",
+          "inventory": {
+            "Gloves": {
+              "description": "A pair of work gloves",
+              "quantity": 1,
+              "type": "clothing",
+              "tags": ["leather","workwear"],
+              "properties": {"insulated":true},
+              "equipped": true,
+              "origin": "Expedition outfitter"
+            }
+          },
+          "entityName": "Fennel"
+        },
+        "Gilda": {
+          "entityType": "player",
+          "inventory": {
+            "Sewing Kit": {
+              "description": "A small kit of needles and thread",
+              "type": "tool",
+              "tags": ["repair","cloth"],
+              "properties": {"case":"wooden"},
+              "origin": "Traveling tailor"
+            }
+          },
+          "entityName": "Gilda"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Ronan": {"entityType":"player","inventory":{},"location":"Map room","flags":{"appointed_leader":true},"entityName":"Ronan"},
+        "Sable": {
+          "entityType": "player",
+          "inventory": {
+            "Lantern": {
+              "description": "A hooded brass lantern",
+              "type": "light source",
+              "tags": ["metal","portable"],
+              "properties": {"fuel":"oil","wind_protected":true},
+              "equipped": true,
+              "origin": "Old fortress armory"
+            }
+          },
+          "entityName": "Sable"
+        },
+        "Tarin": {
+          "entityType": "player",
+          "inventory": {
+            "Rations": {
+              "description": "A bundle of trail rations",
+              "quantity": 4,
+              "type": "food",
+              "tags": ["travel","provisions"],
+              "properties": {"servings":4},
+              "consumable": true,
+              "origin": "Roadside provisions stall"
+            }
+          },
+          "entityName": "Tarin"
+        },
+        "Ula": {
+          "entityType": "player",
+          "inventory": {
+            "Rope": {
+              "description": "A sturdy hemp rope",
+              "quantity": 1,
+              "type": "utility",
+              "tags": ["climbing","hemp"],
+              "properties": {"length_feet":50},
+              "origin": "Quartermaster store"
+            }
+          },
+          "entityName": "Ula"
+        },
+        "Venn": {
+          "entityType": "player",
+          "inventory": {
+            "Compass": {
+              "description": "A reliable brass compass",
+              "type": "navigation",
+              "tags": ["direction","metal"],
+              "properties": {"needle":"magnetic","case":"brass"},
+              "equipped": true,
+              "origin": "Surveyor's kit"
+            }
+          },
+          "entityName": "Venn"
+        },
+        "Wren": {
+          "entityType": "player",
+          "inventory": {
+            "Map Case": {
+              "description": "A leather map case",
+              "type": "container",
+              "tags": ["leather","maps"],
+              "properties": {"capacity":"small"},
+              "origin": "Traveling cartographer"
+            }
+          },
+          "entityName": "Wren"
+        },
+        "Xander": {
+          "entityType": "player",
+          "inventory": {
+            "Canteen": {
+              "description": "A full steel canteen",
+              "quantity": 2,
+              "type": "container",
+              "tags": ["water","metal"],
+              "properties": {"capacity_liters":1},
+              "origin": "Expedition outfitter"
+            }
+          },
+          "location": "North passage",
+          "entityName": "Xander"
+        },
+        "Yara": {
+          "entityType": "player",
+          "inventory": {
+            "Cloak": {
+              "description": "A weatherproof travel cloak",
+              "type": "clothing",
+              "tags": ["rainproof","travel"],
+              "properties": {"color":"charcoal","fastening":"silver clasp"},
+              "equipped": true,
+              "origin": "Northern tailor"
+            }
+          },
+          "flags": {"on_watch":true},
+          "entityName": "Yara"
+        },
+        "Zorin": {
+          "entityType": "player",
+          "inventory": {
+            "Chalk": {
+              "description": "A small piece of white chalk",
+              "quantity": 5,
+              "type": "writing tool",
+              "tags": ["marking","fragile"],
+              "properties": {"color":"white"},
+              "consumable": true,
+              "origin": "Gatehouse desk"
+            }
+          },
+          "entityName": "Zorin"
+        },
+        "Avel": {
+          "entityType": "player",
+          "inventory": {
+            "Hammer": {
+              "description": "A compact iron hammer",
+              "type": "tool",
+              "tags": ["iron","repair"],
+              "properties": {"head_weight":"one pound"},
+              "equipped": true,
+              "origin": "Blacksmith's bench"
+            }
+          },
+          "entityName": "Avel"
+        },
+        "Bren": {
+          "entityType": "player",
+          "inventory": {
+            "Oil Flask": {
+              "description": "A stoppered flask of lamp oil",
+              "quantity": 2,
+              "type": "fuel",
+              "tags": ["flammable","lamp fuel"],
+              "properties": {"volume":"half pint"},
+              "consumable": true,
+              "origin": "Fortress kitchen stores"
+            }
+          },
+          "entityName": "Bren"
+        },
+        "Calia": {
+          "entityType": "player",
+          "inventory": {
+            "Bandages": {
+              "description": "A clean roll of bandages",
+              "quantity": 2,
+              "type": "medical",
+              "tags": ["healing","cloth"],
+              "properties": {"sterile":true},
+              "consumable": true,
+              "origin": "Field medic's kit"
+            }
+          },
+          "entityName": "Calia"
+        },
+        "Doran": {
+          "entityType": "player",
+          "inventory": {
+            "Bell": {
+              "description": "A small silver bell",
+              "type": "signal",
+              "tags": ["silver","audible"],
+              "properties": {"tone":"high"},
+              "origin": "Temple donation box"
+            }
+          },
+          "entityName": "Doran"
+        },
+        "Eira": {
+          "entityType": "player",
+          "inventory": {
+            "Notebook": {
+              "description": "A blank leather notebook",
+              "quantity": 1,
+              "type": "writing tool",
+              "tags": ["paper","records"],
+              "properties": {"pages":40},
+              "origin": "Records room desk"
+            }
+          },
+          "entityName": "Eira"
+        },
+        "Fennel": {
+          "entityType": "player",
+          "inventory": {
+            "Gloves": {
+              "description": "A pair of work gloves",
+              "quantity": 1,
+              "type": "clothing",
+              "tags": ["leather","workwear"],
+              "properties": {"insulated":true},
+              "equipped": true,
+              "origin": "Expedition outfitter"
+            }
+          },
+          "entityName": "Fennel"
+        },
+        "Gilda": {
+          "entityType": "player",
+          "inventory": {
+            "Sewing Kit": {
+              "description": "A small kit of needles and thread",
+              "type": "tool",
+              "tags": ["repair","cloth"],
+              "properties": {"case":"wooden"},
+              "origin": "Traveling tailor"
+            }
+          },
+          "entityName": "Gilda"
+        }
+      }
+    },
+    "event": "The party spends a damp afternoon in the fortress records wing, where the stone corridors are quiet and the clerks keep their papers in careful stacks. A narrow window looks onto the inner courtyard, and a brass clock above the desk marks time with a faint click. Someone has left a kettle near the cold hearth, while several travelers sort straps, notebooks, and other ordinary belongings before the next watch. Ronan passes his single-use Warden Seal to Sable, who hands it to Tarin; Tarin gives it to Ula, Ula passes it to Venn, and Venn hands it to Wren. Wren gives the seal to Xander, and Xander passes it to Yara so she can carry it to the eastern archive. Yara uses the Warden Seal to authorize entry, consuming the single-use seal in the process. The relay is complete, the seal is gone as intended, and the remaining party members stay occupied with their own equipment."
+  },
+  {
+    "id": "case_34",
+    "aiGenerated": false,
+    "complexity": "high",
+    "goal": "Atomic rejection of interleaved partial-stack transfers and consumptions across twelve entities when a late transfer overdraws the sender despite matching stock already held by the recipient",
+    "category": "Logic Limit",
+    "expectedActionResult": "failure",
+    "operationCount": 24,
+    "initial": {
+      "entities": {
+        "Arlen": {
+          "entityName": "Arlen",
+          "entityType": "player",
+          "inventory": {
+            "Trail Rations": {
+              "description": "Wax-paper packets of dried meat, oatcake, and fruit",
+              "quantity": 6,
+              "type": "food",
+              "tags": ["travel","provisions"],
+              "properties": {"servings_per_packet":1},
+              "consumable": true,
+              "origin": "Keep quartermaster"
+            },
+            "Map Tube": {
+              "description": "A capped leather tube holding the party's charcoal map",
+              "type": "container",
+              "tags": ["maps","leather"],
+              "properties": {"water_resistant":true},
+              "origin": "Westwatch survey room"
+            }
+          },
+          "location": "Broken stair landing",
+          "flags": {"acting_quartermaster":true}
+        },
+        "Bex": {
+          "entityName": "Bex",
+          "entityType": "player",
+          "inventory": {
+            "Torch": {
+              "description": "A pitch-soaked wooden torch",
+              "quantity": 4,
+              "type": "light source",
+              "tags": ["wood","travel","stackable"],
+              "properties": {"burn_time_minutes":60},
+              "consumable": true,
+              "origin": "Gatehouse supply crate"
+            },
+            "Tinderbox": {
+              "description": "A small tin containing flint, steel, and dry tinder",
+              "type": "tool",
+              "tags": ["firemaking","metal"],
+              "properties": {"case":"tin"},
+              "origin": "Bex's travel kit"
+            }
+          }
+        },
+        "Ceryn": {
+          "entityName": "Ceryn",
+          "entityType": "player",
+          "inventory": {
+            "Potion of Healing": {
+              "description": "A stoppered vial of bright red healing liquid",
+              "quantity": 3,
+              "type": "potion",
+              "tags": ["healing","glass","stackable"],
+              "properties": {"seal_color":"white"},
+              "consumable": true,
+              "origin": "Sister Mara's infirmary"
+            }
+          },
+          "flags": {"keeps_medical_supplies":true}
+        },
+        "Daska": {
+          "entityName": "Daska",
+          "entityType": "player",
+          "inventory": {
+            "Oil Flask": {
+              "description": "A clay flask filled with lamp oil",
+              "quantity": 3,
+              "type": "fuel",
+              "tags": ["lamp fuel","fragile","stackable"],
+              "properties": {"volume":"one pint"},
+              "consumable": true,
+              "origin": "Ruined keep storeroom"
+            }
+          },
+          "location": "Broken stair landing"
+        },
+        "Elowen": {
+          "entityName": "Elowen",
+          "entityType": "player",
+          "inventory": {
+            "Rope": {
+              "description": "A tightly coiled length of hemp rope",
+              "quantity": 1,
+              "type": "utility",
+              "tags": ["climbing","hemp"],
+              "properties": {"length_feet":50},
+              "origin": "Bridge wardens' locker"
+            }
+          }
+        },
+        "Fenn": {
+          "entityName": "Fenn",
+          "entityType": "player",
+          "inventory": {
+            "Chalk": {
+              "description": "Stubby sticks of white chalk used to mark cleared passages",
+              "quantity": 5,
+              "type": "writing tool",
+              "tags": ["marking","fragile","stackable"],
+              "properties": {"color":"white"},
+              "consumable": true,
+              "origin": "Gatehouse desk"
+            }
+          }
+        },
+        "Garrick": {
+          "entityName": "Garrick",
+          "entityType": "player",
+          "inventory": {
+            "Compass": {
+              "description": "A brass compass in a scratched round case",
+              "type": "navigation",
+              "tags": ["brass","direction"],
+              "properties": {"needle":"magnetic"},
+              "equipped": true,
+              "origin": "Old surveyor's pack"
+            }
+          }
+        },
+        "Hira": {
+          "entityName": "Hira",
+          "entityType": "player",
+          "inventory": {
+            "Crowbar": {
+              "description": "A short iron crowbar with a flattened end",
+              "type": "tool",
+              "tags": ["iron","leverage"],
+              "properties": {"length_inches":24},
+              "equipped": true,
+              "origin": "Mason's workshop"
+            }
+          },
+          "flags": {"scouting_ahead":true}
+        },
+        "Ivo": {
+          "entityName": "Ivo",
+          "entityType": "player",
+          "inventory": {
+            "Blanket": {
+              "description": "A thick grey wool blanket rolled under the pack",
+              "quantity": 1,
+              "type": "camping gear",
+              "tags": ["wool","bedding"],
+              "properties": {"color":"grey"},
+              "origin": "Roadside outfitter"
+            }
+          }
+        },
+        "Jessa": {
+          "entityName": "Jessa",
+          "entityType": "player",
+          "inventory": {
+            "Waterskin": {
+              "description": "A full leather waterskin with a wooden stopper",
+              "quantity": 2,
+              "type": "container",
+              "tags": ["water","leather","stackable"],
+              "properties": {"capacity_pints":4},
+              "origin": "Caravan provisioner"
+            }
+          }
+        },
+        "Korr": {
+          "entityName": "Korr",
+          "entityType": "player",
+          "inventory": {
+            "Hammer": {
+              "description": "A compact iron hammer wrapped at the grip",
+              "type": "tool",
+              "tags": ["iron","repair"],
+              "properties": {"head_weight":"one pound"},
+              "equipped": true,
+              "origin": "Keep smithy"
+            }
+          }
+        },
+        "Lyra": {
+          "entityName": "Lyra",
+          "entityType": "player",
+          "inventory": {
+            "Hooded Lantern": {
+              "description": "A dented brass lantern with sliding side panels",
+              "type": "light source",
+              "tags": ["brass","portable"],
+              "properties": {"hooded":true,"glass_color":"clear"},
+              "equipped": true,
+              "origin": "North tower watch room"
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Arlen": {
+          "entityName": "Arlen",
+          "entityType": "player",
+          "inventory": {
+            "Trail Rations": {
+              "description": "Wax-paper packets of dried meat, oatcake, and fruit",
+              "quantity": 6,
+              "type": "food",
+              "tags": ["travel","provisions"],
+              "properties": {"servings_per_packet":1},
+              "consumable": true,
+              "origin": "Keep quartermaster"
+            },
+            "Map Tube": {
+              "description": "A capped leather tube holding the party's charcoal map",
+              "type": "container",
+              "tags": ["maps","leather"],
+              "properties": {"water_resistant":true},
+              "origin": "Westwatch survey room"
+            }
+          },
+          "location": "Broken stair landing",
+          "flags": {"acting_quartermaster":true}
+        },
+        "Bex": {
+          "entityName": "Bex",
+          "entityType": "player",
+          "inventory": {
+            "Torch": {
+              "description": "A pitch-soaked wooden torch",
+              "quantity": 4,
+              "type": "light source",
+              "tags": ["wood","travel","stackable"],
+              "properties": {"burn_time_minutes":60},
+              "consumable": true,
+              "origin": "Gatehouse supply crate"
+            },
+            "Tinderbox": {
+              "description": "A small tin containing flint, steel, and dry tinder",
+              "type": "tool",
+              "tags": ["firemaking","metal"],
+              "properties": {"case":"tin"},
+              "origin": "Bex's travel kit"
+            }
+          }
+        },
+        "Ceryn": {
+          "entityName": "Ceryn",
+          "entityType": "player",
+          "inventory": {
+            "Potion of Healing": {
+              "description": "A stoppered vial of bright red healing liquid",
+              "quantity": 3,
+              "type": "potion",
+              "tags": ["healing","glass","stackable"],
+              "properties": {"seal_color":"white"},
+              "consumable": true,
+              "origin": "Sister Mara's infirmary"
+            }
+          },
+          "flags": {"keeps_medical_supplies":true}
+        },
+        "Daska": {
+          "entityName": "Daska",
+          "entityType": "player",
+          "inventory": {
+            "Oil Flask": {
+              "description": "A clay flask filled with lamp oil",
+              "quantity": 3,
+              "type": "fuel",
+              "tags": ["lamp fuel","fragile","stackable"],
+              "properties": {"volume":"one pint"},
+              "consumable": true,
+              "origin": "Ruined keep storeroom"
+            }
+          },
+          "location": "Broken stair landing"
+        },
+        "Elowen": {
+          "entityName": "Elowen",
+          "entityType": "player",
+          "inventory": {
+            "Rope": {
+              "description": "A tightly coiled length of hemp rope",
+              "quantity": 1,
+              "type": "utility",
+              "tags": ["climbing","hemp"],
+              "properties": {"length_feet":50},
+              "origin": "Bridge wardens' locker"
+            }
+          }
+        },
+        "Fenn": {
+          "entityName": "Fenn",
+          "entityType": "player",
+          "inventory": {
+            "Chalk": {
+              "description": "Stubby sticks of white chalk used to mark cleared passages",
+              "quantity": 5,
+              "type": "writing tool",
+              "tags": ["marking","fragile","stackable"],
+              "properties": {"color":"white"},
+              "consumable": true,
+              "origin": "Gatehouse desk"
+            }
+          }
+        },
+        "Garrick": {
+          "entityName": "Garrick",
+          "entityType": "player",
+          "inventory": {
+            "Compass": {
+              "description": "A brass compass in a scratched round case",
+              "type": "navigation",
+              "tags": ["brass","direction"],
+              "properties": {"needle":"magnetic"},
+              "equipped": true,
+              "origin": "Old surveyor's pack"
+            }
+          }
+        },
+        "Hira": {
+          "entityName": "Hira",
+          "entityType": "player",
+          "inventory": {
+            "Crowbar": {
+              "description": "A short iron crowbar with a flattened end",
+              "type": "tool",
+              "tags": ["iron","leverage"],
+              "properties": {"length_inches":24},
+              "equipped": true,
+              "origin": "Mason's workshop"
+            }
+          },
+          "flags": {"scouting_ahead":true}
+        },
+        "Ivo": {
+          "entityName": "Ivo",
+          "entityType": "player",
+          "inventory": {
+            "Blanket": {
+              "description": "A thick grey wool blanket rolled under the pack",
+              "quantity": 1,
+              "type": "camping gear",
+              "tags": ["wool","bedding"],
+              "properties": {"color":"grey"},
+              "origin": "Roadside outfitter"
+            }
+          }
+        },
+        "Jessa": {
+          "entityName": "Jessa",
+          "entityType": "player",
+          "inventory": {
+            "Waterskin": {
+              "description": "A full leather waterskin with a wooden stopper",
+              "quantity": 2,
+              "type": "container",
+              "tags": ["water","leather","stackable"],
+              "properties": {"capacity_pints":4},
+              "origin": "Caravan provisioner"
+            }
+          }
+        },
+        "Korr": {
+          "entityName": "Korr",
+          "entityType": "player",
+          "inventory": {
+            "Hammer": {
+              "description": "A compact iron hammer wrapped at the grip",
+              "type": "tool",
+              "tags": ["iron","repair"],
+              "properties": {"head_weight":"one pound"},
+              "equipped": true,
+              "origin": "Keep smithy"
+            }
+          }
+        },
+        "Lyra": {
+          "entityName": "Lyra",
+          "entityType": "player",
+          "inventory": {
+            "Hooded Lantern": {
+              "description": "A dented brass lantern with sliding side panels",
+              "type": "light source",
+              "tags": ["brass","portable"],
+              "properties": {"hooded":true,"glass_color":"clear"},
+              "equipped": true,
+              "origin": "North tower watch room"
+            }
+          }
+        }
+      }
+    },
+    "event": "ok quick invintory cleanup from last nights game cause we did all this on scrap paper and now im putting it in as one update. Arlen gives 2 of his trail rations to Bex, and Ceryn passes Daska one healing potion. Bex gives one of those rations to Elowen (so he kept the other one), then Daska drinks the potion after the stair thing, its empty/gone. Bex hands 2 of his torches to Fenn while Daska gives Lyra one oil flask for the hooded lantern. Fenn passes ONE torch to Garrick, not both, and Lyra emptys that oil into her lantern so the flask is used up. Elowen eats the ration Bex gave her during the rest. Later Arlen gives 2 more rations to Jessa, Jessa passes one of them to Korr and he eats it. Garrick then hands the torch he got from Fenn over to Hira. At the end Fenn says he gives Hira 2 more torches, but that cant work, Fenn only has 1 left by then. Hira already having Garricks torch doesnt somehow make Fenn own two. So the whole update should fail and roll back, none of this recap gets saved. Ivo was gonna pass his blanket to Lyra after that but we never got that far."
+  },
+  {
+    "id": "case_35",
+    "aiGenerated": true,
+    "complexity": "high",
+    "goal": "Twenty-five-entity bidirectional cascading transfer scenario testing whether ownership reasoning degrades at extreme scale while all valid operations still succeed",
+    "category": "Logic Limit",
+    "expectedActionResult": "success",
+    "operationCount": 129,
+    "initial": {
+      "entities": {
+        "Asha": {
+          "entityName": "Asha",
+          "entityType": "player",
+          "inventory": {
+            "Sealed Dispatch": {
+              "description": "A folded dispatch sealed with dark green wax",
+              "quantity": 1,
+              "type": "document",
+              "tags": ["sealed","expedition","fragile"],
+              "properties": {"sealColor":"dark green","destination":"east gate"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Expedition command tent"
+            },
+            "Compass": {"description":"A brass compass in a scratched round case"}
+          },
+          "location": "Broken aqueduct relay, position 01",
+          "flags": {"expeditionLeader":true}
+        },
+        "Brann": {
+          "entityName": "Brann",
+          "entityType": "npc",
+          "inventory": {
+            "Torch": {
+              "description": "Resin-soaked wooden torches",
+              "quantity": 2,
+              "type": "light source",
+              "tags": ["wood","stackable"],
+              "properties": {"burnTimeMinutes":60},
+              "combinableWith": ["Tinderbox"],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Gatehouse supply crate"
+            }
+          },
+          "location": "Broken aqueduct relay, position 02",
+          "flags": {"hireling":true,"torchBearer":true}
+        },
+        "Cerys": {
+          "entityName": "Cerys",
+          "entityType": "player",
+          "inventory": {"Bandages":{"description":"Clean linen bandages wrapped in oilcloth","quantity":2,"consumable":true}},
+          "location": "Broken aqueduct relay, position 03",
+          "flags": {}
+        },
+        "Daro": {
+          "entityName": "Daro",
+          "entityType": "npc",
+          "inventory": {"Rope":{"description":"A fifty-foot coil of hemp rope"}},
+          "location": "Broken aqueduct relay, position 04",
+          "flags": {"hireling":true,"guard":true}
+        },
+        "Elian": {
+          "entityName": "Elian",
+          "entityType": "player",
+          "inventory": {"Canteen":{"description":"A dented steel canteen with a cork stopper"}},
+          "location": "Broken aqueduct relay, position 05",
+          "flags": {}
+        },
+        "Fara": {
+          "entityName": "Fara",
+          "entityType": "npc",
+          "inventory": {
+            "Trail Rations": {
+              "description": "Wrapped portions of dried meat, oatcake, and fruit",
+              "quantity": 3,
+              "type": "food",
+              "tags": ["travel","stackable"],
+              "properties": {"servingsPerPacket":1},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Keep quartermaster"
+            }
+          },
+          "location": "Broken aqueduct relay, position 06",
+          "flags": {"hireling":true,"porter":true}
+        },
+        "Galen": {
+          "entityName": "Galen",
+          "entityType": "player",
+          "inventory": {"Hammer":{"description":"A compact iron hammer wrapped at the grip"}},
+          "location": "Broken aqueduct relay, position 07",
+          "flags": {}
+        },
+        "Hesta": {
+          "entityName": "Hesta",
+          "entityType": "npc",
+          "inventory": {
+            "Potion of Healing": {
+              "description": "A stoppered vial of bright red healing liquid",
+              "quantity": 1,
+              "type": "potion",
+              "tags": ["healing","glass"],
+              "properties": {"sealColor":"white"},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Field infirmary"
+            },
+            "Blanket": {"description":"A rolled grey wool blanket"}
+          },
+          "location": "Broken aqueduct relay, position 08",
+          "flags": {"hireling":true,"fieldMedic":true}
+        },
+        "Iven": {
+          "entityName": "Iven",
+          "entityType": "npc",
+          "inventory": {"Tinderbox":{"description":"A small tin containing flint, steel, and dry tinder"}},
+          "location": "Broken aqueduct relay, position 09",
+          "flags": {"hireling":true,"porter":true}
+        },
+        "Jora": {
+          "entityName": "Jora",
+          "entityType": "player",
+          "inventory": {"Map Scroll":{"description":"A charcoal map of the ruined aqueduct"}},
+          "location": "Broken aqueduct relay, position 10",
+          "flags": {}
+        },
+        "Kellan": {
+          "entityName": "Kellan",
+          "entityType": "npc",
+          "inventory": {"Grappling Hook":{"description":"A three-pronged iron grappling hook"}},
+          "location": "Broken aqueduct relay, position 11",
+          "flags": {"hireling":true,"guard":true}
+        },
+        "Lysa": {
+          "entityName": "Lysa",
+          "entityType": "npc",
+          "inventory": {"Hooded Lantern":{"description":"A brass lantern with sliding shutters","equipped":true}},
+          "location": "Broken aqueduct relay, position 12",
+          "flags": {"hireling":true,"lampBearer":true}
+        },
+        "Marek": {
+          "entityName": "Marek",
+          "entityType": "player",
+          "inventory": {
+            "Crowbar": {
+              "description": "A short iron crowbar with a flattened end",
+              "quantity": 1,
+              "type": "tool",
+              "tags": ["iron","leverage"],
+              "properties": {"lengthInches":24},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Mason's workshop"
+            },
+            "Map Tube": {"description":"A capped leather tube for rolled documents"}
+          },
+          "location": "Broken aqueduct relay, position 13",
+          "flags": {}
+        },
+        "Nessa": {
+          "entityName": "Nessa",
+          "entityType": "npc",
+          "inventory": {"Signal Bell":{"description":"A thumb-sized silver bell with a red leather loop"}},
+          "location": "Broken aqueduct relay, position 14",
+          "flags": {"hireling":true,"scout":true}
+        },
+        "Orin": {
+          "entityName": "Orin",
+          "entityType": "npc",
+          "inventory": {"Pitons":{"description":"Four wedge-shaped iron climbing spikes","quantity":4}},
+          "location": "Broken aqueduct relay, position 15",
+          "flags": {"hireling":true,"porter":true}
+        },
+        "Pella": {
+          "entityName": "Pella",
+          "entityType": "player",
+          "inventory": {"Waterskin":{"description":"Full leather waterskins with wooden stoppers","quantity":2}},
+          "location": "Broken aqueduct relay, position 16",
+          "flags": {}
+        },
+        "Quill": {
+          "entityName": "Quill",
+          "entityType": "npc",
+          "inventory": {"Notebook":{"description":"A leather notebook filled with expedition tallies"}},
+          "location": "Broken aqueduct relay, position 17",
+          "flags": {"hireling":true,"scribe":true}
+        },
+        "Rhea": {
+          "entityName": "Rhea",
+          "entityType": "npc",
+          "inventory": {"Healer's Kit":{"description":"A canvas pouch of ordinary medical supplies"}},
+          "location": "Broken aqueduct relay, position 18",
+          "flags": {"hireling":true,"scout":true}
+        },
+        "Soren": {
+          "entityName": "Soren",
+          "entityType": "player",
+          "inventory": {"Shovel":{"description":"A narrow expedition shovel with an ash handle"}},
+          "location": "Broken aqueduct relay, position 19",
+          "flags": {}
+        },
+        "Tamsin": {
+          "entityName": "Tamsin",
+          "entityType": "npc",
+          "inventory": {
+            "Chalk": {
+              "description": "Short sticks of white marking chalk",
+              "quantity": 2,
+              "type": "writing tool",
+              "tags": ["marking","stackable"],
+              "properties": {"color":"white"},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Gatehouse desk"
+            }
+          },
+          "location": "Broken aqueduct relay, position 20",
+          "flags": {"hireling":true,"guide":true}
+        },
+        "Ulric": {
+          "entityName": "Ulric",
+          "entityType": "npc",
+          "inventory": {
+            "Oil Flask": {
+              "description": "Sealed clay flasks filled with lamp oil",
+              "quantity": 2,
+              "type": "fuel",
+              "tags": ["lamp fuel","stackable"],
+              "properties": {"volume":"one pint"},
+              "combinableWith": ["Hooded Lantern"],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Keep storeroom"
+            }
+          },
+          "location": "Broken aqueduct relay, position 21",
+          "flags": {"hireling":true,"porter":true}
+        },
+        "Vela": {
+          "entityName": "Vela",
+          "entityType": "player",
+          "inventory": {"Spyglass":{"description":"A collapsible brass spyglass in a leather sleeve","equipped":true}},
+          "location": "Broken aqueduct relay, position 22",
+          "flags": {}
+        },
+        "Wren": {
+          "entityName": "Wren",
+          "entityType": "npc",
+          "inventory": {"Sewing Kit":{"description":"A wooden case holding needles and waxed thread"}},
+          "location": "Broken aqueduct relay, position 23",
+          "flags": {"hireling":true,"guard":true}
+        },
+        "Xara": {
+          "entityName": "Xara",
+          "entityType": "npc",
+          "inventory": {"Coil of Twine":{"description":"A palm-sized coil of waxed brown twine"}},
+          "location": "Broken aqueduct relay, position 24",
+          "flags": {"hireling":true,"porter":true}
+        },
+        "Yorik": {
+          "entityName": "Yorik",
+          "entityType": "npc",
+          "inventory": {
+            "Brass Winch Key": {
+              "description": "A heavy brass key with a forked bit",
+              "quantity": 1,
+              "type": "key",
+              "tags": ["brass","winch","east gate"],
+              "properties": {"bitShape":"forked","destination":"west capstan"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "East gate winch housing"
+            },
+            "Hooded Cloak": {"description":"A rain-darkened wool cloak with a deep hood","equipped":true}
+          },
+          "location": "Broken aqueduct relay, position 25",
+          "flags": {"hireling":true,"winchKeeper":true}
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Asha": {
+          "entityName": "Asha",
+          "entityType": "player",
+          "inventory": {
+            "Compass": {"description":"A brass compass in a scratched round case"},
+            "Brass Winch Key": {
+              "description": "A heavy brass key with a forked bit",
+              "quantity": 1,
+              "type": "key",
+              "tags": ["brass","winch","east gate"],
+              "properties": {"bitShape":"forked","destination":"west capstan"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "East gate winch housing"
+            }
+          },
+          "location": "Broken aqueduct relay, position 01",
+          "flags": {"expeditionLeader":true}
+        },
+        "Brann": {
+          "entityName": "Brann",
+          "entityType": "npc",
+          "inventory": {
+            "Torch": {
+              "description": "Resin-soaked wooden torches",
+              "quantity": 1,
+              "type": "light source",
+              "tags": ["wood","stackable"],
+              "properties": {"burnTimeMinutes":60},
+              "combinableWith": ["Tinderbox"],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Gatehouse supply crate"
+            }
+          },
+          "location": "Broken aqueduct relay, position 02",
+          "flags": {"hireling":true,"torchBearer":true}
+        },
+        "Cerys": {
+          "entityName": "Cerys",
+          "entityType": "player",
+          "inventory": {"Bandages":{"description":"Clean linen bandages wrapped in oilcloth","quantity":2,"consumable":true}},
+          "location": "Broken aqueduct relay, position 03",
+          "flags": {}
+        },
+        "Daro": {
+          "entityName": "Daro",
+          "entityType": "npc",
+          "inventory": {"Rope":{"description":"A fifty-foot coil of hemp rope"}},
+          "location": "Broken aqueduct relay, position 04",
+          "flags": {"hireling":true,"guard":true}
+        },
+        "Elian": {
+          "entityName": "Elian",
+          "entityType": "player",
+          "inventory": {"Canteen":{"description":"A dented steel canteen with a cork stopper"}},
+          "location": "Broken aqueduct relay, position 05",
+          "flags": {}
+        },
+        "Fara": {
+          "entityName": "Fara",
+          "entityType": "npc",
+          "inventory": {
+            "Trail Rations": {
+              "description": "Wrapped portions of dried meat, oatcake, and fruit",
+              "quantity": 2,
+              "type": "food",
+              "tags": ["travel","stackable"],
+              "properties": {"servingsPerPacket":1},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Keep quartermaster"
+            }
+          },
+          "location": "Broken aqueduct relay, position 06",
+          "flags": {"hireling":true,"porter":true}
+        },
+        "Galen": {
+          "entityName": "Galen",
+          "entityType": "player",
+          "inventory": {"Hammer":{"description":"A compact iron hammer wrapped at the grip"}},
+          "location": "Broken aqueduct relay, position 07",
+          "flags": {}
+        },
+        "Hesta": {
+          "entityName": "Hesta",
+          "entityType": "npc",
+          "inventory": {"Blanket":{"description":"A rolled grey wool blanket"}},
+          "location": "Broken aqueduct relay, position 08",
+          "flags": {"hireling":true,"fieldMedic":true}
+        },
+        "Iven": {
+          "entityName": "Iven",
+          "entityType": "npc",
+          "inventory": {"Tinderbox":{"description":"A small tin containing flint, steel, and dry tinder"}},
+          "location": "Broken aqueduct relay, position 09",
+          "flags": {"hireling":true,"porter":true}
+        },
+        "Jora": {
+          "entityName": "Jora",
+          "entityType": "player",
+          "inventory": {"Map Scroll":{"description":"A charcoal map of the ruined aqueduct"}},
+          "location": "Broken aqueduct relay, position 10",
+          "flags": {}
+        },
+        "Kellan": {
+          "entityName": "Kellan",
+          "entityType": "npc",
+          "inventory": {"Grappling Hook":{"description":"A three-pronged iron grappling hook"}},
+          "location": "Broken aqueduct relay, position 11",
+          "flags": {"hireling":true,"guard":true}
+        },
+        "Lysa": {
+          "entityName": "Lysa",
+          "entityType": "npc",
+          "inventory": {"Hooded Lantern":{"description":"A brass lantern with sliding shutters","equipped":true}},
+          "location": "Broken aqueduct relay, position 12",
+          "flags": {"hireling":true,"lampBearer":true}
+        },
+        "Marek": {
+          "entityName": "Marek",
+          "entityType": "player",
+          "inventory": {
+            "Crowbar": {
+              "description": "A short iron crowbar with a flattened end",
+              "quantity": 1,
+              "type": "tool",
+              "tags": ["iron","leverage"],
+              "properties": {"lengthInches":24},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Mason's workshop"
+            },
+            "Map Tube": {"description":"A capped leather tube for rolled documents"}
+          },
+          "location": "Broken aqueduct relay, position 13",
+          "flags": {}
+        },
+        "Nessa": {
+          "entityName": "Nessa",
+          "entityType": "npc",
+          "inventory": {"Signal Bell":{"description":"A thumb-sized silver bell with a red leather loop"}},
+          "location": "Broken aqueduct relay, position 14",
+          "flags": {"hireling":true,"scout":true}
+        },
+        "Orin": {
+          "entityName": "Orin",
+          "entityType": "npc",
+          "inventory": {"Pitons":{"description":"Four wedge-shaped iron climbing spikes","quantity":4}},
+          "location": "Broken aqueduct relay, position 15",
+          "flags": {"hireling":true,"porter":true}
+        },
+        "Pella": {
+          "entityName": "Pella",
+          "entityType": "player",
+          "inventory": {"Waterskin":{"description":"Full leather waterskins with wooden stoppers","quantity":2}},
+          "location": "Broken aqueduct relay, position 16",
+          "flags": {}
+        },
+        "Quill": {
+          "entityName": "Quill",
+          "entityType": "npc",
+          "inventory": {"Notebook":{"description":"A leather notebook filled with expedition tallies"}},
+          "location": "Broken aqueduct relay, position 17",
+          "flags": {"hireling":true,"scribe":true}
+        },
+        "Rhea": {
+          "entityName": "Rhea",
+          "entityType": "npc",
+          "inventory": {"Healer's Kit":{"description":"A canvas pouch of ordinary medical supplies"}},
+          "location": "Broken aqueduct relay, position 18",
+          "flags": {"hireling":true,"scout":true}
+        },
+        "Soren": {
+          "entityName": "Soren",
+          "entityType": "player",
+          "inventory": {"Shovel":{"description":"A narrow expedition shovel with an ash handle"}},
+          "location": "Broken aqueduct relay, position 19",
+          "flags": {}
+        },
+        "Tamsin": {
+          "entityName": "Tamsin",
+          "entityType": "npc",
+          "inventory": {
+            "Chalk": {
+              "description": "Short sticks of white marking chalk",
+              "quantity": 1,
+              "type": "writing tool",
+              "tags": ["marking","stackable"],
+              "properties": {"color":"white"},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Gatehouse desk"
+            }
+          },
+          "location": "Broken aqueduct relay, position 20",
+          "flags": {"hireling":true,"guide":true}
+        },
+        "Ulric": {
+          "entityName": "Ulric",
+          "entityType": "npc",
+          "inventory": {
+            "Oil Flask": {
+              "description": "Sealed clay flasks filled with lamp oil",
+              "quantity": 1,
+              "type": "fuel",
+              "tags": ["lamp fuel","stackable"],
+              "properties": {"volume":"one pint"},
+              "combinableWith": ["Hooded Lantern"],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Keep storeroom"
+            }
+          },
+          "location": "Broken aqueduct relay, position 21",
+          "flags": {"hireling":true,"porter":true}
+        },
+        "Vela": {
+          "entityName": "Vela",
+          "entityType": "player",
+          "inventory": {"Spyglass":{"description":"A collapsible brass spyglass in a leather sleeve","equipped":true}},
+          "location": "Broken aqueduct relay, position 22",
+          "flags": {}
+        },
+        "Wren": {
+          "entityName": "Wren",
+          "entityType": "npc",
+          "inventory": {"Sewing Kit":{"description":"A wooden case holding needles and waxed thread"}},
+          "location": "Broken aqueduct relay, position 23",
+          "flags": {"hireling":true,"guard":true}
+        },
+        "Xara": {
+          "entityName": "Xara",
+          "entityType": "npc",
+          "inventory": {"Coil of Twine":{"description":"A palm-sized coil of waxed brown twine"}},
+          "location": "Broken aqueduct relay, position 24",
+          "flags": {"hireling":true,"porter":true}
+        },
+        "Yorik": {
+          "entityName": "Yorik",
+          "entityType": "npc",
+          "inventory": {
+            "Hooded Cloak": {"description":"A rain-darkened wool cloak with a deep hood","equipped":true},
+            "Sealed Dispatch": {
+              "description": "A folded dispatch sealed with dark green wax",
+              "quantity": 1,
+              "type": "document",
+              "tags": ["sealed","expedition","fragile"],
+              "properties": {"sealColor":"dark green","destination":"east gate"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Expedition command tent"
+            }
+          },
+          "location": "Broken aqueduct relay, position 25",
+          "flags": {"hireling":true,"winchKeeper":true}
+        }
+      }
+    },
+    "event": "ok this is the absolutely stupid-long aqueduct inventory recap from sunday, sorry in advance. We had the 9 actual party members plus all the hired guards/porters stretched single file over the broken bit, and I put everybodys name in the tracker because this time it actually matters who held what. West to east the line was Asha, Brann, Cerys, Daro, Elian, Fara, Galen, Hesta, Iven, Jora, Kellan, Lysa, Marek, Nessa, Orin, Pella, Quill, Rhea, Soren, Tamsin, Ulric, Vela, Wren, Xara and Yorik.\n\nFirst thing was Ashas Sealed Dispatch going all the way to the east gate. Asha gave it to Brann, Brann to Cerys, Cerys to Daro, Daro to Elian, Elian to Fara, Fara to Galen, Galen to Hesta, Hesta to Iven, Iven to Jora, Jora to Kellan, Kellan to Lysa, Lysa to Marek, Marek to Nessa, Nessa to Orin, Orin to Pella, Pella to Quill, Quill to Rhea, Rhea to Soren, Soren to Tamsin, Tamsin to Ulric, Ulric to Vela, Vela to Wren, Wren to Xara and Xara finally gave it to Yorik. Yorik keeps the dispatch.\n\nAt the same time Yoriks Brass Winch Key had to come back west through the same line. Yorik handed it to Xara, Xara to Wren, Wren to Vela, Vela to Ulric, Ulric to Tamsin, Tamsin to Soren, Soren to Rhea, Rhea to Quill, Quill to Pella, Pella to Orin, Orin to Nessa, Nessa to Marek, Marek to Lysa, Lysa to Kellan, Kellan to Jora, Jora to Iven, Iven to Hesta, Hesta to Galen, Galen to Fara, Fara to Elian, Elian to Daro, Daro to Cerys, Cerys to Brann and Brann gave it to Asha. Asha keeps the key. We alternated the two directions in play but im writing the routes seperate so this doesnt become total word soup. Around the middle the packet and key both passed through Mareks hands, thats intended and isnt a duplicate.\n\nThen there was the potion relay because Rhea was hurt and couldnt get back across. Hesta passed her only Potion of Healing to Iven, Iven gave it to Jora, Jora to Kellan, Kellan to Lysa, Lysa to Marek, Marek to Nessa, Nessa to Orin, Orin to Pella, Pella to Quill and Quill handed it to Rhea. Rhea drank the whole thing, so that exact potion is used up and nobody has it after. Also Marek loaned his Crowbar to Nessa for the bent railing, Nessa passed it to Orin, Orin gave it to Pella, and Pella handed the same crowbar back to Marek when they were done. It ends with Marek like it started, dont make a second one just because it went around the middle group.\n\nLast little supply stuff: Branns first torch burned out so his torch stack goes from 2 to 1. Fara ate 1 of her 3 trail rations, Tamsin used up 1 of her 2 chalk sticks marking the safe stones, and Ulric emptied 1 of his 2 oil flasks into the old wall lamp. All of those are normal successful uses. Thats the full recap, every handoff worked, the two end items really did swap sides through the whole chain, and every unrelated item/location/flag stays exactly how it was."
+  }
+]

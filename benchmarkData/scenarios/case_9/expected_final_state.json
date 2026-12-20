@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "Arannis": {
+      "entityType": "player",
+      "inventory": {
+        "Longbow": {"description":"A standard Longbow"},
+        "Leather Armor": {"description":"A standard Leather Armor"},
+        "Quiver of Arrows": {"description":"A standard Quiver of Arrows"},
+        "Waterskin": {"description":"A standard Waterskin"},
+        "Radiant Mushroom": {"description":"A standard Radiant Mushroom"}
+      },
+      "entityName": "Arannis"
+    },
+    "Kaelen": {
+      "entityType": "player",
+      "inventory": {
+        "Iron Longsword": {"description":"A standard Iron Longsword"},
+        "Chainmail": {"description":"A standard Chainmail"},
+        "Health Potion": {"description":"A standard Health Potion"},
+        "Amethyst Ring": {"description":"A standard Amethyst Ring"}
+      },
+      "entityName": "Kaelen"
+    },
+    "Lyra": {
+      "entityType": "player",
+      "inventory": {
+        "Silver Dagger": {"description":"A standard Silver Dagger"},
+        "Thieves Tools": {"description":"A standard Thieves Tools"},
+        "Lockpick": {"description":"A standard Lockpick"}
+      },
+      "entityName": "Lyra"
+    },
+    "Thorne": {
+      "entityType": "player",
+      "inventory": {
+        "Warhammer": {"description":"A standard Warhammer"},
+        "Holy Symbol": {"description":"A standard Holy Symbol"},
+        "Iron Rations": {"description":"A standard Iron Rations"},
+        "Rope": {"description":"A standard Rope"}
+      },
+      "entityName": "Thorne"
+    },
+    "Vex": {
+      "entityType": "player",
+      "inventory": {
+        "Yew Wand": {"description":"A standard Yew Wand"},
+        "Spellbook": {"description":"A standard Spellbook"},
+        "Cloak of Elvenkind": {"description":"A standard Cloak of Elvenkind"}
+      },
+      "entityName": "Vex"
+    }
+  }
+}

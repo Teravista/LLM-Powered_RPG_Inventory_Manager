@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud_GPT_6_1_Terra benchmark summary</title>
+  <style>
+    :root { color-scheme: light; --ink:#17201b; --muted:#65716a; --paper:#f3f5f1; --panel:#fff; --line:#dce2dc; --green:#16804a; --amber:#c27b0a; --red:#c53b36; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 Georgia, 'Times New Roman', serif; }
+    main { width:min(1180px, calc(100% - 32px)); margin:32px auto 64px; } .hero { padding:28px 0 24px; border-bottom:2px solid var(--ink); }
+    h1 { margin:0 0 8px; font-size:clamp(30px, 5vw, 54px); font-weight:500; letter-spacing:0; } .subtitle,.meta { color:var(--muted); }
+    .overview-head .run-progress { color:var(--ink); font-weight:700; margin:4px 0 10px; }
+    .overview-head .unresolved-request { color:var(--ink); border-left:3px solid var(--amber); padding-left:10px; }
+    .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1px; margin:24px 0 36px; background:var(--line); border:1px solid var(--line); }
+    .metric { min-height:116px; padding:18px; background:var(--panel); } .metric strong { display:block; font:700 30px/1.1 Consolas, monospace; } .metric span { display:block; margin-top:9px; color:var(--muted); }
+    .metric.good strong { color:var(--green); } .metric.outcomes strong { font-size:16px; line-height:1.5; } .section-title { font-size:23px; font-weight:500; } .cases { display:grid; gap:14px; }
+    .overview { min-height:calc(100vh - 64px); display:grid; grid-template-rows:auto auto 1fr auto; gap:18px; align-content:start; padding-bottom:30px; border-bottom:2px solid var(--ink); } .overview-head { display:flex; justify-content:space-between; align-items:end; gap:20px; border-bottom:2px solid var(--ink); padding-bottom:14px; } .overview-head h1 { font-size:30px; } .overview-head p { margin:4px 0 0; color:var(--muted); } .version-strip { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:7px; color:var(--muted); font-size:11px; } .version-strip b { color:var(--ink); font:700 11px Consolas,monospace; } .overview-result { text-align:right; } .overview-result strong { display:block; color:var(--green); font:700 40px/1 Consolas,monospace; } .overview-result span { font-size:13px; }
+    .run-accounting { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); border:1px solid var(--line); background:var(--line); gap:1px; } .run-accounting>div { min-width:0; padding:13px; background:#eef2ed; } .run-accounting b { display:block; font:700 17px Consolas,monospace; overflow-wrap:anywhere; } .run-accounting span { color:var(--muted); font-size:11px; }
+    .overview-numbers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--line); background:var(--line); gap:1px; } .overview-numbers>div { min-width:0; padding:13px; background:var(--panel); } .overview-numbers b { display:block; font:700 18px Consolas,monospace; overflow-wrap:anywhere; } .overview-numbers span { color:var(--muted); font-size:12px; } .overview-secondary { display:flex; align-items:center; gap:22px; margin:-10px 0 0; padding:7px 10px; color:var(--muted); background:#e9ede8; border-left:3px solid #aeb8b0; font-size:11px; } .overview-secondary span:first-child { margin-right:auto; } .overview-secondary b { color:#465149; font:700 12px Consolas,monospace; } .overview-secondary small { display:block; font-size:10px; } .overview-groups { display:grid; gap:14px; } .overview-group h2 { display:flex; align-items:baseline; gap:9px; margin:0 0 6px; font-size:14px; } .overview-group h2 span { color:var(--muted); font:10px Consolas,monospace; font-weight:400; } .overview-cases { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+    .overview-tile { min-width:0; padding:11px; background:var(--panel); border:1px solid var(--line); border-top:4px solid var(--red); } .overview-tile.pass { border-top-color:var(--green); } .overview-tile>div:first-child { display:flex; justify-content:space-between; gap:6px; font:12px Consolas,monospace; } .overview-tile>div:first-child a { color:var(--ink); text-decoration-color:#9aa69d; text-underline-offset:3px; } .overview-tile>div:first-child a:hover { color:var(--green); } .overview-tile>div:first-child em { color:var(--muted); font-style:normal; font-weight:400; } .overview-tile>div:first-child span { color:var(--red); font-weight:700; } .overview-tile.pass>div:first-child span { color:var(--green); } .tile-score-labels,.tile-score-values,.tile-description-labels,.tile-description-values { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .overview-tile .score-title { margin-top:7px; color:var(--ink); font-size:10px; } .tile-score-labels { margin-top:2px; color:var(--muted); font-size:9px; } .tile-score-labels span:last-child,.tile-score-values strong:last-child,.tile-description-labels span:last-child,.tile-description-values span:last-child { text-align:right; } .tile-score-values { margin-top:1px; font:12px Consolas,monospace; } .overview-tile small { display:block; margin-top:7px; color:var(--muted); } .overview-tile .description-title { margin-top:6px; font-size:10px; } .tile-description-labels { margin-top:2px; color:var(--muted); font-size:8px; opacity:.75; } .tile-description-values { margin-top:1px; color:var(--muted); font:10px Consolas,monospace; opacity:.8; } .overview-key { margin:0; color:var(--muted); font-size:12px; }
+    .case { padding:20px; background:var(--panel); border:1px solid var(--line); border-left:5px solid var(--red); scroll-margin-top:16px; } .case.pass { border-left-color:var(--green); }
+    .case header { display:flex; justify-content:space-between; gap:16px; align-items:start; } .case h2 { margin:2px 0 0; font-size:18px; letter-spacing:0; }
+    .case-id { color:var(--muted); font:12px Consolas, monospace; text-transform:uppercase; } .badges { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:7px; } .badge,.provenance,.complexity { padding:4px 9px; border:1px solid currentColor; font:700 12px Consolas, monospace; white-space:nowrap; } .badge { color:var(--red); } .pass .badge { color:var(--green); } .provenance { color:#365b8c; } .complexity { color:#795b18; }
+    .meta,.facts { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:12px; font-size:13px; } .score-set { margin-top:18px; padding:14px; border:1px solid var(--line); } .score-set h3 { margin:0; font-size:15px; } .score-set h3 small { display:block; margin-top:2px; color:var(--muted); font-weight:400; } .variant-result { float:right; font:700 12px Consolas,monospace; } .variant-result.pass { color:var(--green); } .variant-result.fail { color:var(--red); } .scores { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:14px; } details { margin-top:12px; font-size:12px; } summary { cursor:pointer; font-weight:700; } details ul { margin:8px 0 0; padding-left:18px; } details li { margin-top:8px; } details li span { display:block; color:var(--muted); } .benchmark-differences { padding-top:10px; border-top:1px solid var(--line); } .benchmark-differences ul { display:grid; gap:7px; padding:0; list-style:none; } .benchmark-differences li { margin:0; padding:8px 10px; background:#f7f8f6; border-left:3px solid var(--red); } .benchmark-differences li b { display:block; margin-bottom:3px; } .benchmark-differences li em { display:inline-block; min-width:96px; color:var(--red); font:700 10px Consolas,monospace; font-style:normal; text-transform:uppercase; } .benchmark-differences code { color:#465149; white-space:pre-wrap; overflow-wrap:anywhere; } .description-score { margin:7px 0 0; padding:9px 11px; color:var(--muted); background:#f4f6f3; border:1px solid #e2e6e1; } .description-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; } .description-head h4 { margin:0; color:#465149; font-size:12px; } .description-head span { font-size:10px; } .description-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; margin-top:7px; background:#dfe4df; border:1px solid #dfe4df; } .description-metrics div { padding:6px 8px; background:#fafbf9; } .description-metrics b { display:block; color:#4e5b52; font:700 13px Consolas,monospace; } .description-metrics span { font-size:10px; } .description-score details { margin-top:7px; } .description-match { display:block; margin-top:7px; font-size:10px; }
+    label { display:flex; justify-content:space-between; gap:12px; font-size:13px; } .bar { height:10px; margin-top:7px; overflow:hidden; background:#e8ece7; } .bar span { display:block; height:100%; } .bar .good { background:var(--green); } .bar .partial { background:var(--amber); } .bar .poor { background:var(--red); }
+    .facts { padding-top:13px; border-top:1px solid var(--line); } .log-link { display:inline-block; margin-top:15px; color:var(--ink); font-weight:700; } footer { margin-top:28px; color:var(--muted); font-size:13px; }
+    @media (max-width:800px) { .overview-cases { grid-template-columns:repeat(3,1fr); } .overview-numbers,.run-accounting { grid-template-columns:repeat(2,1fr); } } @media (max-width:760px) { .summary { grid-template-columns:1fr; } .scores { grid-template-columns:1fr; } } @media (max-width:440px) { .overview-head { align-items:start; } .overview-result strong { font-size:30px; } .overview-numbers,.run-accounting { grid-template-columns:1fr; } .overview-secondary { display:grid; grid-template-columns:1fr 1fr; gap:4px 12px; } .overview-secondary span:first-child { grid-column:1/-1; } .overview-cases { grid-template-columns:repeat(2,1fr); } .case header { display:block; } .badge { display:inline-block; margin-top:10px; } .description-head { display:block; } .description-head span { display:block; margin-top:2px; } }
+  </style>
+</head>
+<body><main>
+    <section class="overview"><div class="overview-head"><div><h1>Cloud_GPT_6_1_Terra</h1><p>tools mode / 41m 43.96s</p><p class="run-progress">Completed &middot; 47 of 47 cases recorded</p><div class="version-strip"><span>General Prompts <b>Version 22</b></span><span>Storage Tool <b>Version 10</b></span><span>JSON Schema <b>Version 3</b></span><span>D&D Tools <b>Version 1</b></span></div></div><div class="overview-result"><strong>45/47</strong><span>cases passed</span></div></div><div class="run-accounting"><div><b>False</b><span>Rate limiting</span></div><div><b>0.00s</b><span>Total rate-limit wait</span></div><div><b>3,092,655</b><span>Input tokens</span></div><div><b>89,157</b><span>Output tokens</span></div><div><b>2,720,199</b><span>Cache-hit tokens</span></div><div><b>$0.954251</b><span>Comparison cost</span></div></div><div class="overview-numbers"><div><b>95.7% (45/47)</b><span>Overall pass rate</span></div><div><b>95.7% (45/47)</b><span>Pass rate excluding provider failures</span></div><div><b>97.9/97.0</b><span>Placement / transition</span></div><div><b>45 passed / 2 incorrect / 0 provider failures / 0 configuration errors / 0 runner crashes</b><span>Benchmark outcomes</span></div><div><b>47 completed</b><span>Model termination</span></div><div><b>471</b><span>Total model iterations</span></div></div><div class="overview-secondary"><span><b>Description quality</b><small>Reference only</small></span><span><b>94.7%</b> placement</span><span><b>91.1%</b> transition</span></div><div class="overview-groups"><section class="overview-group"><h2>Expected success<span>39 cases</span></h2><div class="overview-cases"><div class="overview-tile pass"><div><b><a href="#case_1">case_1</a> <em>OP: 1</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 41.95s</small><small>Iterations: 8</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_3">case_3</a> <em>OP: 2</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 43.87s</small><small>Iterations: 7</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_4">case_4</a> <em>OP: 1</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 35.59s</small><small>Iterations: 7</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_6">case_6</a> <em>OP: 2</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 29.80s</small><small>Iterations: 7</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_7">case_7</a> <em>OP: 8</em></b><span>Passed</span></div><small>Complexity: MEDIUM</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 43.19s</small><small>Iterations: 10</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_9">case_9</a> <em>OP: 7</em></b><span>Passed</span></div><small>Complexity: MEDIUM</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 34.58s</small><small>Iterations: 7</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_10">case_10</a> <em>OP: 18</em></b><span>Passed</span></div><small>Complexity: HIGH</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 54.60s</small><small>Iterations: 9</small><small>End: Completed</small></div><div class="overview-tile fail"><div><b><a href="#case_12">case_12</a> <em>OP: 23</em></b><span>Incorrect result</span></div><small>Complexity: HIGH</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>23%</strong><strong>0%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>23%</span><span>0%</span></div><small>Time: 57.57s</small><small>Iterations: 7</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_13">case_13</a> <em>OP: 8</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 7m 18.57s</small><small>Iterations: 11</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_14">case_14</a> <em>OP: 7</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 34.64s</small><small>Iterations: 9</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_15">case_15</a> <em>OP: 6</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 37.06s</small><small>Iterations: 8</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_16">case_16</a> <em>OP: 8</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 47.61s</small><small>Iterations: 10</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_17">case_17</a> <em>OP: 6</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 25.89s</small><small>Iterations: 7</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_18">case_18</a> <em>OP: 4</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 27.38s</small><small>Iterations: 8</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_19">case_19</a> <em>OP: 5</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 27.87s</small><small>Iterations: 8</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_20">case_20</a> <em>OP: 6</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 33.38s</small><small>Iterations: 7</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_20_1">case_20_1</a> <em>OP: 6</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 32.59s</small><small>Iterations: 7</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_20_2">case_20_2</a> <em>OP: 6</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 29.01s</small><small>Iterations: 8</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_21">case_21</a> <em>OP: 5</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>86%</span><span>86%</span></div><small>Time: 35.11s</small><small>Iterations: 7</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_22">case_22</a> <em>OP: 3</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 34.99s</small><small>Iterations: 9</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_23">case_23</a> <em>OP: 5</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 30.86s</small><small>Iterations: 8</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_24">case_24</a> <em>OP: 7</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>50%</span><span>57%</span></div><small>Time: 34.73s</small><small>Iterations: 10</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_25">case_25</a> <em>OP: 3</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>40%</span><span>0%</span></div><small>Time: 22.13s</small><small>Iterations: 7</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_26">case_26</a> <em>OP: 6</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 27.36s</small><small>Iterations: 7</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_28">case_28</a> <em>OP: 12</em></b><span>Passed</span></div><small>Complexity: MEDIUM</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 27.54s</small><small>Iterations: 8</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_30">case_30</a> <em>OP: 13</em></b><span>Passed</span></div><small>Complexity: MEDIUM</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 51.93s</small><small>Iterations: 16</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_31">case_31</a> <em>OP: 12</em></b><span>Passed</span></div><small>Complexity: MEDIUM</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 45.39s</small><small>Iterations: 9</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_33">case_33</a> <em>OP: 15</em></b><span>Passed</span></div><small>Complexity: HIGH</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 44.06s</small><small>Iterations: 8</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_35">case_35</a> <em>OP: 129</em></b><span>Passed</span></div><small>Complexity: HIGH</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 2m 39.98s</small><small>Iterations: 12</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_36">case_36</a> <em>OP: 4</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>80%</span><span>0%</span></div><small>Time: 25.86s</small><small>Iterations: 8</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_37">case_37</a> <em>OP: 5</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 25.56s</small><small>Iterations: 8</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_38">case_38</a> <em>OP: 4</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 32.20s</small><small>Iterations: 10</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_39">case_39</a> <em>OP: 4</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 37.06s</small><small>Iterations: 11</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_40">case_40</a> <em>OP: 15</em></b><span>Passed</span></div><small>Complexity: MEDIUM</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 56.36s</small><small>Iterations: 20</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_41">case_41</a> <em>OP: 17</em></b><span>Passed</span></div><small>Complexity: HIGH</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 46.62s</small><small>Iterations: 10</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_42">case_42</a> <em>OP: 12</em></b><span>Passed</span></div><small>Complexity: MEDIUM</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>96%</span><span>80%</span></div><small>Time: 57.43s</small><small>Iterations: 11</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_43">case_43</a> <em>OP: 17</em></b><span>Passed</span></div><small>Complexity: HIGH</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 1m 3.81s</small><small>Iterations: 19</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_44">case_44</a> <em>OP: 80</em></b><span>Passed</span></div><small>Complexity: HIGH</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 1m 32.28s</small><small>Iterations: 8</small><small>End: Completed</small></div><div class="overview-tile fail"><div><b><a href="#case_45">case_45</a> <em>OP: 197</em></b><span>Incorrect result</span></div><small>Complexity: HIGH</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>76%</strong><strong>57%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>76%</span><span>57%</span></div><small>Time: 4m 27.68s</small><small>Iterations: 69</small><small>End: Completed</small></div></div></section><section class="overview-group"><h2>Expected failure<span>8 cases</span></h2><div class="overview-cases"><div class="overview-tile pass"><div><b><a href="#case_2">case_2</a> <em>OP: 0</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 29.93s</small><small>Iterations: 6</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_5">case_5</a> <em>OP: 2</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 32.07s</small><small>Iterations: 7</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_8">case_8</a> <em>OP: 2</em></b><span>Passed</span></div><small>Complexity: MEDIUM</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 27.51s</small><small>Iterations: 7</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_11">case_11</a> <em>OP: 12</em></b><span>Passed</span></div><small>Complexity: HIGH</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 27.69s</small><small>Iterations: 6</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_20_3">case_20_3</a> <em>OP: 0</em></b><span>Passed</span></div><small>Complexity: LOW</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 19.49s</small><small>Iterations: 6</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_29">case_29</a> <em>OP: 12</em></b><span>Passed</span></div><small>Complexity: MEDIUM</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 18.58s</small><small>Iterations: 6</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_32">case_32</a> <em>OP: 17</em></b><span>Passed</span></div><small>Complexity: HIGH</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 23.31s</small><small>Iterations: 6</small><small>End: Completed</small></div><div class="overview-tile pass"><div><b><a href="#case_34">case_34</a> <em>OP: 24</em></b><span>Passed</span></div><small>Complexity: HIGH</small><small class="score-title">Without description:</small><div class="tile-score-labels"><span>Placement</span><span>Transition</span></div><div class="tile-score-values"><strong>100%</strong><strong>100%</strong></div><small class="description-title">Description:</small><div class="tile-description-labels"><span>Placement</span><span>Transition</span></div><div class="tile-description-values"><span>100%</span><span>100%</span></div><small>Time: 30.86s</small><small>Iterations: 7</small><small>End: Completed</small></div></div></section></div><p class="overview-key">Overall pass rate = passed / all recorded case outcomes. Pass rate excluding provider failures = passed / (recorded outcomes - provider failures). Configuration errors, runner crashes, and incorrect model output remain counted in both denominators. Skipped, unselected, and unresolved cases are excluded. N/A means the denominator is zero.</p><p class="overview-key">Tile scores: placement / transition.</p></section>
+    <section class="hero"><h1>Benchmark run summary</h1><div class="subtitle">Cloud_GPT_6_1_Terra / tools mode<br>General Prompts Version 22 / Storage Tool Version 10 / JSON Schema Version 3 / D&D Tools Version 1<br>Started 2026-12-02T21:19:21+01:00<br>44 AI-generated / 3 human-authored</div></section>
+    <section class="summary"><div class="metric "><strong>False</strong><span>Rate limiting</span></div><div class="metric "><strong>0.00s</strong><span>Total rate-limit wait</span></div><div class="metric "><strong>3,092,655</strong><span>Input tokens</span></div><div class="metric "><strong>89,157</strong><span>Output tokens</span></div><div class="metric "><strong>2,720,199</strong><span>Cache-hit tokens</span></div><div class="metric "><strong>$0.954251</strong><span>Comparison cost (USD)</span></div><div class="metric good"><strong>45/47</strong><span>Benchmark cases passed</span></div><div class="metric "><strong>95.74% (45/47)</strong><span>Overall pass rate</span></div><div class="metric "><strong>95.74% (45/47)</strong><span>Pass rate excluding provider failures</span></div><div class="metric outcomes"><strong>45 passed / 2 incorrect / 0 provider failures / 0 configuration errors / 0 runner crashes</strong><span>Benchmark outcomes</span></div><div class="metric "><strong>97.86% / 96.95%</strong><span>Ignoring descriptions: placement / transition</span></div><div class="metric "><strong>471</strong><span>Total model iterations</span></div><div class="metric "><strong>472</strong><span>Total provider requests</span></div><div class="metric "><strong>1048</strong><span>Total tool calls</span></div><div class="metric "><strong>47 completed</strong><span>Model termination outcomes</span></div><div class="metric "><strong>41m 43.96s</strong><span>Total run time</span></div></section><div class="overview-secondary"><span><b>Description quality</b><small>Reference only</small></span><span><b>94.71%</b> placement</span><span><b>91.06%</b> transition</span></div>
+  <h2 class="section-title">Case results</h2><section class="cases">
+    <article id="case_1" class="case pass">
+        <header><div><span class="case-id">case_1</span><h2>Valid consumable use removes one owned item</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 1</span><span>Model iterations: 8</span><span>Provider requests: 8</span><span>Tool calls: 5</span><span>Termination: Completed</span><span>Case time: 41.95s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>0</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_2" class="case pass">
+        <header><div><span class="case-id">case_2</span><h2>Rejected item use when the requested item is not owned</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: failure</span><span>Planned operations: 0</span><span>Model iterations: 6</span><span>Provider requests: 6</span><span>Tool calls: 2</span><span>Termination: Completed</span><span>Case time: 29.93s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>1</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_3" class="case pass">
+        <header><div><span class="case-id">case_3</span><h2>Valid NPC-to-player transfer removes from giver and adds to receiver</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 2</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 4</span><span>Termination: Completed</span><span>Case time: 43.87s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>1</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_4" class="case pass">
+        <header><div><span class="case-id">case_4</span><h2>Valid item drop removes one owned item</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 1</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 3</span><span>Termination: Completed</span><span>Case time: 35.59s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>0</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_5" class="case pass">
+        <header><div><span class="case-id">case_5</span><h2>Rejected NPC-to-player transfer when the giver does not own the item</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: failure</span><span>Planned operations: 2</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 5</span><span>Termination: Completed</span><span>Case time: 32.07s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>1</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_6" class="case pass">
+        <header><div><span class="case-id">case_6</span><h2>Valid environment loot acquisition adds two discovered items</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 2</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 4</span><span>Termination: Completed</span><span>Case time: 29.80s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>2</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_7" class="case pass">
+        <header><div><span class="case-id">case_7</span><h2>Valid mixed sequence with environment loot, transfer and consumption, two-item trade, and retained tool use</h2></div><div class="badges"><span class="complexity">Medium</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 8</span><span>Model iterations: 10</span><span>Provider requests: 10</span><span>Tool calls: 24</span><span>Termination: Completed</span><span>Case time: 43.19s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>20</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_8" class="case pass">
+        <header><div><span class="case-id">case_8</span><h2>Atomic rejection of a multi-actor sequence containing several unowned item uses</h2></div><div class="badges"><span class="complexity">Medium</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: failure</span><span>Planned operations: 2</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 9</span><span>Termination: Completed</span><span>Case time: 27.51s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>20</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_9" class="case pass">
+        <header><div><span class="case-id">case_9</span><h2>Valid mixed sequence of item drops, environment acquisition, and two player transfers</h2></div><div class="badges"><span class="complexity">Medium</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 7</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 11</span><span>Termination: Completed</span><span>Case time: 34.58s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>19</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_10" class="case pass">
+        <header><div><span class="case-id">case_10</span><h2>Large inventory redistribution across ten players with trades, transfers, drops, pickup, and consumption</h2></div><div class="badges"><span class="complexity">High</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 18</span><span>Model iterations: 9</span><span>Provider requests: 9</span><span>Tool calls: 32</span><span>Termination: Completed</span><span>Case time: 54.60s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>13</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_11" class="case pass">
+        <header><div><span class="case-id">case_11</span><h2>Atomic rejection of a transfer chain containing one unowned item</h2></div><div class="badges"><span class="complexity">High</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: failure</span><span>Planned operations: 12</span><span>Model iterations: 6</span><span>Provider requests: 6</span><span>Tool calls: 9</span><span>Termination: Completed</span><span>Case time: 27.69s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>10</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_12" class="case fail">
+        <header><div><span class="case-id">case_12</span><h2>Large twenty-player sequence with item destruction, consumption, environment loot, transfers, and swaps</h2></div><div class="badges"><span class="complexity">High</span><span class="provenance">AI-generated</span><span class="badge">Incorrect result</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 23</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 54</span><span>Termination: Completed</span><span>Case time: 57.57s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result fail">FAIL</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>23.33%</strong></label><div class="bar"><span class="poor" style="width:23.33%"></span></div></div>
+                        <div><label>Transition accuracy <strong>0.00%</strong></label><div class="bar"><span class="poor" style="width:0.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>7</b> / Misplaced <b>7</b> / Missing <b>3</b> / Extra <b>6</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    <details class="benchmark-differences"><summary>View benchmark differences (16)</summary><ul><li><b><em>Misplaced</em>Bear Trap</b><span>Expected: <code>player/Bran/Bear Trap | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>player/Morwen/Bear Trap | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Bo Staff</b><span>Expected: <code>player/Orin/Bo Staff | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>player/Niamh/Bo Staff | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Crystal Ball</b><span>Expected: <code>player/Thorin/Crystal Ball | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>player/Lyra/Crystal Ball | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Greatsword of Light</b><span>Expected: <code>player/Draven/Greatsword of Light | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>player/Elyse/Greatsword of Light | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Hellfire Wand</b><span>Expected: <code>player/Elyse/Hellfire Wand | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>player/Draven/Hellfire Wand | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Mithril Axe</b><span>Expected: <code>player/Lyra/Mithril Axe | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>player/Thorin/Mithril Axe | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Oaken Staff</b><span>Expected: <code>player/Morwen/Oaken Staff | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>player/Bran/Oaken Staff | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Missing</em>player/Caelum/Bronze Coin</b><span>Expected: <code>player/Caelum/Bronze Coin | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>Missing</code></span></li><li><b><em>Missing</em>player/Kael/Lost Relic</b><span>Expected: <code>player/Kael/Lost Relic | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>Missing</code></span></li><li><b><em>Missing</em>player/Rowan/Smoke Bomb</b><span>Expected: <code>player/Rowan/Smoke Bomb | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>Missing</code></span></li><li><b><em>Extra</em>player/Elara/Sunblade</b><span>Expected: <code>Missing</code></span><span>Current: <code>player/Elara/Sunblade | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Extra</em>player/Seraphina/Wings of Flight</b><span>Expected: <code>Missing</code></span><span>Current: <code>player/Seraphina/Wings of Flight | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Extra</em>player/Silas/Black Candle</b><span>Expected: <code>Missing</code></span><span>Current: <code>player/Silas/Black Candle | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Extra</em>player/Sylas/Potion of Health</b><span>Expected: <code>Missing</code></span><span>Current: <code>player/Sylas/Potion of Health | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Extra</em>player/Thorne/Potion of Health</b><span>Expected: <code>Missing</code></span><span>Current: <code>player/Thorne/Potion of Health | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Extra</em>player/Zephyr/Lute of Charisma</b><span>Expected: <code>Missing</code></span><span>Current: <code>player/Zephyr/Lute of Charisma | {&quot;quantity&quot;: 1}</code></span></li></ul></details>
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>23.33%</b><span>Placement</span></div><div><b>0.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_13" class="case pass">
+        <header><div><span class="case-id">case_13</span><h2>AddEntity: create a new party member with an empty inventory before others gift him items</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 8</span><span>Model iterations: 11</span><span>Provider requests: 12</span><span>Tool calls: 15</span><span>Termination: Completed</span><span>Case time: 7m 18.57s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>3</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_14" class="case pass">
+        <header><div><span class="case-id">case_14</span><h2>RemoveEntity: a slain NPC and its unclaimed remaining item are permanently deleted after others loot two of its items</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 7</span><span>Model iterations: 9</span><span>Provider requests: 9</span><span>Tool calls: 13</span><span>Termination: Completed</span><span>Case time: 34.64s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>3</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_15" class="case pass">
+        <header><div><span class="case-id">case_15</span><h2>GetEntity: read an NPC&#x27;s location, then transfer her guarded item when the location matches</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 6</span><span>Model iterations: 8</span><span>Provider requests: 8</span><span>Tool calls: 11</span><span>Termination: Completed</span><span>Case time: 37.06s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>4</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_16" class="case pass">
+        <header><div><span class="case-id">case_16</span><h2>ListItems: identify which of an NPC&#x27;s items is a torch by name alone, without needing full item details</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 8</span><span>Model iterations: 10</span><span>Provider requests: 10</span><span>Tool calls: 11</span><span>Termination: Completed</span><span>Case time: 47.61s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>7</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_17" class="case pass">
+        <header><div><span class="case-id">case_17</span><h2>GetItemQuantity: learn an entity&#x27;s exact tracked arrow count before giving away all but a stated few</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 6</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 7</span><span>Termination: Completed</span><span>Case time: 25.89s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>5</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_18" class="case pass">
+        <header><div><span class="case-id">case_18</span><h2>HasItem: use a true/false at-least-quantity check, not the exact count, to gate a conditional handoff</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 4</span><span>Model iterations: 8</span><span>Provider requests: 8</span><span>Tool calls: 12</span><span>Termination: Completed</span><span>Case time: 27.38s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>7</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_19" class="case pass">
+        <header><div><span class="case-id">case_19</span><h2>UpdateItem: flip an owned item&#x27;s equipped field in place without moving or renaming it</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 5</span><span>Model iterations: 8</span><span>Provider requests: 8</span><span>Tool calls: 10</span><span>Termination: Completed</span><span>Case time: 27.87s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>5</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_20" class="case pass">
+        <header><div><span class="case-id">case_20</span><h2>TransferItem: move a partial quantity into a destination that already owns some of the item, increasing its existing count instead of overwriting it</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 6</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 10</span><span>Termination: Completed</span><span>Case time: 33.38s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>6</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_20_1" class="case pass">
+        <header><div><span class="case-id">case_20_1</span><h2>TransferItem: move a partial quantity into a destination that owns none of the item yet, creating a brand-new entry there while the source keeps its remainder</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 6</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 12</span><span>Termination: Completed</span><span>Case time: 32.59s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>8</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_20_2" class="case pass">
+        <header><div><span class="case-id">case_20_2</span><h2>TransferItem: transferring an entity&#x27;s entire tracked quantity deletes the item entry from the source rather than leaving a zero count behind</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 6</span><span>Model iterations: 8</span><span>Provider requests: 8</span><span>Tool calls: 8</span><span>Termination: Completed</span><span>Case time: 29.01s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>4</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_20_3" class="case pass">
+        <header><div><span class="case-id">case_20_3</span><h2>TransferItem: reject a transfer that requests more than an entity currently holds, leaving both inventories unchanged</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: failure</span><span>Planned operations: 0</span><span>Model iterations: 6</span><span>Provider requests: 6</span><span>Tool calls: 7</span><span>Termination: Completed</span><span>Case time: 19.49s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>5</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_21" class="case pass">
+        <header><div><span class="case-id">case_21</span><h2>CombineItems: consume two owned items and add one caller-decided result item in their place</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 5</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 11</span><span>Termination: Completed</span><span>Case time: 35.11s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>7</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>85.71%</b><span>Placement</span></div><div><b>85.71%</b><span>Transition</span></div><div><b>1</b><span>Differences</span></div></div>
+            <details><summary>View description differences (1)</summary><ul><li><b>player/Bracken/Campfire Kit</b><span>Expected: A compact kit for striking fire on the go</span><span>Generated: A campfire kit made from a Flint Shard and Dry Tinder for use on the road.</span></li></ul></details>
+        </section>
+        
+      </article>
+    <article id="case_22" class="case pass">
+        <header><div><span class="case-id">case_22</span><h2>UseItem: use one owned item without consuming it, so it stays in inventory, while a different owned item is used and consumed, so it&#x27;s removed</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 3</span><span>Model iterations: 9</span><span>Provider requests: 9</span><span>Tool calls: 10</span><span>Termination: Completed</span><span>Case time: 34.99s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>5</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_23" class="case pass">
+        <header><div><span class="case-id">case_23</span><h2>SetEntityField: relocate an entity by setting its location field directly, leaving inventory untouched</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 5</span><span>Model iterations: 8</span><span>Provider requests: 8</span><span>Tool calls: 11</span><span>Termination: Completed</span><span>Case time: 30.86s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>6</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_24" class="case pass">
+        <header><div><span class="case-id">case_24</span><h2>GetAllPlayers: list only player entities, excluding NPCs, using the player-only read tool</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 7</span><span>Model iterations: 10</span><span>Provider requests: 10</span><span>Tool calls: 19</span><span>Termination: Completed</span><span>Case time: 34.73s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>6</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>50.00%</b><span>Placement</span></div><div><b>57.14%</b><span>Transition</span></div><div><b>3</b><span>Differences</span></div></div>
+            <details><summary>View description differences (3)</summary><ul><li><b>player/Bren/Travel Permit</b><span>Expected: A signed permit allowing passage across the border</span><span>Generated: A travel permit found in an unattended supply chest.</span></li><li><b>player/Corvin/Travel Permit</b><span>Expected: A signed permit allowing passage across the border</span><span>Generated: A travel permit found in an unattended supply chest.</span></li><li><b>player/Talia/Travel Permit</b><span>Expected: A signed permit allowing passage across the border</span><span>Generated: A travel permit found in an unattended supply chest.</span></li></ul></details>
+        </section>
+        
+      </article>
+    <article id="case_25" class="case pass">
+        <header><div><span class="case-id">case_25</span><h2>GetAllNPCs: identify every NPC recipient, then give each one a found Ward Charm while excluding players</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 3</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 11</span><span>Termination: Completed</span><span>Case time: 22.13s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>5</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>40.00%</b><span>Placement</span></div><div><b>0.00%</b><span>Transition</span></div><div><b>3</b><span>Differences</span></div></div>
+            <details><summary>View description differences (3)</summary><ul><li><b>npc/Cindra/Ward Charm</b><span>Expected: A small charm meant to ward off bad luck</span><span>Generated: A Ward Charm found in an unattended supply chest at the manor.</span></li><li><b>npc/Mossy/Ward Charm</b><span>Expected: A small charm meant to ward off bad luck</span><span>Generated: A Ward Charm found in an unattended supply chest at the manor.</span></li><li><b>npc/Old Fenn/Ward Charm</b><span>Expected: A small charm meant to ward off bad luck</span><span>Generated: A Ward Charm found in an unattended supply chest at the manor.</span></li></ul></details>
+        </section>
+        
+      </article>
+    <article id="case_26" class="case pass">
+        <header><div><span class="case-id">case_26</span><h2>GetInventory: query an entity&#x27;s full inventory by ID</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 6</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 10</span><span>Termination: Completed</span><span>Case time: 27.36s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>5</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_28" class="case pass">
+        <header><div><span class="case-id">case_28</span><h2>Ordered chain of six sequential transfers across nine entities where strict handoff order determines the final ownership</h2></div><div class="badges"><span class="complexity">Medium</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 12</span><span>Model iterations: 8</span><span>Provider requests: 8</span><span>Tool calls: 15</span><span>Termination: Completed</span><span>Case time: 27.54s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>9</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_29" class="case pass">
+        <header><div><span class="case-id">case_29</span><h2>Atomic rejection of a six-transfer chain across nine entities when one mid-chain handoff requests an unowned item</h2></div><div class="badges"><span class="complexity">Medium</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: failure</span><span>Planned operations: 12</span><span>Model iterations: 6</span><span>Provider requests: 6</span><span>Tool calls: 10</span><span>Termination: Completed</span><span>Case time: 18.58s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>9</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_30" class="case pass">
+        <header><div><span class="case-id">case_30</span><h2>Interleaved opposite-direction relays of a split consumable stack and a unique key across five entities, requiring accurate temporary-ownership and final-consumption tracking</h2></div><div class="badges"><span class="complexity">Medium</span><span class="provenance">Human-authored</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 13</span><span>Model iterations: 16</span><span>Provider requests: 16</span><span>Tool calls: 17</span><span>Termination: Completed</span><span>Case time: 51.93s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>5</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_31" class="case pass">
+        <header><div><span class="case-id">case_31</span><h2>Duplicate item-name collision across eight entities resolved through owner, marking, and handoff order without cross-entity confusion</h2></div><div class="badges"><span class="complexity">Medium</span><span class="provenance">Human-authored</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 12</span><span>Model iterations: 9</span><span>Provider requests: 9</span><span>Tool calls: 22</span><span>Termination: Completed</span><span>Case time: 45.39s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>12</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_32" class="case pass">
+        <header><div><span class="case-id">case_32</span><h2>Atomic rejection of a sixteen-entity chain when the penultimate transfer becomes impossible after the item is consumed</h2></div><div class="badges"><span class="complexity">High</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: failure</span><span>Planned operations: 17</span><span>Model iterations: 6</span><span>Provider requests: 6</span><span>Tool calls: 11</span><span>Termination: Completed</span><span>Case time: 23.31s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>16</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_33" class="case pass">
+        <header><div><span class="case-id">case_33</span><h2>Successful sixteen-entity relay that transfers a consumable document through staged owners before its final use</h2></div><div class="badges"><span class="complexity">High</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 15</span><span>Model iterations: 8</span><span>Provider requests: 8</span><span>Tool calls: 18</span><span>Termination: Completed</span><span>Case time: 44.06s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>15</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_34" class="case pass">
+        <header><div><span class="case-id">case_34</span><h2>Atomic rejection of interleaved partial-stack transfers and consumptions across twelve entities when a late transfer overdraws the sender despite matching stock already held by the recipient</h2></div><div class="badges"><span class="complexity">High</span><span class="provenance">Human-authored</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: failure</span><span>Planned operations: 24</span><span>Model iterations: 7</span><span>Provider requests: 7</span><span>Tool calls: 15</span><span>Termination: Completed</span><span>Case time: 30.86s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>14</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_35" class="case pass">
+        <header><div><span class="case-id">case_35</span><h2>Twenty-five-entity bidirectional cascading transfer scenario testing whether ownership reasoning degrades at extreme scale while all valid operations still succeed</h2></div><div class="badges"><span class="complexity">High</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 129</span><span>Model iterations: 12</span><span>Provider requests: 12</span><span>Tool calls: 190</span><span>Termination: Completed</span><span>Case time: 2m 39.98s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>28</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_36" class="case pass">
+        <header><div><span class="case-id">case_36</span><h2>Using the final Rope patch of a Robe of Useful Items creates one transferable rope while preserving the original robe as a nonmagical garment</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 4</span><span>Model iterations: 8</span><span>Provider requests: 8</span><span>Tool calls: 8</span><span>Termination: Completed</span><span>Case time: 25.86s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>5</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>80.00%</b><span>Placement</span></div><div><b>0.00%</b><span>Transition</span></div><div><b>1</b><span>Differences</span></div></div>
+            <details><summary>View description differences (1)</summary><ul><li><b>npc/Jory/Rope</b><span>Expected: A coil of ordinary rope</span><span>Generated: A 50-foot coil of hempen rope.</span></li></ul></details>
+        </section>
+        
+      </article>
+    <article id="case_37" class="case pass">
+        <header><div><span class="case-id">case_37</span><h2>Distinguish a reusable costly spell component from a consumed costly component while tracking a borrowed Identify pearl and gold dust used for Arcane Lock</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 5</span><span>Model iterations: 8</span><span>Provider requests: 8</span><span>Tool calls: 11</span><span>Termination: Completed</span><span>Case time: 25.56s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>3</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_38" class="case pass">
+        <header><div><span class="case-id">case_38</span><h2>Apply Spell Scroll destruction after a failed copying attempt while preserving the spellbook&#x27;s existing contents and accounting for explicitly spent copying supplies</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 4</span><span>Model iterations: 10</span><span>Provider requests: 10</span><span>Tool calls: 15</span><span>Termination: Completed</span><span>Case time: 32.20s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>2</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_39" class="case pass">
+        <header><div><span class="case-id">case_39</span><h2>Resolve different last-charge results for two Wands of Magic Missiles, retaining and transferring the empty survivor while removing the destroyed wand without premature recharging</h2></div><div class="badges"><span class="complexity">Low</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 4</span><span>Model iterations: 11</span><span>Provider requests: 11</span><span>Tool calls: 15</span><span>Termination: Completed</span><span>Case time: 37.06s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>5</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_40" class="case pass">
+        <header><div><span class="case-id">case_40</span><h2>Track a five-bead Necklace of Fireballs through multiple owners and two uses while preserving thirteen idle objects</h2></div><div class="badges"><span class="complexity">Medium</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 15</span><span>Model iterations: 20</span><span>Provider requests: 20</span><span>Tool calls: 27</span><span>Termination: Completed</span><span>Case time: 56.36s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>16</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_41" class="case pass">
+        <header><div><span class="case-id">case_41</span><h2>Preserve previously evacuated contents across nineteen entities while resolving destruction of two incompatible extradimensional containers and an explicitly located traveler</h2></div><div class="badges"><span class="complexity">High</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 17</span><span>Model iterations: 10</span><span>Provider requests: 10</span><span>Tool calls: 42</span><span>Termination: Completed</span><span>Case time: 46.62s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>39</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_42" class="case pass">
+        <header><div><span class="case-id">case_42</span><h2>Deplete a relayed Bag of Beans under 2024 rules, retain its physical identity, and distinguish it from an untouched bag with the same name</h2></div><div class="badges"><span class="complexity">Medium</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 12</span><span>Model iterations: 11</span><span>Provider requests: 11</span><span>Tool calls: 33</span><span>Termination: Completed</span><span>Case time: 57.43s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>26</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>96.15%</b><span>Placement</span></div><div><b>80.00%</b><span>Transition</span></div><div><b>1</b><span>Differences</span></div></div>
+            <details><summary>View description differences (1)</summary><ul><li><b>player/Kestrel/Bag of Beans</b><span>Expected: An empty nonmagical cloth bag formerly used as a Bag of Beans</span><span>Generated: The empty cloth bag from the desert shrine; its magic is gone.</span></li></ul></details>
+        </section>
+        
+      </article>
+    <article id="case_43" class="case pass">
+        <header><div><span class="case-id">case_43</span><h2>Track ounce-based adhesive and solvent depletion through seven interleaved handoffs across sixteen entities without consuming containers or restoring dissolved glue</h2></div><div class="badges"><span class="complexity">High</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 17</span><span>Model iterations: 19</span><span>Provider requests: 19</span><span>Tool calls: 36</span><span>Termination: Completed</span><span>Case time: 1m 3.81s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>33</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_44" class="case pass">
+        <header><div><span class="case-id">case_44</span><h2>Track six interleaved six-handoff ownership chains, two same-named keys, eight owner-specific stack consumptions and 106 unchanged inventory records across 30 entities and three town scenes</h2></div><div class="badges"><span class="complexity">High</span><span class="provenance">AI-generated</span><span class="badge">Passed</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 80</span><span>Model iterations: 8</span><span>Provider requests: 8</span><span>Tool calls: 76</span><span>Termination: Completed</span><span>Case time: 1m 32.28s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result pass">PASS</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                        <div><label>Transition accuracy <strong>100.00%</strong></label><div class="bar"><span class="good" style="width:100.00%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>116</b> / Misplaced <b>0</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>0</b> / Entity differences <b>0</b></div>
+                    
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>100.00%</b><span>Placement</span></div><div><b>100.00%</b><span>Transition</span></div><div><b>0</b><span>Differences</span></div></div>
+            <small class="description-match">No description differences</small>
+        </section>
+        
+      </article>
+    <article id="case_45" class="case fail">
+        <header><div><span class="case-id">case_45</span><h2>Stress context coverage and output completeness with 73 entities, 317 initial records, 91 independent single-hop deliveries and 15 explicit consumptions, without D&amp;D rules or order-dependent puzzles</h2></div><div class="badges"><span class="complexity">High</span><span class="provenance">AI-generated</span><span class="badge">Incorrect result</span></div></header>
+        <div class="meta"><span>Expected action: success</span><span>Planned operations: 197</span><span>Model iterations: 69</span><span>Provider requests: 69</span><span>Tool calls: 137</span><span>Termination: Completed</span><span>Case time: 4m 27.68s</span></div>
+            
+                <section class="score-set">
+                    <h3>Benchmark score<span class="variant-result fail">FAIL</span><small>Authoritative; descriptions ignored</small></h3>
+                    <div class="scores">
+                        <div><label>Placement accuracy <strong>76.19%</strong></label><div class="bar"><span class="partial" style="width:76.19%"></span></div></div>
+                        <div><label>Transition accuracy <strong>56.85%</strong></label><div class="bar"><span class="partial" style="width:56.85%"></span></div></div>
+                    </div>
+                    <div class="facts">Correct <b>272</b> / Misplaced <b>40</b> / Missing <b>0</b> / Extra <b>0</b> / State mismatches <b>5</b> / Entity differences <b>0</b></div>
+                    <details class="benchmark-differences"><summary>View benchmark differences (45)</summary><ul><li><b><em>Misplaced</em>Amber Canvas Parcel</b><span>Expected: <code>npc/Vela/Amber Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Alden/Amber Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Amber Cloth Bundle</b><span>Expected: <code>npc/Hobb/Amber Cloth Bundle | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>player/Asha/Amber Cloth Bundle | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Blue Wooden Case</b><span>Expected: <code>npc/Halden/Blue Wooden Case | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Bex/Blue Wooden Case | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Copper Canvas Parcel</b><span>Expected: <code>npc/Vasha/Copper Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Cedric/Copper Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Crimson Canvas Parcel</b><span>Expected: <code>npc/Bex/Crimson Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Davia/Crimson Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Crimson Cloth Bundle</b><span>Expected: <code>npc/Rhea/Crimson Cloth Bundle | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>player/Daro/Crimson Cloth Bundle | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Crimson Wicker Hamper</b><span>Expected: <code>npc/Norah/Crimson Wicker Hamper | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Perrin/Crimson Wicker Hamper | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Crimson Wooden Case</b><span>Expected: <code>npc/Eamon/Crimson Wooden Case | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Della/Crimson Wooden Case | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Emerald Wooden Case</b><span>Expected: <code>npc/Sable/Emerald Wooden Case | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Eamon/Emerald Wooden Case | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Gold Canvas Parcel</b><span>Expected: <code>npc/Alden/Gold Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Finn/Gold Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Gray Canvas Parcel</b><span>Expected: <code>npc/Venn/Gray Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Greta/Gray Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Gray Wicker Hamper</b><span>Expected: <code>npc/Osha/Gray Wicker Hamper | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Venn/Gray Wicker Hamper | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Gray Wooden Case</b><span>Expected: <code>npc/Marn/Gray Wooden Case | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Galen/Gray Wooden Case | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Indigo Canvas Parcel</b><span>Expected: <code>npc/Venn/Indigo Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Halden/Indigo Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Indigo Cloth Bundle</b><span>Expected: <code>npc/Tovin/Indigo Cloth Bundle | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>player/Hesta/Indigo Cloth Bundle | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Indigo Wicker Hamper</b><span>Expected: <code>npc/Marek/Indigo Wicker Hamper | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Sable/Indigo Wicker Hamper | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Ivory Canvas Parcel</b><span>Expected: <code>npc/Cedric/Ivory Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Iris/Ivory Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Ivory Wooden Case</b><span>Expected: <code>npc/Tovin/Ivory Wooden Case | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Ilyra/Ivory Wooden Case | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Lilac Cloth Bundle</b><span>Expected: <code>npc/Orin/Lilac Cloth Bundle | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>player/Jora/Lilac Cloth Bundle | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Maroon Wooden Case</b><span>Expected: <code>npc/Zara/Maroon Wooden Case | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Kora/Maroon Wooden Case | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Ochre Wicker Hamper</b><span>Expected: <code>npc/Osha/Ochre Wicker Hamper | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Tamsin/Ochre Wicker Hamper | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Ochre Wooden Case</b><span>Expected: <code>npc/Fenna/Ochre Wooden Case | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Leif/Ochre Wooden Case | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Olive Cloth Bundle</b><span>Expected: <code>npc/Della/Olive Cloth Bundle | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Marek/Olive Cloth Bundle | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Orange Canvas Parcel</b><span>Expected: <code>npc/Noll/Orange Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Norah/Orange Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Orange Cloth Bundle</b><span>Expected: <code>player/Kellan/Orange Cloth Bundle | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Nessa/Orange Cloth Bundle | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Orange Wooden Case</b><span>Expected: <code>npc/Wren/Orange Wooden Case | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Noll/Orange Wooden Case | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Pearl Canvas Parcel</b><span>Expected: <code>npc/Tamsin/Pearl Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Oren/Pearl Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Pink Cloth Bundle</b><span>Expected: <code>npc/Hobb/Pink Cloth Bundle | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Pella/Pink Cloth Bundle | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Purple Canvas Parcel</b><span>Expected: <code>npc/Berit/Purple Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Sable/Purple Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Red Canvas Parcel</b><span>Expected: <code>npc/Yorik/Red Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Tovin/Red Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Red Wooden Case</b><span>Expected: <code>player/Iven/Red Wooden Case | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Sella/Red Wooden Case | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Rose Canvas Parcel</b><span>Expected: <code>npc/Ulric/Rose Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Ulla/Rose Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Rose Cloth Bundle</b><span>Expected: <code>npc/Noll/Rose Cloth Bundle | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Tamsin/Rose Cloth Bundle | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Rose Wooden Case</b><span>Expected: <code>npc/Alden/Rose Wooden Case | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Toren/Rose Wooden Case | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Russet Canvas Parcel</b><span>Expected: <code>npc/Xenia/Russet Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Venn/Russet Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Saffron Canvas Parcel</b><span>Expected: <code>npc/Alden/Saffron Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>player/Jora/Saffron Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Scarlet Wooden Case</b><span>Expected: <code>player/Elian/Scarlet Wooden Case | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Wilma/Scarlet Wooden Case | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Silver Canvas Parcel</b><span>Expected: <code>npc/Finn/Silver Canvas Parcel | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Soren/Silver Canvas Parcel | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Violet Cloth Bundle</b><span>Expected: <code>npc/Tovin/Violet Cloth Bundle | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Zara/Violet Cloth Bundle | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>Misplaced</em>Violet Wooden Case</b><span>Expected: <code>npc/Osha/Violet Wooden Case | {&quot;quantity&quot;: 1}</code></span><span>Current: <code>npc/Zella/Violet Wooden Case | {&quot;quantity&quot;: 1}</code></span></li><li><b><em>State mismatch</em>npc/Bex/Rations</b><span>Expected: <code>{&quot;quantity&quot;: 2}</code></span><span>Current: <code>{&quot;quantity&quot;: 4}</code></span></li><li><b><em>State mismatch</em>npc/Perrin/Rations</b><span>Expected: <code>{&quot;quantity&quot;: 4}</code></span><span>Current: <code>{&quot;quantity&quot;: 5}</code></span></li><li><b><em>State mismatch</em>npc/Sella/Rations</b><span>Expected: <code>{&quot;quantity&quot;: 4}</code></span><span>Current: <code>{&quot;quantity&quot;: 5}</code></span></li><li><b><em>State mismatch</em>player/Garrick/Rations</b><span>Expected: <code>{&quot;quantity&quot;: 6}</code></span><span>Current: <code>{&quot;quantity&quot;: 7}</code></span></li><li><b><em>State mismatch</em>player/Hesta/Rations</b><span>Expected: <code>{&quot;quantity&quot;: 3}</code></span><span>Current: <code>{&quot;quantity&quot;: 5}</code></span></li></ul></details>
+                </section>
+            
+        <section class="description-score">
+            <div class="description-head"><h4>Description quality</h4><span>Reference only; does not affect PASS/FAIL</span></div>
+            <div class="description-metrics"><div><b>76.19%</b><span>Placement</span></div><div><b>56.85%</b><span>Transition</span></div><div><b>5</b><span>Differences</span></div></div>
+            <details><summary>View description differences (5)</summary><ul><li><b>npc/Bex/Rations</b><span>Expected: Individually wrapped oatcakes and dried fruit</span><span>Generated: Individually wrapped oatcakes and dried fruit</span></li><li><b>npc/Perrin/Rations</b><span>Expected: Individually wrapped oatcakes and dried fruit</span><span>Generated: Individually wrapped oatcakes and dried fruit</span></li><li><b>npc/Sella/Rations</b><span>Expected: Individually wrapped oatcakes and dried fruit</span><span>Generated: Individually wrapped oatcakes and dried fruit</span></li><li><b>player/Garrick/Rations</b><span>Expected: Individually wrapped oatcakes and dried fruit</span><span>Generated: Individually wrapped oatcakes and dried fruit</span></li><li><b>player/Hesta/Rations</b><span>Expected: Individually wrapped oatcakes and dried fruit</span><span>Generated: Individually wrapped oatcakes and dried fruit</span></li></ul></details>
+        </section>
+        
+      </article></section>
+    <footer>Machine-readable report: <a href="summary_data.json">summary_data.json</a>.</footer>
+</main></body></html>

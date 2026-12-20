@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "Asha": {
+      "entityName": "Asha",
+      "entityType": "player",
+      "inventory": {
+        "Wand of Magic Missiles": {
+          "description": "A smooth ash-wood wand with red cord wound around its grip",
+          "quantity": 1,
+          "type": "wand",
+          "tags": ["magic","wood"],
+          "properties": {"charges":1,"maxCharges":7,"marking":"red cord"},
+          "combinableWith": [],
+          "equipped": false,
+          "origin": "Found in the old chapel"
+        },
+        "Rope": {
+          "description": "A neatly coiled length of hemp rope",
+          "quantity": 1,
+          "type": "utility",
+          "tags": ["hemp","climbing"],
+          "properties": {"lengthFeet":50},
+          "combinableWith": [],
+          "equipped": false,
+          "origin": "Village market",
+          "consumable": false
+        }
+      },
+      "location": "Old stone bridge and toll shelter",
+      "flags": {}
+    },
+    "Brann": {
+      "entityName": "Brann",
+      "entityType": "player",
+      "inventory": {
+        "Wand of Magic Missiles": {
+          "description": "A dark wooden wand with a thin blue inlay along its handle",
+          "quantity": 1,
+          "type": "wand",
+          "tags": ["magic","wood"],
+          "properties": {"charges":1,"maxCharges":7,"marking":"blue inlay"},
+          "combinableWith": [],
+          "equipped": false,
+          "origin": "A reward from the town reeve"
+        },
+        "Compass": {
+          "description": "A brass compass with a scratched glass face",
+          "quantity": 1,
+          "type": "navigation",
+          "tags": ["metal","travel"],
+          "properties": {},
+          "combinableWith": [],
+          "equipped": false,
+          "origin": "Brann's old surveying kit",
+          "consumable": false
+        }
+      },
+      "location": "Old stone bridge and toll shelter",
+      "flags": {}
+    },
+    "Tovin": {
+      "entityName": "Tovin",
+      "entityType": "npc",
+      "inventory": {
+        "Toll Ledger": {
+          "description": "A thick ledger with a ribbon marking today's toll entries",
+          "quantity": 1,
+          "type": "book",
+          "tags": ["paper","accounts"],
+          "properties": {},
+          "combinableWith": [],
+          "equipped": false,
+          "origin": "Bridge toll office",
+          "consumable": false
+        },
+        "Whistle": {
+          "description": "A little tin whistle on a frayed cord",
+          "quantity": 1,
+          "type": "signal",
+          "tags": ["tin"],
+          "properties": {},
+          "combinableWith": [],
+          "equipped": false,
+          "origin": "Bridge watch stores",
+          "consumable": false
+        }
+      },
+      "location": "Old stone bridge and toll shelter",
+      "flags": {}
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "entities": {
+    "Valeria": {"entityType":"player","inventory":{},"entityName":"Valeria"},
+    "Thorin": {"entityType":"player","inventory":{},"entityName":"Thorin"},
+    "Elenwe": {"entityType":"npc","inventory":{},"entityName":"Elenwe"},
+    "Aria": {"entityType":"player","inventory":{"Steel Buckler":{"description":"A sturdy round shield"}},"entityName":"Aria"},
+    "Finn": {
+      "entityType": "player",
+      "inventory": {
+        "Spare Dagger": {"description":"A lightweight backup blade"},
+        "Cooking Pot": {"description":"A well-used iron cooking pot"}
+      },
+      "entityName": "Finn"
+    }
+  }
+}

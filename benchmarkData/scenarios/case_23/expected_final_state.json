@@ -1,0 +1,31 @@
+{
+  "entities": {
+    "Old Rasmus": {
+      "entityType": "npc",
+      "inventory": {"Brass Spyglass":{"description":"A dented brass spyglass, still sharp"}},
+      "location": "Village Square",
+      "entityName": "Old Rasmus"
+    },
+    "Denby": {
+      "entityType": "player",
+      "inventory": {"Tin Whistle":{"description":"A small tin whistle, slightly out of tune"}},
+      "entityName": "Denby"
+    },
+    "Marta": {
+      "entityType": "player",
+      "inventory": {"Leather Gloves":{"description":"A pair of sturdy leather gloves"}},
+      "entityName": "Marta"
+    },
+    "Yorick": {
+      "entityType": "npc",
+      "inventory": {"Fishing Spear":{"description":"A long spear tipped for fishing"}},
+      "entityName": "Yorick"
+    },
+    "Petra": {
+      "entityType": "player",
+      "inventory": {"Compass":{"description":"A brass compass with a cracked glass face"}},
+      "entityName": "Petra"
+    },
+    "Wick": {"entityType":"player","inventory":{"Canteen":{"description":"A dented metal canteen"}},"entityName":"Wick"}
+  }
+}

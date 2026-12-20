@@ -1,0 +1,8 @@
+{
+  "id": "case_36",
+  "aiGenerated": true,
+  "complexity": "low",
+  "goal": "Using the final Rope patch of a Robe of Useful Items creates one transferable rope while preserving the original robe as a nonmagical garment",
+  "expectedActionResult": "success",
+  "operationCount": 4
+}

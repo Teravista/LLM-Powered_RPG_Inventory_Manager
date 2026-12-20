@@ -1,0 +1,14 @@
+{
+  "entities": {
+    "Talia": {"entityType":"player","inventory":{},"entityName":"Talia"},
+    "Bren": {"entityType":"player","inventory":{},"entityName":"Bren"},
+    "Corvin": {"entityType":"player","inventory":{},"entityName":"Corvin"},
+    "Old Sowerby": {"entityType":"npc","inventory":{"Tin Cup":{"description":"A small dented tin cup"}},"entityName":"Old Sowerby"},
+    "Nack": {
+      "entityType": "npc",
+      "inventory": {"Copper Bell":{"description":"A small brass-toned bell used to signal the wagon train"}},
+      "entityName": "Nack"
+    },
+    "Ffion": {"entityType":"npc","inventory":{"Broom":{"description":"A worn straw broom"}},"entityName":"Ffion"}
+  }
+}

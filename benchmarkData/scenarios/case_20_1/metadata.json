@@ -1,0 +1,8 @@
+{
+  "id": "case_20_1",
+  "aiGenerated": true,
+  "complexity": "low",
+  "goal": "TransferItem: move a partial quantity into a destination that owns none of the item yet, creating a brand-new entry there while the source keeps its remainder",
+  "expectedActionResult": "success",
+  "operationCount": 6
+}

@@ -1,0 +1,28 @@
+{
+  "entities": {
+    "Garron": {
+      "entityType": "player",
+      "inventory": {"Rope":{"description":"A coil of sturdy rope, cut into lengths as needed","quantity":10}},
+      "entityName": "Garron"
+    },
+    "Yulia": {"entityType":"player","inventory":{},"entityName":"Yulia"},
+    "Podrick": {
+      "entityType": "player",
+      "inventory": {"Old Map":{"description":"A creased map of the old trade routes"}},
+      "entityName": "Podrick"
+    },
+    "Selys": {"entityType":"player","inventory":{"Brass Key":{"description":"A small tarnished brass key"}},"entityName":"Selys"},
+    "Old Ansel": {"entityType":"npc","inventory":{"Pipe Wrench":{"description":"A heavy iron pipe wrench"}},"entityName":"Old Ansel"},
+    "Mira": {
+      "entityType": "player",
+      "inventory": {"Silver Locket":{"description":"A tiny silver locket, empty inside"}},
+      "entityName": "Mira"
+    },
+    "Tobin": {"entityType":"player","inventory":{"Chalk":{"description":"A stick of white chalk"}},"entityName":"Tobin"},
+    "Ferra": {
+      "entityType": "npc",
+      "inventory": {"Feather Duster":{"description":"A duster made of soft feathers"}},
+      "entityName": "Ferra"
+    }
+  }
+}

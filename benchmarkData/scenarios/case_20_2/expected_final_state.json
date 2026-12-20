@@ -1,0 +1,21 @@
+{
+  "entities": {
+    "Brannor": {"entityType":"player","inventory":{},"entityName":"Brannor"},
+    "Cassia": {
+      "entityType": "player",
+      "inventory": {"Iron Ingot":{"description":"A stack of raw iron ingots","quantity":5}},
+      "entityName": "Cassia"
+    },
+    "Dorn": {"entityType":"player","inventory":{"Tin Flask":{"description":"A small dented tin flask"}},"entityName":"Dorn"},
+    "Wick": {
+      "entityType": "player",
+      "inventory": {"Leather Satchel":{"description":"A worn leather satchel with a broken strap"}},
+      "entityName": "Wick"
+    },
+    "Old Petra": {
+      "entityType": "npc",
+      "inventory": {"Rocking Chair":{"description":"A creaky wooden rocking chair"}},
+      "entityName": "Old Petra"
+    }
+  }
+}

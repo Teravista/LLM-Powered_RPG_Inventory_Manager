@@ -1,0 +1,8 @@
+{
+  "id": "case_32",
+  "aiGenerated": true,
+  "complexity": "high",
+  "goal": "Atomic rejection of a sixteen-entity chain when the penultimate transfer becomes impossible after the item is consumed",
+  "expectedActionResult": "failure",
+  "operationCount": 17
+}

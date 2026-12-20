@@ -1,0 +1,5 @@
+{
+  "entities": {
+    "Eldred": {"entityType":"player","inventory":{"Heavy Rock":{"description":"It's just a heavy rock"}},"entityName":"Eldred"}
+  }
+}

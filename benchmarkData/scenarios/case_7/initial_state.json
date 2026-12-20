@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "Aragorn": {
+      "entityType": "player",
+      "inventory": {
+        "Longsword": {"description":"A standard Longsword"},
+        "Iron Shield": {"description":"A standard Iron Shield"},
+        "Health Potion": {"description":"A standard Health Potion"},
+        "Rope": {"description":"A standard Rope"}
+      },
+      "entityName": "Aragorn"
+    },
+    "Boromir": {
+      "entityType": "player",
+      "inventory": {
+        "Greatsword": {"description":"A standard Greatsword"},
+        "Horn": {"description":"A standard Horn"},
+        "Torch": {"description":"A standard Torch"},
+        "Silver Coin": {"description":"A standard Silver Coin"}
+      },
+      "entityName": "Boromir"
+    },
+    "Gimli": {
+      "entityType": "player",
+      "inventory": {
+        "Battleaxe": {"description":"A standard Battleaxe"},
+        "Flint": {"description":"A standard Flint"},
+        "Dwarven Helm": {"description":"A standard Dwarven Helm"},
+        "Ale Flask": {"description":"A standard Ale Flask"}
+      },
+      "entityName": "Gimli"
+    },
+    "Legolas": {
+      "entityType": "player",
+      "inventory": {
+        "Longbow": {"description":"A standard Longbow"},
+        "Quiver of Arrows": {"description":"A standard Quiver of Arrows"},
+        "Elven Cloak": {"description":"A standard Elven Cloak"},
+        "Lembas Bread": {"description":"A standard Lembas Bread"}
+      },
+      "entityName": "Legolas"
+    },
+    "Frodo": {
+      "entityType": "player",
+      "inventory": {
+        "Sting": {"description":"A standard Sting"},
+        "Mithril Ring": {"description":"A standard Mithril Ring"},
+        "Healing Potion": {"description":"A standard Healing Potion"},
+        "Leather Pouch": {"description":"A standard Leather Pouch"}
+      },
+      "entityName": "Frodo"
+    }
+  }
+}

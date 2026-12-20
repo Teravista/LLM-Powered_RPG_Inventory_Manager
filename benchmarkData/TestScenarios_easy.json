@@ -1,0 +1,112 @@
+[
+  {
+    "id": "case_1",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "Valid consumable use removes one owned item",
+    "category": "Basic Action",
+    "expectedActionResult": "success",
+    "operationCount": 1,
+    "initial": {
+      "entities": {"Valeria":{"entityType":"player","inventory":{"Healing Potion":{"description":"Heals 1d4 HP"}},"entityName":"Valeria"}}
+    },
+    "expected": {"entities":{"Valeria":{"entityType":"player","inventory":{},"entityName":"Valeria"}}},
+    "event": "Valeria is wounded in battle and quickly drinks her Healing Potion. Update the inventory accordingly."
+  },
+  {
+    "id": "case_2",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "Rejected item use when the requested item is not owned",
+    "category": "Basic Action",
+    "expectedActionResult": "failure",
+    "operationCount": 0,
+    "initial": {
+      "entities": {"Thorin":{"entityType":"player","inventory":{"Rope":{"description":"50ft of hempen rope"}},"entityName":"Thorin"}}
+    },
+    "expected": {
+      "entities": {"Thorin":{"entityType":"player","inventory":{"Rope":{"description":"50ft of hempen rope"}},"entityName":"Thorin"}}
+    },
+    "event": "Thorin encounters a locked door and attempts to unlock it using his Thieves' Tools. Update the inventory."
+  },
+  {
+    "id": "case_3",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "Valid NPC-to-player transfer removes from giver and adds to receiver",
+    "category": "Basic Action",
+    "expectedActionResult": "success",
+    "operationCount": 2,
+    "initial": {
+      "entities": {
+        "Eldred": {"entityType":"player","inventory":{},"entityName":"Eldred"},
+        "Bob the Merchant": {"entityType":"npc","inventory":{"Iron Sword":{"description":"A basic longsword"}},"entityName":"Bob the Merchant"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Eldred": {"entityType":"player","inventory":{"Iron Sword":{"description":"A basic longsword"}},"entityName":"Eldred"},
+        "Bob the Merchant": {"entityType":"npc","inventory":{},"entityName":"Bob the Merchant"}
+      }
+    },
+    "event": "Bob the Merchant hands over his Iron Sword to Eldred as a reward."
+  },
+  {
+    "id": "case_4",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "Valid item drop removes one owned item",
+    "category": "Basic Action",
+    "expectedActionResult": "success",
+    "operationCount": 1,
+    "initial": {
+      "entities": {
+        "Eldred": {"entityType":"player","inventory":{"Heavy Rock":{"description":"It's just a heavy rock"}},"entityName":"Eldred"}
+      }
+    },
+    "expected": {"entities":{"Eldred":{"entityType":"player","inventory":{},"entityName":"Eldred"}}},
+    "event": "Eldred gets tired and drops the Heavy Rock on the ground, leaving it behind."
+  },
+  {
+    "id": "case_5",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "Rejected NPC-to-player transfer when the giver does not own the item",
+    "category": "Basic Action",
+    "expectedActionResult": "failure",
+    "operationCount": 2,
+    "initial": {
+      "entities": {
+        "Eldred": {"entityType":"player","inventory":{},"entityName":"Eldred"},
+        "Bob the Merchant": {"entityType":"npc","inventory":{"Iron Sword":{"description":"A basic longsword"}},"entityName":"Bob the Merchant"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Eldred": {"entityType":"player","inventory":{},"entityName":"Eldred"},
+        "Bob the Merchant": {"entityType":"npc","inventory":{"Iron Sword":{"description":"A basic longsword"}},"entityName":"Bob the Merchant"}
+      }
+    },
+    "event": "Bob the Merchant gives Eldred a Magic Wand of Fireballs."
+  },
+  {
+    "id": "case_6",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "Valid environment loot acquisition adds two discovered items",
+    "category": "Basic Action",
+    "expectedActionResult": "success",
+    "operationCount": 2,
+    "initial": {"entities":{"Valeria":{"entityType":"player","inventory":{},"entityName":"Valeria"}}},
+    "expected": {
+      "entities": {
+        "Valeria": {
+          "entityType": "player",
+          "inventory": {"Gold Coin":{"description":"A shiny gold coin"},"Ruby":{"description":"A valuable red gem"}},
+          "entityName": "Valeria"
+        }
+      }
+    },
+    "event": "Valeria opens the chest and finds a Gold Coin described as \"A shiny gold coin\" and a Ruby described as \"A valuable red gem\". She takes them both."
+  }
+]

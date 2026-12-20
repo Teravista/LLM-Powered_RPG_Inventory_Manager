@@ -1,0 +1,8 @@
+{
+  "id": "case_20",
+  "aiGenerated": true,
+  "complexity": "low",
+  "goal": "TransferItem: move a partial quantity into a destination that already owns some of the item, increasing its existing count instead of overwriting it",
+  "expectedActionResult": "success",
+  "operationCount": 6
+}

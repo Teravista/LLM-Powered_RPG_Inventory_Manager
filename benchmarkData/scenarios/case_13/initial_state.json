@@ -1,0 +1,12 @@
+{
+  "entities": {
+    "Valeria": {"entityType":"player","inventory":{"Spare Dagger":{"description":"A lightweight backup blade"}},"entityName":"Valeria"},
+    "Thorin": {
+      "entityType": "player",
+      "inventory": {"Trail Rations":{"description":"Enough dried food for three days"}},
+      "entityName": "Thorin"
+    },
+    "Elenwe": {"entityType":"npc","inventory":{"Cooking Pot":{"description":"A well-used iron cooking pot"}},"entityName":"Elenwe"},
+    "Aria": {"entityType":"player","inventory":{"Steel Buckler":{"description":"A sturdy round shield"}},"entityName":"Aria"}
+  }
+}

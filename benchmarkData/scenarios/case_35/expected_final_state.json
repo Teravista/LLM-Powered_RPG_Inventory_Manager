@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "Asha": {
+      "entityName": "Asha",
+      "entityType": "player",
+      "inventory": {
+        "Compass": {"description":"A brass compass in a scratched round case"},
+        "Brass Winch Key": {
+          "description": "A heavy brass key with a forked bit",
+          "quantity": 1,
+          "type": "key",
+          "tags": ["brass","winch","east gate"],
+          "properties": {"bitShape":"forked","destination":"west capstan"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "East gate winch housing"
+        }
+      },
+      "location": "Broken aqueduct relay, position 01",
+      "flags": {"expeditionLeader":true}
+    },
+    "Brann": {
+      "entityName": "Brann",
+      "entityType": "npc",
+      "inventory": {
+        "Torch": {
+          "description": "Resin-soaked wooden torches",
+          "quantity": 1,
+          "type": "light source",
+          "tags": ["wood","stackable"],
+          "properties": {"burnTimeMinutes":60},
+          "combinableWith": ["Tinderbox"],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Gatehouse supply crate"
+        }
+      },
+      "location": "Broken aqueduct relay, position 02",
+      "flags": {"hireling":true,"torchBearer":true}
+    },
+    "Cerys": {
+      "entityName": "Cerys",
+      "entityType": "player",
+      "inventory": {"Bandages":{"description":"Clean linen bandages wrapped in oilcloth","quantity":2,"consumable":true}},
+      "location": "Broken aqueduct relay, position 03",
+      "flags": {}
+    },
+    "Daro": {
+      "entityName": "Daro",
+      "entityType": "npc",
+      "inventory": {"Rope":{"description":"A fifty-foot coil of hemp rope"}},
+      "location": "Broken aqueduct relay, position 04",
+      "flags": {"hireling":true,"guard":true}
+    },
+    "Elian": {
+      "entityName": "Elian",
+      "entityType": "player",
+      "inventory": {"Canteen":{"description":"A dented steel canteen with a cork stopper"}},
+      "location": "Broken aqueduct relay, position 05",
+      "flags": {}
+    },
+    "Fara": {
+      "entityName": "Fara",
+      "entityType": "npc",
+      "inventory": {
+        "Trail Rations": {
+          "description": "Wrapped portions of dried meat, oatcake, and fruit",
+          "quantity": 2,
+          "type": "food",
+          "tags": ["travel","stackable"],
+          "properties": {"servingsPerPacket":1},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Keep quartermaster"
+        }
+      },
+      "location": "Broken aqueduct relay, position 06",
+      "flags": {"hireling":true,"porter":true}
+    },
+    "Galen": {
+      "entityName": "Galen",
+      "entityType": "player",
+      "inventory": {"Hammer":{"description":"A compact iron hammer wrapped at the grip"}},
+      "location": "Broken aqueduct relay, position 07",
+      "flags": {}
+    },
+    "Hesta": {
+      "entityName": "Hesta",
+      "entityType": "npc",
+      "inventory": {"Blanket":{"description":"A rolled grey wool blanket"}},
+      "location": "Broken aqueduct relay, position 08",
+      "flags": {"hireling":true,"fieldMedic":true}
+    },
+    "Iven": {
+      "entityName": "Iven",
+      "entityType": "npc",
+      "inventory": {"Tinderbox":{"description":"A small tin containing flint, steel, and dry tinder"}},
+      "location": "Broken aqueduct relay, position 09",
+      "flags": {"hireling":true,"porter":true}
+    },
+    "Jora": {
+      "entityName": "Jora",
+      "entityType": "player",
+      "inventory": {"Map Scroll":{"description":"A charcoal map of the ruined aqueduct"}},
+      "location": "Broken aqueduct relay, position 10",
+      "flags": {}
+    },
+    "Kellan": {
+      "entityName": "Kellan",
+      "entityType": "npc",
+      "inventory": {"Grappling Hook":{"description":"A three-pronged iron grappling hook"}},
+      "location": "Broken aqueduct relay, position 11",
+      "flags": {"hireling":true,"guard":true}
+    },
+    "Lysa": {
+      "entityName": "Lysa",
+      "entityType": "npc",
+      "inventory": {"Hooded Lantern":{"description":"A brass lantern with sliding shutters","equipped":true}},
+      "location": "Broken aqueduct relay, position 12",
+      "flags": {"hireling":true,"lampBearer":true}
+    },
+    "Marek": {
+      "entityName": "Marek",
+      "entityType": "player",
+      "inventory": {
+        "Crowbar": {
+          "description": "A short iron crowbar with a flattened end",
+          "quantity": 1,
+          "type": "tool",
+          "tags": ["iron","leverage"],
+          "properties": {"lengthInches":24},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Mason's workshop"
+        },
+        "Map Tube": {"description":"A capped leather tube for rolled documents"}
+      },
+      "location": "Broken aqueduct relay, position 13",
+      "flags": {}
+    },
+    "Nessa": {
+      "entityName": "Nessa",
+      "entityType": "npc",
+      "inventory": {"Signal Bell":{"description":"A thumb-sized silver bell with a red leather loop"}},
+      "location": "Broken aqueduct relay, position 14",
+      "flags": {"hireling":true,"scout":true}
+    },
+    "Orin": {
+      "entityName": "Orin",
+      "entityType": "npc",
+      "inventory": {"Pitons":{"description":"Four wedge-shaped iron climbing spikes","quantity":4}},
+      "location": "Broken aqueduct relay, position 15",
+      "flags": {"hireling":true,"porter":true}
+    },
+    "Pella": {
+      "entityName": "Pella",
+      "entityType": "player",
+      "inventory": {"Waterskin":{"description":"Full leather waterskins with wooden stoppers","quantity":2}},
+      "location": "Broken aqueduct relay, position 16",
+      "flags": {}
+    },
+    "Quill": {
+      "entityName": "Quill",
+      "entityType": "npc",
+      "inventory": {"Notebook":{"description":"A leather notebook filled with expedition tallies"}},
+      "location": "Broken aqueduct relay, position 17",
+      "flags": {"hireling":true,"scribe":true}
+    },
+    "Rhea": {
+      "entityName": "Rhea",
+      "entityType": "npc",
+      "inventory": {"Healer's Kit":{"description":"A canvas pouch of ordinary medical supplies"}},
+      "location": "Broken aqueduct relay, position 18",
+      "flags": {"hireling":true,"scout":true}
+    },
+    "Soren": {
+      "entityName": "Soren",
+      "entityType": "player",
+      "inventory": {"Shovel":{"description":"A narrow expedition shovel with an ash handle"}},
+      "location": "Broken aqueduct relay, position 19",
+      "flags": {}
+    },
+    "Tamsin": {
+      "entityName": "Tamsin",
+      "entityType": "npc",
+      "inventory": {
+        "Chalk": {
+          "description": "Short sticks of white marking chalk",
+          "quantity": 1,
+          "type": "writing tool",
+          "tags": ["marking","stackable"],
+          "properties": {"color":"white"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Gatehouse desk"
+        }
+      },
+      "location": "Broken aqueduct relay, position 20",
+      "flags": {"hireling":true,"guide":true}
+    },
+    "Ulric": {
+      "entityName": "Ulric",
+      "entityType": "npc",
+      "inventory": {
+        "Oil Flask": {
+          "description": "Sealed clay flasks filled with lamp oil",
+          "quantity": 1,
+          "type": "fuel",
+          "tags": ["lamp fuel","stackable"],
+          "properties": {"volume":"one pint"},
+          "combinableWith": ["Hooded Lantern"],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Keep storeroom"
+        }
+      },
+      "location": "Broken aqueduct relay, position 21",
+      "flags": {"hireling":true,"porter":true}
+    },
+    "Vela": {
+      "entityName": "Vela",
+      "entityType": "player",
+      "inventory": {"Spyglass":{"description":"A collapsible brass spyglass in a leather sleeve","equipped":true}},
+      "location": "Broken aqueduct relay, position 22",
+      "flags": {}
+    },
+    "Wren": {
+      "entityName": "Wren",
+      "entityType": "npc",
+      "inventory": {"Sewing Kit":{"description":"A wooden case holding needles and waxed thread"}},
+      "location": "Broken aqueduct relay, position 23",
+      "flags": {"hireling":true,"guard":true}
+    },
+    "Xara": {
+      "entityName": "Xara",
+      "entityType": "npc",
+      "inventory": {"Coil of Twine":{"description":"A palm-sized coil of waxed brown twine"}},
+      "location": "Broken aqueduct relay, position 24",
+      "flags": {"hireling":true,"porter":true}
+    },
+    "Yorik": {
+      "entityName": "Yorik",
+      "entityType": "npc",
+      "inventory": {
+        "Hooded Cloak": {"description":"A rain-darkened wool cloak with a deep hood","equipped":true},
+        "Sealed Dispatch": {
+          "description": "A folded dispatch sealed with dark green wax",
+          "quantity": 1,
+          "type": "document",
+          "tags": ["sealed","expedition","fragile"],
+          "properties": {"sealColor":"dark green","destination":"east gate"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Expedition command tent"
+        }
+      },
+      "location": "Broken aqueduct relay, position 25",
+      "flags": {"hireling":true,"winchKeeper":true}
+    }
+  }
+}

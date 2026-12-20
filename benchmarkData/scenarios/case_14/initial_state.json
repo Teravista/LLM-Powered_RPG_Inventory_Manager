@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "Marek": {
+      "entityType": "player",
+      "inventory": {"Healing Potion":{"description":"Restores a small amount of health"}},
+      "entityName": "Marek"
+    },
+    "Sela": {"entityType":"player","inventory":{},"entityName":"Sela"},
+    "Grimtooth": {
+      "entityType": "npc",
+      "inventory": {
+        "Rusty Dagger": {"description":"A pitted, well-worn blade"},
+        "Gold Pouch": {"description":"A small pouch of stolen coins"},
+        "Chipped Shield": {"description":"A battered wooden shield, barely holding together"}
+      },
+      "entityName": "Grimtooth"
+    },
+    "Old Tomas": {
+      "entityType": "npc",
+      "inventory": {"Walking Stick":{"description":"A gnarled wooden walking stick"}},
+      "entityName": "Old Tomas"
+    }
+  }
+}

@@ -1,0 +1,604 @@
+{
+  "storageToolsVersion": 6,
+  "openai_tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "GetAllEntities",
+        "description": "List every existing entity ID with its entity type. Call this before entity-specific tools when an exact ID is uncertain. The entities object maps each ID to 'player' or 'npc'. Success returns success and entities; failure returns success, code, and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetAllPlayers",
+        "description": "List the IDs of every entity with entityType 'player'. Equivalent to GetAllEntities filtered to players. Success returns success and entities (a list of IDs); failure returns success, code, and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetAllNPCs",
+        "description": "List the IDs of every entity with entityType 'npc'. Equivalent to GetAllEntities filtered to NPCs. Success returns success and entities (a list of IDs); failure returns success, code, and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "AddEntity",
+        "description": "Create one explicitly introduced player or NPC with an empty inventory. Before calling, use GetAllEntities to confirm the exact ID does not already exist. Use only when the event clearly introduces a new entity; never create an entity merely because a lookup failed, an ID may be misspelled, or an item recipient is unknown. Success returns success only; failure also returns code and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityType": {
+              "type": "string",
+              "enum": ["player", "npc"],
+              "description": "The new entity's type: 'player' or 'npc'."
+            },
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The globally unique ID of the explicitly introduced entity."
+            }
+          },
+          "required": ["entityType", "entityId"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "RemoveEntity",
+        "description": "Permanently delete one existing entity together with every item it holds. First confirm the exact ID with GetAllEntities. Use only when the event explicitly removes the entity from the managed world, such as permanent departure or death; never use for temporary absence, item removal, or error recovery. Success returns success only; failure also returns code and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact ID of the explicitly removed player or NPC."
+            }
+          },
+          "required": ["entityId"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetInventory",
+        "description": "Return success, entityType, and inventory for one entity. An empty inventory with success true means the entity exists. Failure also returns code and message; entity_not_found means it does not exist.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact entity ID returned by GetAllEntities or established by the event and current state."
+            }
+          },
+          "required": ["entityId"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetPlayerInventory",
+        "description": "Same as GetInventory, but fails with entity_wrong_type when the entity's entityType is not 'player'.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact entity ID that must be a player."
+            }
+          },
+          "required": ["entityId"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetNPCInventory",
+        "description": "Same as GetInventory, but fails with entity_wrong_type when the entity's entityType is not 'npc'.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact entity ID that must be an NPC."
+            }
+          },
+          "required": ["entityId"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetEntity",
+        "description": "Return success, entityType, location, and flags for one entity, without its inventory. Unset string fields are null and unset object fields are empty objects. Failure also returns code and message; entity_not_found means it does not exist.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact entity ID returned by GetAllEntities or established by the event and current state."
+            }
+          },
+          "required": ["entityId"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "ListItems",
+        "description": "Return success and itemNames, the list of exact item names owned by one entity. Failure also returns code and message; entity_not_found means it does not exist.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact entity ID."
+            }
+          },
+          "required": ["entityId"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetItemQuantity",
+        "description": "Return success and quantity for one exact owned item; untracked items report quantity 1. Failure also returns code and message to distinguish unknown entity and missing item.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact current owner ID."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact name of the item."
+            }
+          },
+          "required": ["entityId", "itemName"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "HasItem",
+        "description": "Return success and has_item, whether an entity owns at least the given quantity of an exact item; untracked items count as quantity 1. Failure also returns code and message for invalid input or unknown entity.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact current owner ID."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact name of the item."
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Minimum quantity required; defaults to 1 when omitted."
+            }
+          },
+          "required": ["entityId", "itemName"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetItemDetails",
+        "description": "Return success and item for one exact owned item. Failure also returns code and message to distinguish invalid input, unknown entity, and missing item. Use this to preserve existing item details during a transfer; do not invent replacement details when the source item already exists.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact current owner ID."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact name of the item."
+            }
+          },
+          "required": ["entityId", "itemName"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "AddItem",
+        "description": "Add one item to an existing entity. This cannot create an entity. A same-name item already at the destination is overwritten, so inspect the destination first when overwrite is not explicitly intended. Before any multi-step event, verify every entity, source item, and other prerequisite before making mutations. For transfers, preserve the source item's exact name and description and call AddItem only as part of moving that existing item. quantity, itemType, tags, properties, combinableWith, consumable, equipped, and origin are optional; omit them to store only description, matching a plain item. Success returns success only; failure also returns code and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing destination entity ID."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact item name from the event or source inventory; preserve spelling and capitalization."
+            },
+            "itemDescription": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing description when moving an owned item; otherwise use only details supported by the event. Do not invent unsupported properties."
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Optional count of identical items; omit unless the event specifies a count."
+            },
+            "itemType": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Optional category label; omit unless the event specifies one."
+            },
+            "tags": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "Optional list of string labels; omit unless the event specifies them."
+            },
+            "properties": {
+              "type": "object",
+              "description": "Optional free-form key/value item properties; omit unless the event specifies them."
+            },
+            "combinableWith": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "Optional list of exact item names this item can combine with via CombineItems; omit unless the event specifies them."
+            },
+            "consumable": {
+              "type": "boolean",
+              "description": "Optional hint that this item is meant to be used up via UseItem; omit unless the event specifies it."
+            },
+            "equipped": {
+              "type": "boolean",
+              "description": "Optional worn/wielded state; omit unless the event specifies it."
+            },
+            "origin": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Optional short note on where the item came from; omit unless the event specifies it."
+            }
+          },
+          "required": ["entityId", "itemName", "itemDescription"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "RemoveItem",
+        "description": "Remove one exact item from an existing entity. Before any multi-step event, verify every entity, required item, destination, and other prerequisite before making mutations. For transfers, do not remove the source item until the complete transfer is known to be possible. When quantity is omitted, the entire item is removed; when given, that many are decremented from the item's tracked quantity (untracked items count as quantity 1) and the entry is removed once it reaches zero. Success returns success only; failure also returns code and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing current owner ID."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact name of the item to remove."
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Optional count to remove; omit to remove the entire item entry."
+            }
+          },
+          "required": ["entityId", "itemName"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "UpdateItem",
+        "description": "Update one or more fields (description, quantity, type, tags, properties, combinableWith, consumable, equipped, origin) of an item an entity already owns, without changing its name. Only listed fields are replaced; omitted fields keep their existing value. Success returns success only; failure also returns code and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing current owner ID."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact name of the already-owned item to update."
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Optional new description."
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Optional new quantity."
+            },
+            "type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Optional new category label."
+            },
+            "tags": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "Optional replacement list of string labels."
+            },
+            "properties": {
+              "type": "object",
+              "description": "Optional replacement free-form key/value item properties."
+            },
+            "combinableWith": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "Optional replacement list of exact item names this item can combine with."
+            },
+            "consumable": {
+              "type": "boolean",
+              "description": "Optional new consumable hint."
+            },
+            "equipped": {
+              "type": "boolean",
+              "description": "Optional new worn/wielded state."
+            },
+            "origin": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Optional new short note on where the item came from."
+            }
+          },
+          "required": ["entityId", "itemName"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "TransferItem",
+        "description": "Move an owned item, or a tracked partial quantity of it, from one entity directly to another in a single call. Before any multi-step event, verify the source item and destination entity first. When quantity is omitted, the entire item moves; when given, that many are moved from the item's tracked quantity (untracked items count as quantity 1). Success returns success only; failure also returns code and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "fromEntityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing current owner ID."
+            },
+            "toEntityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing destination entity ID, different from fromEntityId."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact name of the item to move."
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Optional count to move; omit to move the entire item entry."
+            }
+          },
+          "required": ["fromEntityId", "toEntityId", "itemName"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "CombineItems",
+        "description": "Consume one unit each of two exact items owned by one entity (item_a and item_b may name the same item when at least two are owned) and add the caller-decided result item in their place, exactly like calling AddItem for the result. Storage does not decide what a combination produces; only call this when the event or reasoning already determined the result. A same-name existing result item is overwritten. Success returns success only; failure also returns code and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing owner of both input items."
+            },
+            "item_a": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact name of the first input item."
+            },
+            "item_b": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact name of the second input item; may equal item_a when at least two are owned."
+            },
+            "resultItemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact name of the resulting item."
+            },
+            "resultItemDescription": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Description of the resulting item, using only details supported by the event."
+            },
+            "resultQuantity": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Optional quantity of the resulting item; omit unless the event specifies a count."
+            },
+            "result_itemType": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Optional category label for the resulting item."
+            },
+            "resultTags": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "Optional list of string labels for the resulting item."
+            },
+            "resultProperties": {
+              "type": "object",
+              "description": "Optional free-form key/value properties for the resulting item."
+            }
+          },
+          "required": ["entityId", "item_a", "item_b", "resultItemName", "resultItemDescription"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "UseItem",
+        "description": "Mark one owned item as used. When consumed is true (the default), removes exactly one unit, identical to RemoveItem with quantity 1. When consumed is false, the item is left unchanged and this only reports the use. The caller decides consumed from the event or the item's own consumable field; storage never infers it automatically. Success returns success only; failure also returns code and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing current owner ID."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact name of the item to use."
+            },
+            "consumed": {
+              "type": "boolean",
+              "description": "Whether using the item removes one unit; defaults to true."
+            }
+          },
+          "required": ["entityId", "itemName"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "SetEntityField",
+        "description": "Set one entity-level field: 'location' (a non-empty string) or 'flags' (a complete replacement object). Success returns success only; failure also returns code and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing entity ID."
+            },
+            "fieldName": {
+              "type": "string",
+              "enum": ["location", "flags"],
+              "description": "Which entity-level field to set."
+            },
+            "value": {
+              "description": "New value: a non-empty string for 'location', or an object for 'flags'."
+            }
+          },
+          "required": ["entityId", "fieldName", "value"],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

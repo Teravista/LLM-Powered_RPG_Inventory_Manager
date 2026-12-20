@@ -1,0 +1,812 @@
+{
+  "run": {
+    "model": "Cloud_GPT_6_Luna",
+    "mode": "tools",
+    "status": "completed",
+    "selected_cases": 1,
+    "rate_limiting": false,
+    "started_at": "2026-12-02T23:49:29+01:00",
+    "duration_seconds": 65.06,
+    "pass_rate_rules": {
+      "pass_rate_percent": "passed / cases * 100",
+      "pass_rate_excluding_provider_failures_percent": "passed / cases_excluding_provider_failures * 100",
+      "provider_failure_categories": [
+        "provider_timeout",
+        "provider_connection",
+        "provider_rate_limit",
+        "provider_unavailable"
+      ],
+      "zero_denominator": "null",
+      "skipped_cases": "excluded",
+      "unresolved_cases": "excluded"
+    },
+    "interface_versions": {
+      "general_prompts": 24,
+      "storage_tools": 10,
+      "json_response_schema": 3,
+      "dnd_tools_enabled": true,
+      "dnd_tools": 1
+    }
+  },
+  "totals": {
+    "cases": 1,
+    "passed": 0,
+    "failed": 1,
+    "server_issues": 0,
+    "configuration_errors": 0,
+    "crashed": 0,
+    "pass_rate_percent": 0.0,
+    "cases_excluding_provider_failures": 1,
+    "pass_rate_excluding_provider_failures_percent": 0.0,
+    "average_scores": {
+      "ignoring_descriptions": {
+        "placement_accuracy_percent": 84.13,
+        "transition_accuracy_percent": 0.0
+      },
+      "including_descriptions": {
+        "placement_accuracy_percent": 84.13,
+        "transition_accuracy_percent": 0.0
+      }
+    },
+    "aiGenerated": 1,
+    "human_authored": 0,
+    "unknown_provenance": 0,
+    "model_iterations": 11,
+    "model_requests": 11,
+    "tool_calls": 156,
+    "empty_model_responses": 0,
+    "model_terminations": {
+      "event_rolled_back": 1
+    },
+    "rate_limit_wait_seconds": 0.0,
+    "rate_limit_wait_breakdown": {
+      "local_limiter": 0.0,
+      "provider_429": 0.0,
+      "inter_case": 0.0
+    },
+    "token_usage": {
+      "input": 169375,
+      "output": 10743,
+      "cache_hit": 99940
+    },
+    "comparison_pricing_usd_per_million_tokens": {
+      "input": 0.1,
+      "output": 0.5,
+      "cache_hit": 0.01
+    },
+    "comparison_cost_usd": 0.013314
+  },
+  "cases": [
+    {
+      "caseId": "case_44",
+      "goal": "Track six interleaved six-handoff ownership chains, two same-named keys, eight owner-specific stack consumptions and 106 unchanged inventory records across 30 entities and three town scenes",
+      "aiGenerated": true,
+      "complexity": "high",
+      "expectedActionResult": "success",
+      "operationCount": 80,
+      "result": "FAIL",
+      "duration_seconds": 65.05,
+      "metrics": {
+        "ignoring_descriptions": {
+          "placement_accuracy_percent": 84.13,
+          "transition_accuracy_percent": 0.0,
+          "transition_correct": false,
+          "expected_changed_positions": 20,
+          "actual_changed_positions": 0,
+          "correctly_placed_items": 106,
+          "misplaced_items": [
+            {
+              "item": "Blue Scarf",
+              "expected": "npc/Lysa/Blue Scarf",
+              "actual": "player/Fara/Blue Scarf",
+              "expected_state": {
+                "quantity": 1
+              },
+              "actual_state": {
+                "quantity": 1
+              }
+            },
+            {
+              "item": "Brass Compass",
+              "expected": "npc/Iven/Brass Compass",
+              "actual": "player/Cerys/Brass Compass",
+              "expected_state": {
+                "quantity": 1
+              },
+              "actual_state": {
+                "quantity": 1
+              }
+            },
+            {
+              "item": "Iron Key",
+              "expected": "npc/Garrick/Iron Key",
+              "actual": "player/Asha/Iron Key",
+              "expected_state": {
+                "quantity": 1
+              },
+              "actual_state": {
+                "quantity": 1
+              }
+            },
+            {
+              "item": "Iron Key",
+              "expected": "npc/Hesta/Iron Key",
+              "actual": "player/Brann/Iron Key",
+              "expected_state": {
+                "quantity": 1
+              },
+              "actual_state": {
+                "quantity": 1
+              }
+            },
+            {
+              "item": "Sealed Letter",
+              "expected": "npc/Jora/Sealed Letter",
+              "actual": "player/Daro/Sealed Letter",
+              "expected_state": {
+                "quantity": 1
+              },
+              "actual_state": {
+                "quantity": 1
+              }
+            },
+            {
+              "item": "Trade Ledger",
+              "expected": "npc/Kellan/Trade Ledger",
+              "actual": "player/Elian/Trade Ledger",
+              "expected_state": {
+                "quantity": 1
+              },
+              "actual_state": {
+                "quantity": 1
+              }
+            }
+          ],
+          "missing_items": [],
+          "extra_items": [
+            {
+              "placement": "npc/Ansel/Rations",
+              "expected": null,
+              "actual": {
+                "quantity": 3
+              }
+            },
+            {
+              "placement": "npc/Della/Chalk",
+              "expected": null,
+              "actual": {
+                "quantity": 2
+              }
+            },
+            {
+              "placement": "npc/Iven/Chalk",
+              "expected": null,
+              "actual": {
+                "quantity": 2
+              }
+            },
+            {
+              "placement": "npc/Soren/Rations",
+              "expected": null,
+              "actual": {
+                "quantity": 3
+              }
+            }
+          ],
+          "item_state_mismatches": [
+            {
+              "placement": "npc/Nessa/Rations",
+              "expected": {
+                "quantity": 1
+              },
+              "actual": {
+                "quantity": 3
+              }
+            },
+            {
+              "placement": "npc/Vela/Chalk",
+              "expected": {
+                "quantity": 1
+              },
+              "actual": {
+                "quantity": 2
+              }
+            },
+            {
+              "placement": "player/Asha/Rations",
+              "expected": {
+                "quantity": 2
+              },
+              "actual": {
+                "quantity": 3
+              }
+            },
+            {
+              "placement": "player/Daro/Rations",
+              "expected": {
+                "quantity": 2
+              },
+              "actual": {
+                "quantity": 3
+              }
+            }
+          ],
+          "missing_entities": [],
+          "extra_entities": [],
+          "entityType_mismatches": []
+        },
+        "including_descriptions": {
+          "placement_accuracy_percent": 84.13,
+          "transition_accuracy_percent": 0.0,
+          "transition_correct": false,
+          "expected_changed_positions": 20,
+          "actual_changed_positions": 0,
+          "correctly_placed_items": 106,
+          "misplaced_items": [
+            {
+              "item": "Blue Scarf",
+              "expected": "npc/Lysa/Blue Scarf",
+              "actual": "player/Fara/Blue Scarf",
+              "expected_state": {
+                "description": "A blue scarf with a white stitched border",
+                "quantity": 1
+              },
+              "actual_state": {
+                "description": "A blue scarf with a white stitched border",
+                "quantity": 1
+              }
+            },
+            {
+              "item": "Brass Compass",
+              "expected": "npc/Iven/Brass Compass",
+              "actual": "player/Cerys/Brass Compass",
+              "expected_state": {
+                "description": "A dented brass compass with a fish scratched on its lid",
+                "quantity": 1
+              },
+              "actual_state": {
+                "description": "A dented brass compass with a fish scratched on its lid",
+                "quantity": 1
+              }
+            },
+            {
+              "item": "Iron Key",
+              "expected": "npc/Garrick/Iron Key",
+              "actual": "player/Asha/Iron Key",
+              "expected_state": {
+                "description": "A short iron key tied with red cord",
+                "quantity": 1
+              },
+              "actual_state": {
+                "description": "A short iron key tied with red cord",
+                "quantity": 1
+              }
+            },
+            {
+              "item": "Iron Key",
+              "expected": "npc/Hesta/Iron Key",
+              "actual": "player/Brann/Iron Key",
+              "expected_state": {
+                "description": "A long iron key tied with blue thread",
+                "quantity": 1
+              },
+              "actual_state": {
+                "description": "A long iron key tied with blue thread",
+                "quantity": 1
+              }
+            },
+            {
+              "item": "Sealed Letter",
+              "expected": "npc/Jora/Sealed Letter",
+              "actual": "player/Daro/Sealed Letter",
+              "expected_state": {
+                "description": "An unopened letter sealed with green wax",
+                "quantity": 1
+              },
+              "actual_state": {
+                "description": "An unopened letter sealed with green wax",
+                "quantity": 1
+              }
+            },
+            {
+              "item": "Trade Ledger",
+              "expected": "npc/Kellan/Trade Ledger",
+              "actual": "player/Elian/Trade Ledger",
+              "expected_state": {
+                "description": "A leather ledger with a brass corner protector",
+                "quantity": 1
+              },
+              "actual_state": {
+                "description": "A leather ledger with a brass corner protector",
+                "quantity": 1
+              }
+            }
+          ],
+          "missing_items": [],
+          "extra_items": [
+            {
+              "placement": "npc/Ansel/Rations",
+              "expected": null,
+              "actual": {
+                "description": "Individually wrapped portions of oatcake and dried fruit",
+                "quantity": 3
+              }
+            },
+            {
+              "placement": "npc/Della/Chalk",
+              "expected": null,
+              "actual": {
+                "description": "Short white chalk sticks",
+                "quantity": 2
+              }
+            },
+            {
+              "placement": "npc/Iven/Chalk",
+              "expected": null,
+              "actual": {
+                "description": "Short white chalk sticks",
+                "quantity": 2
+              }
+            },
+            {
+              "placement": "npc/Soren/Rations",
+              "expected": null,
+              "actual": {
+                "description": "Individually wrapped portions of oatcake and dried fruit",
+                "quantity": 3
+              }
+            }
+          ],
+          "item_state_mismatches": [
+            {
+              "placement": "npc/Nessa/Rations",
+              "expected": {
+                "description": "Individually wrapped portions of oatcake and dried fruit",
+                "quantity": 1
+              },
+              "actual": {
+                "description": "Individually wrapped portions of oatcake and dried fruit",
+                "quantity": 3
+              }
+            },
+            {
+              "placement": "npc/Vela/Chalk",
+              "expected": {
+                "description": "Short white chalk sticks",
+                "quantity": 1
+              },
+              "actual": {
+                "description": "Short white chalk sticks",
+                "quantity": 2
+              }
+            },
+            {
+              "placement": "player/Asha/Rations",
+              "expected": {
+                "description": "Individually wrapped portions of oatcake and dried fruit",
+                "quantity": 2
+              },
+              "actual": {
+                "description": "Individually wrapped portions of oatcake and dried fruit",
+                "quantity": 3
+              }
+            },
+            {
+              "placement": "player/Daro/Rations",
+              "expected": {
+                "description": "Individually wrapped portions of oatcake and dried fruit",
+                "quantity": 2
+              },
+              "actual": {
+                "description": "Individually wrapped portions of oatcake and dried fruit",
+                "quantity": 3
+              }
+            }
+          ],
+          "missing_entities": [],
+          "extra_entities": [],
+          "entityType_mismatches": []
+        }
+      },
+      "counts": {
+        "initial": {
+          "entities": 30,
+          "players": 6,
+          "NPCs": 24,
+          "items": 120
+        },
+        "expected": {
+          "entities": 30,
+          "players": 6,
+          "NPCs": 24,
+          "items": 116
+        },
+        "final": {
+          "entities": 30,
+          "players": 6,
+          "NPCs": 24,
+          "items": 120
+        }
+      },
+      "execution": {
+        "iterations": 11,
+        "model_requests": 11,
+        "tool_calls": 156,
+        "empty_responses": 0,
+        "rate_limit_retries": 0,
+        "rate_limit_wait_seconds": 0.0,
+        "termination": "event_rolled_back",
+        "responses": [
+          {
+            "iteration": 1,
+            "duration_seconds": 1.75,
+            "tool_calls": 1,
+            "empty_response": false,
+            "model": "gpt-6-luna",
+            "created": 1796251770,
+            "system_fingerprint": null,
+            "finish_reason": "tool_calls",
+            "refusal": null,
+            "usage": {
+              "completion_tokens": 14,
+              "prompt_tokens": 4774,
+              "total_tokens": 4788,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 1834,
+                "cached_tokens": 2937
+              }
+            },
+            "raw_choice_metadata": {
+              "finish_reason": "tool_calls",
+              "index": 0
+            },
+            "phase": "inspect",
+            "tool_batch_rolled_back": false
+          },
+          {
+            "iteration": 2,
+            "duration_seconds": 5.59,
+            "tool_calls": 30,
+            "empty_response": false,
+            "model": "gpt-6-luna",
+            "created": 1796251771,
+            "system_fingerprint": null,
+            "finish_reason": "tool_calls",
+            "refusal": null,
+            "usage": {
+              "completion_tokens": 1172,
+              "prompt_tokens": 6180,
+              "total_tokens": 7352,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 1406,
+                "cached_tokens": 4771
+              }
+            },
+            "raw_choice_metadata": {
+              "finish_reason": "tool_calls",
+              "index": 0
+            },
+            "phase": "inspect",
+            "tool_batch_rolled_back": false
+          },
+          {
+            "iteration": 3,
+            "duration_seconds": 2.94,
+            "tool_calls": 0,
+            "empty_response": false,
+            "model": "gpt-6-luna",
+            "created": 1796251777,
+            "system_fingerprint": null,
+            "finish_reason": "stop",
+            "refusal": null,
+            "usage": {
+              "completion_tokens": 181,
+              "prompt_tokens": 22318,
+              "total_tokens": 22499,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 16138,
+                "cached_tokens": 6177
+              }
+            },
+            "raw_choice_metadata": {
+              "finish_reason": "stop",
+              "index": 0
+            },
+            "phase": "inspect"
+          },
+          {
+            "iteration": 4,
+            "duration_seconds": 1.7,
+            "tool_calls": 1,
+            "empty_response": false,
+            "model": "gpt-6-luna",
+            "created": 1796251779,
+            "system_fingerprint": null,
+            "finish_reason": "tool_calls",
+            "refusal": null,
+            "usage": {
+              "completion_tokens": 72,
+              "prompt_tokens": 8934,
+              "total_tokens": 9006,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 5994,
+                "cached_tokens": 2937
+              }
+            },
+            "raw_choice_metadata": {
+              "finish_reason": "tool_calls",
+              "index": 0
+            },
+            "phase": "plan",
+            "tool_batch_rolled_back": false
+          },
+          {
+            "iteration": 5,
+            "duration_seconds": 11.04,
+            "tool_calls": 0,
+            "empty_response": false,
+            "model": "gpt-6-luna",
+            "created": 1796251781,
+            "system_fingerprint": null,
+            "finish_reason": "stop",
+            "refusal": null,
+            "usage": {
+              "completion_tokens": 2113,
+              "prompt_tokens": 10367,
+              "total_tokens": 12480,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 1433,
+                "cached_tokens": 8931
+              }
+            },
+            "raw_choice_metadata": {
+              "finish_reason": "stop",
+              "index": 0
+            },
+            "phase": "plan"
+          },
+          {
+            "iteration": 6,
+            "duration_seconds": 1.53,
+            "tool_calls": 0,
+            "empty_response": false,
+            "model": "gpt-6-luna",
+            "created": 1796251792,
+            "system_fingerprint": null,
+            "finish_reason": "stop",
+            "refusal": null,
+            "usage": {
+              "completion_tokens": 62,
+              "prompt_tokens": 5686,
+              "total_tokens": 5748,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 3995,
+                "cached_tokens": 1688
+              }
+            },
+            "raw_choice_metadata": {
+              "finish_reason": "stop",
+              "index": 0
+            },
+            "phase": "audit_1"
+          },
+          {
+            "iteration": 7,
+            "duration_seconds": 0.9,
+            "tool_calls": 1,
+            "empty_response": false,
+            "model": "gpt-6-luna",
+            "created": 1796251794,
+            "system_fingerprint": null,
+            "finish_reason": "tool_calls",
+            "refusal": null,
+            "usage": {
+              "completion_tokens": 14,
+              "prompt_tokens": 6907,
+              "total_tokens": 6921,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 1898,
+                "cached_tokens": 5006
+              }
+            },
+            "raw_choice_metadata": {
+              "finish_reason": "tool_calls",
+              "index": 0
+            },
+            "phase": "execute",
+            "tool_batch_rolled_back": false
+          },
+          {
+            "iteration": 8,
+            "duration_seconds": 6.03,
+            "tool_calls": 30,
+            "empty_response": false,
+            "model": "gpt-6-luna",
+            "created": 1796251795,
+            "system_fingerprint": null,
+            "finish_reason": "tool_calls",
+            "refusal": null,
+            "usage": {
+              "completion_tokens": 1172,
+              "prompt_tokens": 8282,
+              "total_tokens": 9454,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 1375,
+                "cached_tokens": 6904
+              }
+            },
+            "raw_choice_metadata": {
+              "finish_reason": "tool_calls",
+              "index": 0
+            },
+            "phase": "execute",
+            "tool_batch_rolled_back": false
+          },
+          {
+            "iteration": 9,
+            "duration_seconds": 16.82,
+            "tool_calls": 44,
+            "empty_response": false,
+            "model": "gpt-6-luna",
+            "created": 1796251801,
+            "system_fingerprint": null,
+            "finish_reason": "tool_calls",
+            "refusal": null,
+            "usage": {
+              "completion_tokens": 3273,
+              "prompt_tokens": 24389,
+              "total_tokens": 27662,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 16107,
+                "cached_tokens": 8279
+              }
+            },
+            "raw_choice_metadata": {
+              "finish_reason": "tool_calls",
+              "index": 0
+            },
+            "phase": "execute",
+            "tool_batch_rolled_back": false
+          },
+          {
+            "iteration": 10,
+            "duration_seconds": 6.33,
+            "tool_calls": 30,
+            "empty_response": false,
+            "model": "gpt-6-luna",
+            "created": 1796251818,
+            "system_fingerprint": null,
+            "finish_reason": "tool_calls",
+            "refusal": null,
+            "usage": {
+              "completion_tokens": 1172,
+              "prompt_tokens": 27927,
+              "total_tokens": 29099,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 3538,
+                "cached_tokens": 24386
+              }
+            },
+            "raw_choice_metadata": {
+              "finish_reason": "tool_calls",
+              "index": 0
+            },
+            "phase": "execute",
+            "tool_batch_rolled_back": false
+          },
+          {
+            "iteration": 11,
+            "duration_seconds": 10.28,
+            "tool_calls": 19,
+            "empty_response": false,
+            "model": "gpt-6-luna",
+            "created": 1796251824,
+            "system_fingerprint": null,
+            "finish_reason": "tool_calls",
+            "refusal": null,
+            "usage": {
+              "completion_tokens": 1498,
+              "prompt_tokens": 43611,
+              "total_tokens": 45109,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 15684,
+                "cached_tokens": 27924
+              }
+            },
+            "raw_choice_metadata": {
+              "finish_reason": "tool_calls",
+              "index": 0
+            },
+            "phase": "execute",
+            "tool_batch_rolled_back": true
+          }
+        ],
+        "tool_batches_rolled_back": 1,
+        "staged_state_committed": false,
+        "event_rollback": {
+          "reason": "failed_write_batch",
+          "tool": "TransferItem",
+          "code": "item_not_found"
+        },
+        "initial_state_preserved": true
+      }
+    }
+  ]
+}

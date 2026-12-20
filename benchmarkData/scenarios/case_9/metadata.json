@@ -1,0 +1,8 @@
+{
+  "id": "case_9",
+  "aiGenerated": true,
+  "complexity": "medium",
+  "goal": "Valid mixed sequence of item drops, environment acquisition, and two player transfers",
+  "expectedActionResult": "success",
+  "operationCount": 7
+}

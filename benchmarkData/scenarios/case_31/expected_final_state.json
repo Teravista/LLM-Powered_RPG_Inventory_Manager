@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Kael": {"entityType":"player","inventory":{"Torch":{"description":"A resin-soaked wooden torch"}},"entityName":"Kael"},
+    "Liora": {
+      "entityType": "player",
+      "inventory": {"Bandages":{"description":"Clean linen bandages wrapped in oilcloth","quantity":2,"consumable":true}},
+      "entityName": "Liora"
+    },
+    "Merek": {
+      "entityType": "player",
+      "inventory": {"Chalk":{"description":"Small sticks of white marking chalk","quantity":4,"consumable":true}},
+      "entityName": "Merek"
+    },
+    "Nyra": {
+      "entityType": "player",
+      "inventory": {"Hooded Lantern":{"description":"A brass lantern with sliding shutters"}},
+      "entityName": "Nyra"
+    },
+    "Orin": {
+      "entityType": "player",
+      "inventory": {
+        "Rope": {"description":"A fifty-foot coil of hemp rope"},
+        "Iron Key": {"description":"A blackened iron key stamped with a crescent","tags":["opens-crypt-gate"]}
+      },
+      "entityName": "Orin"
+    },
+    "Pella": {
+      "entityType": "player",
+      "inventory": {
+        "Compass": {"description":"A scratched brass compass"},
+        "Iron Key": {"description":"A broad iron key wrapped with blue thread","tags":["opens-flooded-passage"]}
+      },
+      "entityName": "Pella"
+    },
+    "Quill": {
+      "entityType": "player",
+      "inventory": {
+        "Map Scroll": {"description":"A charcoal map of the ruined keep"},
+        "Iron Key": {"description":"A short iron key tied with a red cord","tags":["opens-chapel-door"]}
+      },
+      "entityName": "Quill"
+    },
+    "Rhea": {
+      "entityType": "player",
+      "inventory": {
+        "Rations": {"description":"Wrapped portions of dried trail food","quantity":3,"consumable":true},
+        "Iron Key": {"description":"A long iron key with square-cut teeth","tags":["opens-armory-door"]}
+      },
+      "entityName": "Rhea"
+    }
+  }
+}

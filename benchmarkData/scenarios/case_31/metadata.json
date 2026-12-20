@@ -1,0 +1,8 @@
+{
+  "id": "case_31",
+  "aiGenerated": false,
+  "complexity": "medium",
+  "goal": "Duplicate item-name collision across eight entities resolved through owner, marking, and handoff order without cross-entity confusion",
+  "expectedActionResult": "success",
+  "operationCount": 12
+}

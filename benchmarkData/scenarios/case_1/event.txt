@@ -1,0 +1,1 @@
+Valeria is wounded in battle and quickly drinks her Healing Potion. Update the inventory accordingly.

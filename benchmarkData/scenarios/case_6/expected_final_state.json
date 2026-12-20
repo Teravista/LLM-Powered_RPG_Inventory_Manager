@@ -1,0 +1,9 @@
+{
+  "entities": {
+    "Valeria": {
+      "entityType": "player",
+      "inventory": {"Gold Coin":{"description":"A shiny gold coin"},"Ruby":{"description":"A valuable red gem"}},
+      "entityName": "Valeria"
+    }
+  }
+}

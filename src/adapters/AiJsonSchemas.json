@@ -1,0 +1,159 @@
+{
+  "jsonResponseSchemaVersion": 3,
+  "storageStateSchemaSource": "StorageStateSchema.json",
+  "name": "storage_state",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "entities": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "entityId": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Copy the existing storage-owned ID exactly, including on a full transfer. Use null for a new entity/item or newly split stack; never invent an ID."
+            },
+            "entityName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "entityType": {
+              "type": "string",
+              "enum": [
+                "player",
+                "npc"
+              ]
+            },
+            "inventory": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "itemName": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "itemId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "description": "Copy the existing storage-owned ID exactly, including on a full transfer. Use null for a new entity/item or newly split stack; never invent an ID."
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "quantity": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1
+                  },
+                  "type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "tags": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "properties": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "A JSON-encoded object preserving all keys and nested values. Use the string '{}' for an empty object, null only when absent."
+                  },
+                  "combinableWith": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "consumable": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "equipped": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "origin": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "itemName",
+                  "itemId",
+                  "description",
+                  "quantity",
+                  "type",
+                  "tags",
+                  "properties",
+                  "combinableWith",
+                  "consumable",
+                  "equipped",
+                  "origin"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "location": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "flags": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "A JSON-encoded object preserving all keys and nested values. Use the string '{}' for an empty object, null only when absent."
+            }
+          },
+          "required": [
+            "entityId",
+            "entityName",
+            "entityType",
+            "inventory",
+            "location",
+            "flags"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "entities"
+    ],
+    "additionalProperties": false
+  }
+}

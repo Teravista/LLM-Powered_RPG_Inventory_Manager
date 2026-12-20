@@ -1,0 +1,11 @@
+{
+  "entities": {
+    "Marek": {"entityType":"player","inventory":{"Rusty Dagger":{"description":"A pitted, well-worn blade"}},"entityName":"Marek"},
+    "Sela": {"entityType":"player","inventory":{"Gold Pouch":{"description":"A small pouch of stolen coins"}},"entityName":"Sela"},
+    "Old Tomas": {
+      "entityType": "npc",
+      "inventory": {"Walking Stick":{"description":"A gnarled wooden walking stick"}},
+      "entityName": "Old Tomas"
+    }
+  }
+}

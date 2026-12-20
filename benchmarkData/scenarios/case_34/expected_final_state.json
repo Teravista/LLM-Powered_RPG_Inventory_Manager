@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "Arlen": {
+      "entityName": "Arlen",
+      "entityType": "player",
+      "inventory": {
+        "Trail Rations": {
+          "description": "Wax-paper packets of dried meat, oatcake, and fruit",
+          "quantity": 6,
+          "type": "food",
+          "tags": ["travel","provisions"],
+          "properties": {"servings_per_packet":1},
+          "consumable": true,
+          "origin": "Keep quartermaster"
+        },
+        "Map Tube": {
+          "description": "A capped leather tube holding the party's charcoal map",
+          "type": "container",
+          "tags": ["maps","leather"],
+          "properties": {"water_resistant":true},
+          "origin": "Westwatch survey room"
+        }
+      },
+      "location": "Broken stair landing",
+      "flags": {"acting_quartermaster":true}
+    },
+    "Bex": {
+      "entityName": "Bex",
+      "entityType": "player",
+      "inventory": {
+        "Torch": {
+          "description": "A pitch-soaked wooden torch",
+          "quantity": 4,
+          "type": "light source",
+          "tags": ["wood","travel","stackable"],
+          "properties": {"burn_time_minutes":60},
+          "consumable": true,
+          "origin": "Gatehouse supply crate"
+        },
+        "Tinderbox": {
+          "description": "A small tin containing flint, steel, and dry tinder",
+          "type": "tool",
+          "tags": ["firemaking","metal"],
+          "properties": {"case":"tin"},
+          "origin": "Bex's travel kit"
+        }
+      }
+    },
+    "Ceryn": {
+      "entityName": "Ceryn",
+      "entityType": "player",
+      "inventory": {
+        "Potion of Healing": {
+          "description": "A stoppered vial of bright red healing liquid",
+          "quantity": 3,
+          "type": "potion",
+          "tags": ["healing","glass","stackable"],
+          "properties": {"seal_color":"white"},
+          "consumable": true,
+          "origin": "Sister Mara's infirmary"
+        }
+      },
+      "flags": {"keeps_medical_supplies":true}
+    },
+    "Daska": {
+      "entityName": "Daska",
+      "entityType": "player",
+      "inventory": {
+        "Oil Flask": {
+          "description": "A clay flask filled with lamp oil",
+          "quantity": 3,
+          "type": "fuel",
+          "tags": ["lamp fuel","fragile","stackable"],
+          "properties": {"volume":"one pint"},
+          "consumable": true,
+          "origin": "Ruined keep storeroom"
+        }
+      },
+      "location": "Broken stair landing"
+    },
+    "Elowen": {
+      "entityName": "Elowen",
+      "entityType": "player",
+      "inventory": {
+        "Rope": {
+          "description": "A tightly coiled length of hemp rope",
+          "quantity": 1,
+          "type": "utility",
+          "tags": ["climbing","hemp"],
+          "properties": {"length_feet":50},
+          "origin": "Bridge wardens' locker"
+        }
+      }
+    },
+    "Fenn": {
+      "entityName": "Fenn",
+      "entityType": "player",
+      "inventory": {
+        "Chalk": {
+          "description": "Stubby sticks of white chalk used to mark cleared passages",
+          "quantity": 5,
+          "type": "writing tool",
+          "tags": ["marking","fragile","stackable"],
+          "properties": {"color":"white"},
+          "consumable": true,
+          "origin": "Gatehouse desk"
+        }
+      }
+    },
+    "Garrick": {
+      "entityName": "Garrick",
+      "entityType": "player",
+      "inventory": {
+        "Compass": {
+          "description": "A brass compass in a scratched round case",
+          "type": "navigation",
+          "tags": ["brass","direction"],
+          "properties": {"needle":"magnetic"},
+          "equipped": true,
+          "origin": "Old surveyor's pack"
+        }
+      }
+    },
+    "Hira": {
+      "entityName": "Hira",
+      "entityType": "player",
+      "inventory": {
+        "Crowbar": {
+          "description": "A short iron crowbar with a flattened end",
+          "type": "tool",
+          "tags": ["iron","leverage"],
+          "properties": {"length_inches":24},
+          "equipped": true,
+          "origin": "Mason's workshop"
+        }
+      },
+      "flags": {"scouting_ahead":true}
+    },
+    "Ivo": {
+      "entityName": "Ivo",
+      "entityType": "player",
+      "inventory": {
+        "Blanket": {
+          "description": "A thick grey wool blanket rolled under the pack",
+          "quantity": 1,
+          "type": "camping gear",
+          "tags": ["wool","bedding"],
+          "properties": {"color":"grey"},
+          "origin": "Roadside outfitter"
+        }
+      }
+    },
+    "Jessa": {
+      "entityName": "Jessa",
+      "entityType": "player",
+      "inventory": {
+        "Waterskin": {
+          "description": "A full leather waterskin with a wooden stopper",
+          "quantity": 2,
+          "type": "container",
+          "tags": ["water","leather","stackable"],
+          "properties": {"capacity_pints":4},
+          "origin": "Caravan provisioner"
+        }
+      }
+    },
+    "Korr": {
+      "entityName": "Korr",
+      "entityType": "player",
+      "inventory": {
+        "Hammer": {
+          "description": "A compact iron hammer wrapped at the grip",
+          "type": "tool",
+          "tags": ["iron","repair"],
+          "properties": {"head_weight":"one pound"},
+          "equipped": true,
+          "origin": "Keep smithy"
+        }
+      }
+    },
+    "Lyra": {
+      "entityName": "Lyra",
+      "entityType": "player",
+      "inventory": {
+        "Hooded Lantern": {
+          "description": "A dented brass lantern with sliding side panels",
+          "type": "light source",
+          "tags": ["brass","portable"],
+          "properties": {"hooded":true,"glass_color":"clear"},
+          "equipped": true,
+          "origin": "North tower watch room"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "entities": {
+    "Alden": {"entityType":"player","inventory":{"Silver Key":{"description":"A small silver key"}},"entityName":"Alden"},
+    "Briar": {"entityType":"player","inventory":{"Torch":{"description":"A wax-coated torch"}},"entityName":"Briar"},
+    "Corin": {"entityType":"player","inventory":{"Rations":{"description":"A bundle of trail rations"}},"entityName":"Corin"},
+    "Della": {"entityType":"player","inventory":{"Rope":{"description":"A sturdy hemp rope"}},"entityName":"Della"},
+    "Eamon": {"entityType":"player","inventory":{"Lantern":{"description":"A hooded brass lantern"}},"entityName":"Eamon"},
+    "Fara": {"entityType":"player","inventory":{"Compass":{"description":"A reliable brass compass"}},"entityName":"Fara"},
+    "Garrick": {"entityType":"player","inventory":{"Map Case":{"description":"A leather map case"}},"entityName":"Garrick"},
+    "Hester": {"entityType":"player","inventory":{"Canteen":{"description":"A full steel canteen"}},"entityName":"Hester"},
+    "Ilan": {"entityType":"player","inventory":{"Cloak":{"description":"A weatherproof travel cloak"}},"entityName":"Ilan"}
+  }
+}

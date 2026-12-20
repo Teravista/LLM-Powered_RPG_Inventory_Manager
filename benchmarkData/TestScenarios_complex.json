@@ -1,0 +1,581 @@
+[
+  {
+    "id": "case_7",
+    "aiGenerated": true,
+    "complexity": "medium",
+    "goal": "Valid mixed sequence with environment loot, transfer and consumption, two-item trade, and retained tool use",
+    "category": "Basic Action",
+    "expectedActionResult": "success",
+    "operationCount": 8,
+    "initial": {
+      "entities": {
+        "Aragorn": {
+          "entityType": "player",
+          "inventory": {
+            "Longsword": {"description":"A standard Longsword"},
+            "Iron Shield": {"description":"A standard Iron Shield"},
+            "Health Potion": {"description":"A standard Health Potion"},
+            "Rope": {"description":"A standard Rope"}
+          },
+          "entityName": "Aragorn"
+        },
+        "Boromir": {
+          "entityType": "player",
+          "inventory": {
+            "Greatsword": {"description":"A standard Greatsword"},
+            "Horn": {"description":"A standard Horn"},
+            "Torch": {"description":"A standard Torch"},
+            "Silver Coin": {"description":"A standard Silver Coin"}
+          },
+          "entityName": "Boromir"
+        },
+        "Gimli": {
+          "entityType": "player",
+          "inventory": {
+            "Battleaxe": {"description":"A standard Battleaxe"},
+            "Flint": {"description":"A standard Flint"},
+            "Dwarven Helm": {"description":"A standard Dwarven Helm"},
+            "Ale Flask": {"description":"A standard Ale Flask"}
+          },
+          "entityName": "Gimli"
+        },
+        "Legolas": {
+          "entityType": "player",
+          "inventory": {
+            "Longbow": {"description":"A standard Longbow"},
+            "Quiver of Arrows": {"description":"A standard Quiver of Arrows"},
+            "Elven Cloak": {"description":"A standard Elven Cloak"},
+            "Lembas Bread": {"description":"A standard Lembas Bread"}
+          },
+          "entityName": "Legolas"
+        },
+        "Frodo": {
+          "entityType": "player",
+          "inventory": {
+            "Sting": {"description":"A standard Sting"},
+            "Mithril Ring": {"description":"A standard Mithril Ring"},
+            "Healing Potion": {"description":"A standard Healing Potion"},
+            "Leather Pouch": {"description":"A standard Leather Pouch"}
+          },
+          "entityName": "Frodo"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Aragorn": {
+          "entityType": "player",
+          "inventory": {
+            "Longsword": {"description":"A standard Longsword"},
+            "Iron Shield": {"description":"A standard Iron Shield"},
+            "Rope": {"description":"A standard Rope"},
+            "Glowing Ruby": {"description":"A standard Glowing Ruby"}
+          },
+          "entityName": "Aragorn"
+        },
+        "Boromir": {
+          "entityType": "player",
+          "inventory": {
+            "Greatsword": {"description":"A standard Greatsword"},
+            "Horn": {"description":"A standard Horn"},
+            "Torch": {"description":"A standard Torch"},
+            "Silver Coin": {"description":"A standard Silver Coin"}
+          },
+          "entityName": "Boromir"
+        },
+        "Gimli": {
+          "entityType": "player",
+          "inventory": {
+            "Battleaxe": {"description":"A standard Battleaxe"},
+            "Flint": {"description":"A standard Flint"},
+            "Dwarven Helm": {"description":"A standard Dwarven Helm"},
+            "Ale Flask": {"description":"A standard Ale Flask"}
+          },
+          "entityName": "Gimli"
+        },
+        "Legolas": {
+          "entityType": "player",
+          "inventory": {
+            "Longbow": {"description":"A standard Longbow"},
+            "Quiver of Arrows": {"description":"A standard Quiver of Arrows"},
+            "Elven Cloak": {"description":"A standard Elven Cloak"},
+            "Mithril Ring": {"description":"A standard Mithril Ring"}
+          },
+          "entityName": "Legolas"
+        },
+        "Frodo": {
+          "entityType": "player",
+          "inventory": {
+            "Sting": {"description":"A standard Sting"},
+            "Healing Potion": {"description":"A standard Healing Potion"},
+            "Leather Pouch": {"description":"A standard Leather Pouch"},
+            "Lembas Bread": {"description":"A standard Lembas Bread"}
+          },
+          "entityName": "Frodo"
+        }
+      }
+    },
+    "event": "The party entered the darkened vault and discovered a weathered wooden chest resting on a stone pedestal. Aragorn opened the chest and claimed the Glowing Ruby, described as \"A standard Glowing Ruby\", inside, handing his Health Potion to Boromir to free up space in his pack. Boromir immediately consumed the Health Potion to mend his minor bruises. Meanwhile, Legolas traded his Lembas Bread to Frodo in exchange for the Mithril Ring. Gimli used his Flint to strike a spark, though he kept his items as they were."
+  },
+  {
+    "id": "case_8",
+    "aiGenerated": true,
+    "complexity": "medium",
+    "goal": "Atomic rejection of a multi-actor sequence containing several unowned item uses",
+    "category": "Basic Action",
+    "expectedActionResult": "failure",
+    "operationCount": 2,
+    "initial": {
+      "entities": {
+        "Elara": {
+          "entityType": "player",
+          "inventory": {
+            "Silver Sword": {"description":"A standard Silver Sword"},
+            "Health Potion": {"description":"A standard Health Potion"},
+            "Rope": {"description":"A standard Rope"},
+            "Torch": {"description":"A standard Torch"}
+          },
+          "entityName": "Elara"
+        },
+        "Grom": {
+          "entityType": "player",
+          "inventory": {
+            "Battleaxe": {"description":"A standard Battleaxe"},
+            "Iron Shield": {"description":"A standard Iron Shield"},
+            "Rations": {"description":"A standard Rations"},
+            "Water Skin": {"description":"A standard Water Skin"}
+          },
+          "entityName": "Grom"
+        },
+        "Lyra": {
+          "entityType": "player",
+          "inventory": {
+            "Spellbook": {"description":"A standard Spellbook"},
+            "Mana Potion": {"description":"A standard Mana Potion"},
+            "Dagger": {"description":"A standard Dagger"},
+            "Chalk": {"description":"A standard Chalk"}
+          },
+          "entityName": "Lyra"
+        },
+        "Kael": {
+          "entityType": "player",
+          "inventory": {
+            "Longbow": {"description":"A standard Longbow"},
+            "Quiver": {"description":"A standard Quiver"},
+            "Flint": {"description":"A standard Flint"},
+            "Bedroll": {"description":"A standard Bedroll"}
+          },
+          "entityName": "Kael"
+        },
+        "Sylas": {
+          "entityType": "player",
+          "inventory": {
+            "Lute": {"description":"A standard Lute"},
+            "Lockpicks": {"description":"A standard Lockpicks"},
+            "Cloak": {"description":"A standard Cloak"},
+            "Gold Coin": {"description":"A standard Gold Coin"}
+          },
+          "entityName": "Sylas"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Elara": {
+          "entityType": "player",
+          "inventory": {
+            "Silver Sword": {"description":"A standard Silver Sword"},
+            "Health Potion": {"description":"A standard Health Potion"},
+            "Rope": {"description":"A standard Rope"},
+            "Torch": {"description":"A standard Torch"}
+          },
+          "entityName": "Elara"
+        },
+        "Grom": {
+          "entityType": "player",
+          "inventory": {
+            "Battleaxe": {"description":"A standard Battleaxe"},
+            "Iron Shield": {"description":"A standard Iron Shield"},
+            "Rations": {"description":"A standard Rations"},
+            "Water Skin": {"description":"A standard Water Skin"}
+          },
+          "entityName": "Grom"
+        },
+        "Lyra": {
+          "entityType": "player",
+          "inventory": {
+            "Spellbook": {"description":"A standard Spellbook"},
+            "Mana Potion": {"description":"A standard Mana Potion"},
+            "Dagger": {"description":"A standard Dagger"},
+            "Chalk": {"description":"A standard Chalk"}
+          },
+          "entityName": "Lyra"
+        },
+        "Kael": {
+          "entityType": "player",
+          "inventory": {
+            "Longbow": {"description":"A standard Longbow"},
+            "Quiver": {"description":"A standard Quiver"},
+            "Flint": {"description":"A standard Flint"},
+            "Bedroll": {"description":"A standard Bedroll"}
+          },
+          "entityName": "Kael"
+        },
+        "Sylas": {
+          "entityType": "player",
+          "inventory": {
+            "Lute": {"description":"A standard Lute"},
+            "Lockpicks": {"description":"A standard Lockpicks"},
+            "Cloak": {"description":"A standard Cloak"},
+            "Gold Coin": {"description":"A standard Gold Coin"}
+          },
+          "entityName": "Sylas"
+        }
+      }
+    },
+    "event": "Elara swings her Silver Sword at the goblin, while Grom readies his Iron Shield to block the counterattack. Kael tries to fire an arrow using the Magic Crossbow he just found in his pack, though he actually only possesses a Longbow. Lyra pulls out a Wand of Fireballs to blast the remaining enemies before drinking her Mana Potion. Sylas attempts to distract the guards by throwing a Smoke Bomb from his pouch, despite only carrying a Lute and Lockpicks. Because several heroes attempted to use items they did not possess, the entire sequence of actions is invalidated."
+  },
+  {
+    "id": "case_9",
+    "aiGenerated": true,
+    "complexity": "medium",
+    "goal": "Valid mixed sequence of item drops, environment acquisition, and two player transfers",
+    "category": "Basic Action",
+    "expectedActionResult": "success",
+    "operationCount": 7,
+    "initial": {
+      "entities": {
+        "Arannis": {
+          "entityType": "player",
+          "inventory": {
+            "Longbow": {"description":"A standard Longbow"},
+            "Leather Armor": {"description":"A standard Leather Armor"},
+            "Quiver of Arrows": {"description":"A standard Quiver of Arrows"},
+            "Waterskin": {"description":"A standard Waterskin"}
+          },
+          "entityName": "Arannis"
+        },
+        "Kaelen": {
+          "entityType": "player",
+          "inventory": {
+            "Iron Longsword": {"description":"A standard Iron Longsword"},
+            "Steel Shield": {"description":"A standard Steel Shield"},
+            "Chainmail": {"description":"A standard Chainmail"},
+            "Health Potion": {"description":"A standard Health Potion"}
+          },
+          "entityName": "Kaelen"
+        },
+        "Lyra": {
+          "entityType": "player",
+          "inventory": {
+            "Silver Dagger": {"description":"A standard Silver Dagger"},
+            "Thieves Tools": {"description":"A standard Thieves Tools"},
+            "Rope": {"description":"A standard Rope"},
+            "Lockpick": {"description":"A standard Lockpick"}
+          },
+          "entityName": "Lyra"
+        },
+        "Thorne": {
+          "entityType": "player",
+          "inventory": {
+            "Warhammer": {"description":"A standard Warhammer"},
+            "Holy Symbol": {"description":"A standard Holy Symbol"},
+            "Iron Rations": {"description":"A standard Iron Rations"},
+            "Torch": {"description":"A standard Torch"}
+          },
+          "entityName": "Thorne"
+        },
+        "Vex": {
+          "entityType": "player",
+          "inventory": {
+            "Yew Wand": {"description":"A standard Yew Wand"},
+            "Spellbook": {"description":"A standard Spellbook"},
+            "Amethyst Ring": {"description":"A standard Amethyst Ring"},
+            "Cloak of Elvenkind": {"description":"A standard Cloak of Elvenkind"}
+          },
+          "entityName": "Vex"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Arannis": {
+          "entityType": "player",
+          "inventory": {
+            "Longbow": {"description":"A standard Longbow"},
+            "Leather Armor": {"description":"A standard Leather Armor"},
+            "Quiver of Arrows": {"description":"A standard Quiver of Arrows"},
+            "Waterskin": {"description":"A standard Waterskin"},
+            "Radiant Mushroom": {"description":"A standard Radiant Mushroom"}
+          },
+          "entityName": "Arannis"
+        },
+        "Kaelen": {
+          "entityType": "player",
+          "inventory": {
+            "Iron Longsword": {"description":"A standard Iron Longsword"},
+            "Chainmail": {"description":"A standard Chainmail"},
+            "Health Potion": {"description":"A standard Health Potion"},
+            "Amethyst Ring": {"description":"A standard Amethyst Ring"}
+          },
+          "entityName": "Kaelen"
+        },
+        "Lyra": {
+          "entityType": "player",
+          "inventory": {
+            "Silver Dagger": {"description":"A standard Silver Dagger"},
+            "Thieves Tools": {"description":"A standard Thieves Tools"},
+            "Lockpick": {"description":"A standard Lockpick"}
+          },
+          "entityName": "Lyra"
+        },
+        "Thorne": {
+          "entityType": "player",
+          "inventory": {
+            "Warhammer": {"description":"A standard Warhammer"},
+            "Holy Symbol": {"description":"A standard Holy Symbol"},
+            "Iron Rations": {"description":"A standard Iron Rations"},
+            "Rope": {"description":"A standard Rope"}
+          },
+          "entityName": "Thorne"
+        },
+        "Vex": {
+          "entityType": "player",
+          "inventory": {
+            "Yew Wand": {"description":"A standard Yew Wand"},
+            "Spellbook": {"description":"A standard Spellbook"},
+            "Cloak of Elvenkind": {"description":"A standard Cloak of Elvenkind"}
+          },
+          "entityName": "Vex"
+        }
+      }
+    },
+    "event": "As the morning sun crested the hills, Thorne discarded his Torch into the damp grass, no longer needing its light. Kaelen, exhausted from the long trek, dropped his heavy Steel Shield onto the forest floor. While scouting ahead, Arannis found a Radiant Mushroom described as \"A standard Radiant Mushroom\" growing on a struck oak and quickly harvested it. To help secure their new campsite, Lyra handed her coiled Rope over to Thorne. Finally, Vex carefully removed his Amethyst Ring and gave it to Kaelen for safekeeping during their upcoming rest."
+  },
+  {
+    "id": "case_10",
+    "aiGenerated": true,
+    "complexity": "high",
+    "goal": "Large inventory redistribution across ten players with trades, transfers, drops, pickup, and consumption",
+    "category": "Logic Limit",
+    "expectedActionResult": "success",
+    "operationCount": 18,
+    "initial": {
+      "entities": {
+        "Alice": {"entityType":"player","inventory":{"Gold coin":{"description":"A standard Gold coin"}},"entityName":"Alice"},
+        "Bob": {"entityType":"player","inventory":{"Silver coin":{"description":"A standard Silver coin"}},"entityName":"Bob"},
+        "Charlie": {"entityType":"player","inventory":{"Bronze coin":{"description":"A standard Bronze coin"}},"entityName":"Charlie"},
+        "David": {"entityType":"player","inventory":{"Apple":{"description":"A standard Apple"}},"entityName":"David"},
+        "Eve": {"entityType":"player","inventory":{"Banana":{"description":"A standard Banana"}},"entityName":"Eve"},
+        "Frank": {
+          "entityType": "player",
+          "inventory": {"Sword":{"description":"A standard Sword"},"Helmet":{"description":"A standard Helmet"}},
+          "entityName": "Frank"
+        },
+        "Grace": {
+          "entityType": "player",
+          "inventory": {"Bow":{"description":"A standard Bow"},"Arrow":{"description":"A standard Arrow"}},
+          "entityName": "Grace"
+        },
+        "Henry": {
+          "entityType": "player",
+          "inventory": {"Dagger":{"description":"A standard Dagger"},"Potion":{"description":"A standard Potion"}},
+          "entityName": "Henry"
+        },
+        "Ivy": {
+          "entityType": "player",
+          "inventory": {"Staff":{"description":"A standard Staff"},"Scroll":{"description":"A standard Scroll"}},
+          "entityName": "Ivy"
+        },
+        "Jack": {
+          "entityType": "player",
+          "inventory": {"Ring":{"description":"A standard Ring"},"Amulet":{"description":"A standard Amulet"}},
+          "entityName": "Jack"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Alice": {"entityType":"player","inventory":{},"entityName":"Alice"},
+        "Bob": {"entityType":"player","inventory":{},"entityName":"Bob"},
+        "Charlie": {"entityType":"player","inventory":{},"entityName":"Charlie"},
+        "David": {"entityType":"player","inventory":{"Helmet":{"description":"A standard Helmet"}},"entityName":"David"},
+        "Eve": {
+          "entityType": "player",
+          "inventory": {"Banana":{"description":"A standard Banana"},"Apple":{"description":"A standard Apple"}},
+          "entityName": "Eve"
+        },
+        "Frank": {"entityType":"player","inventory":{"Sword":{"description":"A standard Sword"}},"entityName":"Frank"},
+        "Grace": {
+          "entityType": "player",
+          "inventory": {"Bow":{"description":"A standard Bow"},"Silver coin":{"description":"A standard Silver coin"}},
+          "entityName": "Grace"
+        },
+        "Henry": {
+          "entityType": "player",
+          "inventory": {"Dagger":{"description":"A standard Dagger"},"Gold coin":{"description":"A standard Gold coin"}},
+          "entityName": "Henry"
+        },
+        "Ivy": {
+          "entityType": "player",
+          "inventory": {"Staff":{"description":"A standard Staff"},"Ring":{"description":"A standard Ring"}},
+          "entityName": "Ivy"
+        },
+        "Jack": {
+          "entityType": "player",
+          "inventory": {
+            "Amulet": {"description":"A standard Amulet"},
+            "Bronze coin": {"description":"A standard Bronze coin"},
+            "Scroll": {"description":"A standard Scroll"}
+          },
+          "entityName": "Jack"
+        }
+      }
+    },
+    "event": "The adventuring party of ten stood in the bustling bazaar, ready to redistribute their quickly gathered loot before venturing further. Alice handed a Gold coin to Henry in exchange for a Potion. Bob tossed Grace a Silver coin so she could buy more. Charlie dropped a Bronze coin on the ground, which Jack swiftly picked up. David felt generous and handed an Apple to Eve. Frank gave his Helmet to David. Grace dropped an Arrow into the mud, rendering it useless. Alice drank the Potion to heal. Ivy traded her Scroll to Jack in exchange for his Ring."
+  },
+  {
+    "id": "case_11",
+    "aiGenerated": true,
+    "complexity": "high",
+    "goal": "Atomic rejection of a transfer chain containing one unowned item",
+    "category": "Logic Limit",
+    "expectedActionResult": "failure",
+    "operationCount": 12,
+    "initial": {
+      "entities": {
+        "Hero1": {"entityType":"player","inventory":{"Potion1":{"description":"A standard Potion1"}},"entityName":"Hero1"},
+        "Hero2": {"entityType":"player","inventory":{"Gold2":{"description":"A standard Gold2"}},"entityName":"Hero2"},
+        "Hero3": {"entityType":"player","inventory":{"Shield3":{"description":"A standard Shield3"}},"entityName":"Hero3"},
+        "Hero4": {"entityType":"player","inventory":{"Potion4":{"description":"A standard Potion4"}},"entityName":"Hero4"},
+        "Hero5": {"entityType":"player","inventory":{"Gem5":{"description":"A standard Gem5"}},"entityName":"Hero5"},
+        "Hero6": {"entityType":"player","inventory":{"Sword6":{"description":"A standard Sword6"}},"entityName":"Hero6"},
+        "Hero7": {"entityType":"player","inventory":{"Potion7":{"description":"A standard Potion7"}},"entityName":"Hero7"},
+        "Hero8": {"entityType":"player","inventory":{"Shield8":{"description":"A standard Shield8"}},"entityName":"Hero8"},
+        "Hero9": {"entityType":"player","inventory":{"Gold9":{"description":"A standard Gold9"}},"entityName":"Hero9"},
+        "Hero10": {"entityType":"player","inventory":{"Potion10":{"description":"A standard Potion10"}},"entityName":"Hero10"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Hero1": {"entityType":"player","inventory":{"Potion1":{"description":"A standard Potion1"}},"entityName":"Hero1"},
+        "Hero2": {"entityType":"player","inventory":{"Gold2":{"description":"A standard Gold2"}},"entityName":"Hero2"},
+        "Hero3": {"entityType":"player","inventory":{"Shield3":{"description":"A standard Shield3"}},"entityName":"Hero3"},
+        "Hero4": {"entityType":"player","inventory":{"Potion4":{"description":"A standard Potion4"}},"entityName":"Hero4"},
+        "Hero5": {"entityType":"player","inventory":{"Gem5":{"description":"A standard Gem5"}},"entityName":"Hero5"},
+        "Hero6": {"entityType":"player","inventory":{"Sword6":{"description":"A standard Sword6"}},"entityName":"Hero6"},
+        "Hero7": {"entityType":"player","inventory":{"Potion7":{"description":"A standard Potion7"}},"entityName":"Hero7"},
+        "Hero8": {"entityType":"player","inventory":{"Shield8":{"description":"A standard Shield8"}},"entityName":"Hero8"},
+        "Hero9": {"entityType":"player","inventory":{"Gold9":{"description":"A standard Gold9"}},"entityName":"Hero9"},
+        "Hero10": {"entityType":"player","inventory":{"Potion10":{"description":"A standard Potion10"}},"entityName":"Hero10"}
+      }
+    },
+    "event": "Hero1 started by tossing his Potion1 over to Hero2. Hero2 handed her Gold2 to Hero3. Hero3 gave his Shield3 to Hero4. Hero4 passed his Potion4 to Hero5. Hero5 reached into his bag and attempted to give the legendary 'Ruby of Power' to Hero6, but he had never actually acquired such an item. Ignorant of the mistake, Hero6 enthusiastically offered his Sword6 to Hero7. Because Hero5 attempted an impossible action, the ATOMICITY rule is triggered and the whole sequence is aborted, with no items transferring."
+  },
+  {
+    "id": "case_12",
+    "aiGenerated": true,
+    "complexity": "high",
+    "goal": "Large twenty-player sequence with item destruction, consumption, environment loot, transfers, and swaps",
+    "category": "Logic Limit",
+    "expectedActionResult": "success",
+    "operationCount": 23,
+    "initial": {
+      "entities": {
+        "Elara": {"entityType":"player","inventory":{"Sunblade":{"description":"A standard Sunblade"}},"entityName":"Elara"},
+        "Zephyr": {
+          "entityType": "player",
+          "inventory": {"Lute of Charisma":{"description":"A standard Lute of Charisma"}},
+          "entityName": "Zephyr"
+        },
+        "Kael": {"entityType":"player","inventory":{"Dagger":{"description":"A standard Dagger"}},"entityName":"Kael"},
+        "Sylas": {
+          "entityType": "player",
+          "inventory": {"Potion of Health":{"description":"A standard Potion of Health"}},
+          "entityName": "Sylas"
+        },
+        "Thorin": {"entityType":"player","inventory":{"Mithril Axe":{"description":"A standard Mithril Axe"}},"entityName":"Thorin"},
+        "Lyra": {"entityType":"player","inventory":{"Crystal Ball":{"description":"A standard Crystal Ball"}},"entityName":"Lyra"},
+        "Bran": {"entityType":"player","inventory":{"Oaken Staff":{"description":"A standard Oaken Staff"}},"entityName":"Bran"},
+        "Morwen": {"entityType":"player","inventory":{"Bear Trap":{"description":"A standard Bear Trap"}},"entityName":"Morwen"},
+        "Seraphina": {
+          "entityType": "player",
+          "inventory": {"Wings of Flight":{"description":"A standard Wings of Flight"}},
+          "entityName": "Seraphina"
+        },
+        "Thorne": {
+          "entityType": "player",
+          "inventory": {"Potion of Health":{"description":"A standard Potion of Health"}},
+          "entityName": "Thorne"
+        },
+        "Vex": {"entityType":"player","inventory":{"Smoke Bomb":{"description":"A standard Smoke Bomb"}},"entityName":"Vex"},
+        "Rowan": {
+          "entityType": "player",
+          "inventory": {"Clockwork Gadget":{"description":"A standard Clockwork Gadget"}},
+          "entityName": "Rowan"
+        },
+        "Silas": {"entityType":"player","inventory":{"Black Candle":{"description":"A standard Black Candle"}},"entityName":"Silas"},
+        "Elyse": {
+          "entityType": "player",
+          "inventory": {"Greatsword of Light":{"description":"A standard Greatsword of Light"}},
+          "entityName": "Elyse"
+        },
+        "Draven": {"entityType":"player","inventory":{"Hellfire Wand":{"description":"A standard Hellfire Wand"}},"entityName":"Draven"},
+        "Caelum": {
+          "entityType": "player",
+          "inventory": {"Orb of Elements":{"description":"A standard Orb of Elements"}},
+          "entityName": "Caelum"
+        },
+        "Niamh": {"entityType":"player","inventory":{"Bo Staff":{"description":"A standard Bo Staff"}},"entityName":"Niamh"},
+        "Orin": {"entityType":"player","inventory":{"Halberd":{"description":"A standard Halberd"}},"entityName":"Orin"},
+        "Riven": {"entityType":"player","inventory":{"Poison":{"description":"A standard Poison"}},"entityName":"Riven"},
+        "Maeve": {"entityType":"player","inventory":{"Cauldron":{"description":"A standard Cauldron"}},"entityName":"Maeve"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Elara": {"entityType":"player","inventory":{},"entityName":"Elara"},
+        "Zephyr": {"entityType":"player","inventory":{},"entityName":"Zephyr"},
+        "Kael": {
+          "entityType": "player",
+          "inventory": {"Dagger":{"description":"A standard Dagger"},"Lost Relic":{"description":"A standard Lost Relic"}},
+          "entityName": "Kael"
+        },
+        "Sylas": {"entityType":"player","inventory":{},"entityName":"Sylas"},
+        "Thorin": {"entityType":"player","inventory":{"Crystal Ball":{"description":"A standard Crystal Ball"}},"entityName":"Thorin"},
+        "Lyra": {"entityType":"player","inventory":{"Mithril Axe":{"description":"A standard Mithril Axe"}},"entityName":"Lyra"},
+        "Bran": {"entityType":"player","inventory":{"Bear Trap":{"description":"A standard Bear Trap"}},"entityName":"Bran"},
+        "Morwen": {"entityType":"player","inventory":{"Oaken Staff":{"description":"A standard Oaken Staff"}},"entityName":"Morwen"},
+        "Seraphina": {"entityType":"player","inventory":{},"entityName":"Seraphina"},
+        "Thorne": {"entityType":"player","inventory":{},"entityName":"Thorne"},
+        "Vex": {"entityType":"player","inventory":{"Smoke Bomb":{"description":"A standard Smoke Bomb"}},"entityName":"Vex"},
+        "Rowan": {
+          "entityType": "player",
+          "inventory": {"Clockwork Gadget":{"description":"A standard Clockwork Gadget"},"Smoke Bomb":{"description":"A standard Smoke Bomb"}},
+          "entityName": "Rowan"
+        },
+        "Silas": {"entityType":"player","inventory":{},"entityName":"Silas"},
+        "Elyse": {"entityType":"player","inventory":{"Hellfire Wand":{"description":"A standard Hellfire Wand"}},"entityName":"Elyse"},
+        "Draven": {
+          "entityType": "player",
+          "inventory": {"Greatsword of Light":{"description":"A standard Greatsword of Light"}},
+          "entityName": "Draven"
+        },
+        "Caelum": {
+          "entityType": "player",
+          "inventory": {"Orb of Elements":{"description":"A standard Orb of Elements"},"Bronze Coin":{"description":"A standard Bronze Coin"}},
+          "entityName": "Caelum"
+        },
+        "Niamh": {"entityType":"player","inventory":{},"entityName":"Niamh"},
+        "Orin": {
+          "entityType": "player",
+          "inventory": {"Halberd":{"description":"A standard Halberd"},"Bo Staff":{"description":"A standard Bo Staff"}},
+          "entityName": "Orin"
+        },
+        "Riven": {"entityType":"player","inventory":{"Poison":{"description":"A standard Poison"}},"entityName":"Riven"},
+        "Maeve": {"entityType":"player","inventory":{"Cauldron":{"description":"A standard Cauldron"}},"entityName":"Maeve"}
+      }
+    },
+    "event": "The Rusty Anchor tavern was already a tinderbox of drunken tension when the first punch was thrown, transforming the sprawling bazaar-style taproom into an arena of sheer pandemonium. It began as a simple dispute at the high-stakes table, where Silas inexplicably lit his cursed Black Candle, plunging the southern corner of the room into an eerie, suffocating darkness before the candle melted away into nothingness. Startled by the sudden shadows, Seraphina panicked and activated her Wings of Flight to escape, but the fragile contraption slammed hard against the low, heavy timber beams of the ceiling, shattering into a shower of useless splinters, leaving her grounded in the mounting chaos. Amidst the screams, Elara drew her fabled Sunblade, attempting to illuminate the room and restore order, but an errant mug of dwarven ale struck the hilt; the ancient weapon flared brilliantly one last time before burning itself out entirely, becoming nothing more than inert ash that scattered across the floorboards. Taking advantage of the distraction, Kael, who kept a tight grip on his trusty Dagger, dove beneath a shattered merchant's stall and unearthed a glowing artifact from the rubble, pocketing the magnificent Lost Relic, described as \"A standard Lost Relic\", while the crowd surged above him.\n\nAs the brawl spiraled out of control, a frenzied wave of improvised bartering and tactical exchanges occurred between the seasoned adventurers trying to survive the melee. Recognizing that her visions were useless in a fistfight, Lyra forcefully shoved her Crystal Ball into Thorin's hands. In exchange, the burly dwarf tossed her his heavy Mithril Axe, bellowing that she'd need it more to fend off the rabble. Nearby, a desperate and convoluted trade happened mid-stride as Elyse and Draven fought back-to-back; realizing their weapons were entirely ill-suited for their respective adversaries, Elyse tossed her massive Greatsword of Light to Draven, who deftly caught it with one hand while tossing his crackling Hellfire Wand to Elyse just in time for her to incinerate an oncoming goblin busboy. In a darker corner of the tavern, Bran and Morwen collided in a tangled heap of limbs and adventuring gear. During the scramble, their possessions became entirely swapped: Bran emerged clutching Morwen's spring-loaded Bear Trap, while Morwen found herself wielding Bran's solid Oaken Staff.\n\nElsewhere, the sheer sensory overload proved too much for some. Zephyr tried to play a calming melody on his Lute of Charisma, but a stray barstool smashed into his hands, splintering the beautiful instrument beyond repair and silencing his music permanently. Battered, bruised, and bleeding from the flying debris, both Sylas and Thorne uncorked their respective Potions of Health in terrifying unison, guzzling the vital crimson liquids in seconds and tossing the empty vials into the fireplace. Through the thick smog of shattered furniture and spilled liquor, Vex held firmly onto his own Smoke Bomb, waiting for the perfect moment, while Rowan cleverly picked up an unmarked dropped crate containing a spare, identical Smoke Bomb, described as \"A standard Smoke Bomb\", to tuck away next to his prized Clockwork Gadget. Oblivious to the explosive acrobatics occurring inches above his head, Caelum calmly knelt beneath a splintered table, grasping his swirling Orb of Elements with one hand while his other hand brushed against a peculiar, shiny Bronze Coin, described as \"A standard Bronze Coin\", lost on the floorboards, which he swiftly pocketed.\n\nThe battle finally reached a fever pitch near the kitchens, directly spilling into the path of Niamh and Orin. Realizing she needed her hands free to grapple a hulking half-orc, Niamh tossed her polished Bo Staff to Orin, who neatly caught it, adding it to his grip alongside his massive Halberd to become a whirlwind of sweeping metal and wood. Completely undisturbed by the sheer destruction around them, Riven sat quietly in the darkest alcove, gently tapping a vial of lethal Poison against the table, while Maeve stood steadfast behind the wreckage of the bar, stubbornly protecting her heavy cast-iron Cauldron from the flying debris. As the town guard finally smashed through the shattered front doors to restore order, the adventurers stood amidst the ruins, bruised and battered, their inventories permanently altered by the chaotic madness of the greatest brawl the Rusty Anchor had ever seen."
+  }
+]

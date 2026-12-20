@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "Halvard": {
+      "entityType": "player",
+      "inventory": {"Silver Coins":{"description":"A small stash of silver coins","quantity":4}},
+      "entityName": "Halvard"
+    },
+    "Petra": {"entityType":"player","inventory":{},"entityName":"Petra"},
+    "Godfrey": {
+      "entityType": "player",
+      "inventory": {"Fishing Net":{"description":"A tangled net used for catching fish"}},
+      "entityName": "Godfrey"
+    },
+    "Ilsa": {
+      "entityType": "player",
+      "inventory": {"Woolen Blanket":{"description":"A thick, hand-woven woolen blanket"}},
+      "entityName": "Ilsa"
+    },
+    "Old Bramwell": {
+      "entityType": "npc",
+      "inventory": {"Rusty Lantern":{"description":"A dented lantern with a cracked lens"}},
+      "entityName": "Old Bramwell"
+    },
+    "Fennimore": {"entityType":"npc","inventory":{"Straw Hat":{"description":"A wide-brimmed straw hat"}},"entityName":"Fennimore"}
+  }
+}

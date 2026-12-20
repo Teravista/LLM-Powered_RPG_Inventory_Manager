@@ -1,0 +1,18 @@
+{
+  "entities": {
+    "Bramwell": {"entityType":"npc","inventory":{},"entityName":"Bramwell"},
+    "Torvald": {
+      "entityType": "player",
+      "inventory": {"Rusty Key":{"description":"A tarnished iron key"},"Chalk Stub":{"description":"A stub of white chalk"}},
+      "entityName": "Torvald"
+    },
+    "Suki": {"entityType":"player","inventory":{},"entityName":"Suki"},
+    "Ander": {
+      "entityType": "npc",
+      "inventory": {"Tin Whistle":{"description":"A small tin whistle, slightly out of tune"}},
+      "entityName": "Ander"
+    },
+    "Petra": {"entityType":"npc","inventory":{"Lantern":{"description":"A brass lantern with a steady flame"}},"entityName":"Petra"},
+    "Marta": {"entityType":"player","inventory":{"Saddlebag":{"description":"A worn leather saddlebag"}},"entityName":"Marta"}
+  }
+}

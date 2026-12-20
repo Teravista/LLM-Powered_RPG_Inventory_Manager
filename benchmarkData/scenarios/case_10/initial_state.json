@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "Alice": {"entityType":"player","inventory":{"Gold coin":{"description":"A standard Gold coin"}},"entityName":"Alice"},
+    "Bob": {"entityType":"player","inventory":{"Silver coin":{"description":"A standard Silver coin"}},"entityName":"Bob"},
+    "Charlie": {"entityType":"player","inventory":{"Bronze coin":{"description":"A standard Bronze coin"}},"entityName":"Charlie"},
+    "David": {"entityType":"player","inventory":{"Apple":{"description":"A standard Apple"}},"entityName":"David"},
+    "Eve": {"entityType":"player","inventory":{"Banana":{"description":"A standard Banana"}},"entityName":"Eve"},
+    "Frank": {
+      "entityType": "player",
+      "inventory": {"Sword":{"description":"A standard Sword"},"Helmet":{"description":"A standard Helmet"}},
+      "entityName": "Frank"
+    },
+    "Grace": {
+      "entityType": "player",
+      "inventory": {"Bow":{"description":"A standard Bow"},"Arrow":{"description":"A standard Arrow"}},
+      "entityName": "Grace"
+    },
+    "Henry": {
+      "entityType": "player",
+      "inventory": {"Dagger":{"description":"A standard Dagger"},"Potion":{"description":"A standard Potion"}},
+      "entityName": "Henry"
+    },
+    "Ivy": {
+      "entityType": "player",
+      "inventory": {"Staff":{"description":"A standard Staff"},"Scroll":{"description":"A standard Scroll"}},
+      "entityName": "Ivy"
+    },
+    "Jack": {
+      "entityType": "player",
+      "inventory": {"Ring":{"description":"A standard Ring"},"Amulet":{"description":"A standard Amulet"}},
+      "entityName": "Jack"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "entities": {
+    "Aster": {"entityType":"player","inventory":{"Iron Key":{"description":"A tarnished iron key"}},"entityName":"Aster"},
+    "Brin": {"entityType":"player","inventory":{"Torch":{"description":"A travel torch"}},"entityName":"Brin"},
+    "Cora": {"entityType":"player","inventory":{"Rations":{"description":"Dry trail rations"}},"entityName":"Cora"},
+    "Dain": {"entityType":"player","inventory":{"Blanket":{"description":"A woolen blanket"}},"entityName":"Dain"},
+    "Elowen": {"entityType":"player","inventory":{"Lantern":{"description":"A brass lantern"}},"entityName":"Elowen"},
+    "Fenn": {"entityType":"player","inventory":{"Compass":{"description":"A brass compass"}},"entityName":"Fenn"},
+    "Galen": {"entityType":"player","inventory":{"Map Scroll":{"description":"A folded map scroll"}},"entityName":"Galen"},
+    "Hira": {"entityType":"player","inventory":{"Canteen":{"description":"A steel canteen"}},"entityName":"Hira"},
+    "Ivo": {"entityType":"player","inventory":{"Cloak":{"description":"A weatherproof cloak"}},"entityName":"Ivo"}
+  }
+}

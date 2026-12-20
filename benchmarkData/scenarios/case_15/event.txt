@@ -1,0 +1,1 @@
+First call GetEntity for Elder Maren and read her location. If the returned location is Sanctuary Interior, transfer her Ceremonial Staff to Rowan; if it is any other location, do not transfer it. Meanwhile, Kestrel trades her Whetstone to Bram the Peddler for his Copper Ring. Old Willa continues sweeping with her Broom and is not involved.

@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Della": {
+      "entityName": "Della",
+      "entityType": "npc",
+      "inventory": {
+        "Spell Scroll (Misty Step)": {
+          "description": "A narrow parchment scroll covered in violet arcane script",
+          "quantity": 1,
+          "type": "scroll",
+          "tags": ["parchment","magic"],
+          "properties": {"spellName":"Misty Step","spellLevel":2},
+          "combinableWith": [],
+          "equipped": false,
+          "origin": "Recovered from the ruined watchtower"
+        },
+        "Oilcloth Cloak": {
+          "description": "A dark travel cloak with an uneven repair at the shoulder",
+          "quantity": 1,
+          "type": "clothing",
+          "tags": ["oilcloth","travel"],
+          "properties": {"color":"dark green"},
+          "combinableWith": [],
+          "equipped": true,
+          "origin": "A roadside outfitter",
+          "consumable": false
+        }
+      },
+      "location": "Upstairs room at the Wayfarer's Rest",
+      "flags": {}
+    },
+    "Orin": {
+      "entityName": "Orin",
+      "entityType": "player",
+      "inventory": {
+        "Spellbook": {
+          "description": "A leather spellbook with an ink stain across its front cover",
+          "quantity": 1,
+          "type": "book",
+          "tags": ["paper","spellbook"],
+          "properties": {
+            "spells": [
+              "Burning Hands",
+              "Charm Person",
+              "Comprehend Languages",
+              "Detect Magic",
+              "Feather Fall",
+              "Mage Armor",
+              "Magic Missile",
+              "Shield",
+              "Invisibility",
+              "Web"
+            ]
+          },
+          "combinableWith": [],
+          "equipped": false,
+          "origin": "Orin's apprenticeship",
+          "consumable": false
+        },
+        "Copying Supplies": {
+          "description": "One batch of special inks and practice materials for spell transcription",
+          "quantity": 1,
+          "type": "supplies",
+          "tags": ["ink","scribing"],
+          "properties": {"valueGp":100},
+          "combinableWith": [],
+          "equipped": false,
+          "origin": "Already paid for at the stationer's shop",
+          "consumable": true
+        }
+      },
+      "location": "Upstairs room at the Wayfarer's Rest",
+      "flags": {}
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "Elara": {
+      "entityType": "player",
+      "inventory": {
+        "Silver Sword": {"description":"A standard Silver Sword"},
+        "Health Potion": {"description":"A standard Health Potion"},
+        "Rope": {"description":"A standard Rope"},
+        "Torch": {"description":"A standard Torch"}
+      },
+      "entityName": "Elara"
+    },
+    "Grom": {
+      "entityType": "player",
+      "inventory": {
+        "Battleaxe": {"description":"A standard Battleaxe"},
+        "Iron Shield": {"description":"A standard Iron Shield"},
+        "Rations": {"description":"A standard Rations"},
+        "Water Skin": {"description":"A standard Water Skin"}
+      },
+      "entityName": "Grom"
+    },
+    "Lyra": {
+      "entityType": "player",
+      "inventory": {
+        "Spellbook": {"description":"A standard Spellbook"},
+        "Mana Potion": {"description":"A standard Mana Potion"},
+        "Dagger": {"description":"A standard Dagger"},
+        "Chalk": {"description":"A standard Chalk"}
+      },
+      "entityName": "Lyra"
+    },
+    "Kael": {
+      "entityType": "player",
+      "inventory": {
+        "Longbow": {"description":"A standard Longbow"},
+        "Quiver": {"description":"A standard Quiver"},
+        "Flint": {"description":"A standard Flint"},
+        "Bedroll": {"description":"A standard Bedroll"}
+      },
+      "entityName": "Kael"
+    },
+    "Sylas": {
+      "entityType": "player",
+      "inventory": {
+        "Lute": {"description":"A standard Lute"},
+        "Lockpicks": {"description":"A standard Lockpicks"},
+        "Cloak": {"description":"A standard Cloak"},
+        "Gold Coin": {"description":"A standard Gold Coin"}
+      },
+      "entityName": "Sylas"
+    }
+  }
+}

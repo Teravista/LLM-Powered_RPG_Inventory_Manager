@@ -1,0 +1,8 @@
+{
+  "id": "case_22",
+  "aiGenerated": true,
+  "complexity": "low",
+  "goal": "UseItem: use one owned item without consuming it, so it stays in inventory, while a different owned item is used and consumed, so it's removed",
+  "expectedActionResult": "success",
+  "operationCount": 3
+}

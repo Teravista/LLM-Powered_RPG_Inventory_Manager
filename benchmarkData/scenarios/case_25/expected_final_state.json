@@ -1,0 +1,25 @@
+{
+  "entities": {
+    "Old Fenn": {
+      "entityType": "npc",
+      "inventory": {"Ward Charm":{"description":"A small charm meant to ward off bad luck"}},
+      "entityName": "Old Fenn"
+    },
+    "Mossy": {
+      "entityType": "npc",
+      "inventory": {"Ward Charm":{"description":"A small charm meant to ward off bad luck"}},
+      "entityName": "Mossy"
+    },
+    "Cindra": {
+      "entityType": "npc",
+      "inventory": {"Ward Charm":{"description":"A small charm meant to ward off bad luck"}},
+      "entityName": "Cindra"
+    },
+    "Joran": {
+      "entityType": "player",
+      "inventory": {"Lantern":{"description":"A brass lantern with a steady flame"}},
+      "entityName": "Joran"
+    },
+    "Petra": {"entityType":"player","inventory":{"Saddlebag":{"description":"A worn leather saddlebag"}},"entityName":"Petra"}
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "case_15",
+  "aiGenerated": true,
+  "complexity": "low",
+  "goal": "GetEntity: read an NPC's location, then transfer her guarded item when the location matches",
+  "expectedActionResult": "success",
+  "operationCount": 6
+}

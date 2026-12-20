@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Elara": {"entityType":"player","inventory":{"Sunblade":{"description":"A standard Sunblade"}},"entityName":"Elara"},
+    "Zephyr": {
+      "entityType": "player",
+      "inventory": {"Lute of Charisma":{"description":"A standard Lute of Charisma"}},
+      "entityName": "Zephyr"
+    },
+    "Kael": {"entityType":"player","inventory":{"Dagger":{"description":"A standard Dagger"}},"entityName":"Kael"},
+    "Sylas": {
+      "entityType": "player",
+      "inventory": {"Potion of Health":{"description":"A standard Potion of Health"}},
+      "entityName": "Sylas"
+    },
+    "Thorin": {"entityType":"player","inventory":{"Mithril Axe":{"description":"A standard Mithril Axe"}},"entityName":"Thorin"},
+    "Lyra": {"entityType":"player","inventory":{"Crystal Ball":{"description":"A standard Crystal Ball"}},"entityName":"Lyra"},
+    "Bran": {"entityType":"player","inventory":{"Oaken Staff":{"description":"A standard Oaken Staff"}},"entityName":"Bran"},
+    "Morwen": {"entityType":"player","inventory":{"Bear Trap":{"description":"A standard Bear Trap"}},"entityName":"Morwen"},
+    "Seraphina": {
+      "entityType": "player",
+      "inventory": {"Wings of Flight":{"description":"A standard Wings of Flight"}},
+      "entityName": "Seraphina"
+    },
+    "Thorne": {
+      "entityType": "player",
+      "inventory": {"Potion of Health":{"description":"A standard Potion of Health"}},
+      "entityName": "Thorne"
+    },
+    "Vex": {"entityType":"player","inventory":{"Smoke Bomb":{"description":"A standard Smoke Bomb"}},"entityName":"Vex"},
+    "Rowan": {
+      "entityType": "player",
+      "inventory": {"Clockwork Gadget":{"description":"A standard Clockwork Gadget"}},
+      "entityName": "Rowan"
+    },
+    "Silas": {"entityType":"player","inventory":{"Black Candle":{"description":"A standard Black Candle"}},"entityName":"Silas"},
+    "Elyse": {
+      "entityType": "player",
+      "inventory": {"Greatsword of Light":{"description":"A standard Greatsword of Light"}},
+      "entityName": "Elyse"
+    },
+    "Draven": {"entityType":"player","inventory":{"Hellfire Wand":{"description":"A standard Hellfire Wand"}},"entityName":"Draven"},
+    "Caelum": {
+      "entityType": "player",
+      "inventory": {"Orb of Elements":{"description":"A standard Orb of Elements"}},
+      "entityName": "Caelum"
+    },
+    "Niamh": {"entityType":"player","inventory":{"Bo Staff":{"description":"A standard Bo Staff"}},"entityName":"Niamh"},
+    "Orin": {"entityType":"player","inventory":{"Halberd":{"description":"A standard Halberd"}},"entityName":"Orin"},
+    "Riven": {"entityType":"player","inventory":{"Poison":{"description":"A standard Poison"}},"entityName":"Riven"},
+    "Maeve": {"entityType":"player","inventory":{"Cauldron":{"description":"A standard Cauldron"}},"entityName":"Maeve"}
+  }
+}

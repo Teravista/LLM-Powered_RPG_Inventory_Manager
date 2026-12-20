@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "Corwin": {
+      "entityType": "player",
+      "inventory": {"Torches":{"description":"A bundle of pitch-soaked torches","quantity":2}},
+      "entityName": "Corwin"
+    },
+    "Wynne": {
+      "entityType": "player",
+      "inventory": {"Torches":{"description":"A bundle of pitch-soaked torches","quantity":6}},
+      "entityName": "Wynne"
+    },
+    "Beck": {
+      "entityType": "player",
+      "inventory": {"Rope Ladder":{"description":"A knotted rope ladder for scaling walls"}},
+      "entityName": "Beck"
+    },
+    "Ophelia": {
+      "entityType": "player",
+      "inventory": {"Old Boots":{"description":"A pair of well-worn leather boots"}},
+      "entityName": "Ophelia"
+    },
+    "Thistle": {"entityType":"npc","inventory":{"Kettle":{"description":"A small tin kettle"}},"entityName":"Thistle"},
+    "Warrick": {"entityType":"player","inventory":{"Fishing Pole":{"description":"A long bamboo fishing pole"}},"entityName":"Warrick"}
+  }
+}

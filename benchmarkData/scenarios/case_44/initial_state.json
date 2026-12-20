@@ -1,0 +1,1564 @@
+{
+  "entities": {
+    "Asha": {
+      "entityName": "Asha",
+      "entityType": "player",
+      "inventory": {
+        "Iron Key": {
+          "description": "A short iron key tied with red cord",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"red cord","opens":"caravan strongbox"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Asha before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Asha"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Asha"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Copper Token": {
+          "description": "A worn copper token kept by Asha",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Asha"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"caravan scout","caravanMember":true}
+    },
+    "Brann": {
+      "entityName": "Brann",
+      "entityType": "player",
+      "inventory": {
+        "Iron Key": {
+          "description": "A long iron key tied with blue thread",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"blue thread","opens":"caravan tool chest"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Brann before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Brann"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Brann"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Bone Dice": {
+          "description": "A worn bone dice kept by Brann",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Brann"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"caravan guard","caravanMember":true}
+    },
+    "Cerys": {
+      "entityName": "Cerys",
+      "entityType": "player",
+      "inventory": {
+        "Brass Compass": {
+          "description": "A dented brass compass with a fish scratched on its lid",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"scratched fish"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Cerys before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Cerys"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Cerys"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Shell Pendant": {
+          "description": "A worn shell pendant kept by Cerys",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Cerys"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"caravan navigator","caravanMember":true}
+    },
+    "Daro": {
+      "entityName": "Daro",
+      "entityType": "player",
+      "inventory": {
+        "Sealed Letter": {
+          "description": "An unopened letter sealed with green wax",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"seal":"green wax","opened":false},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Daro before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Daro"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Daro"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tin Cup": {
+          "description": "A worn tin cup kept by Daro",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Daro"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"caravan courier","caravanMember":true}
+    },
+    "Elian": {
+      "entityName": "Elian",
+      "entityType": "player",
+      "inventory": {
+        "Trade Ledger": {
+          "description": "A leather ledger with a brass corner protector",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"brass corner","pages":48},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Elian before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Elian"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Elian"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Comb": {
+          "description": "A worn wooden comb kept by Elian",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Elian"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"caravan bookkeeper","caravanMember":true}
+    },
+    "Fara": {
+      "entityName": "Fara",
+      "entityType": "player",
+      "inventory": {
+        "Blue Scarf": {
+          "description": "A blue scarf with a white stitched border",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"white border","material":"wool"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Fara before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Fara"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Fara"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pocket Notebook": {
+          "description": "A worn pocket notebook kept by Fara",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Fara"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"caravan cook","caravanMember":true}
+    },
+    "Garrick": {
+      "entityName": "Garrick",
+      "entityType": "npc",
+      "inventory": {
+        "Whistle": {
+          "description": "A well-used whistle belonging to Garrick",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Garrick initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Garrick before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Garrick"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Garrick"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Copper Token": {
+          "description": "A worn copper token kept by Garrick",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Garrick"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"gate sergeant","caravanMember":false}
+    },
+    "Hesta": {
+      "entityName": "Hesta",
+      "entityType": "npc",
+      "inventory": {
+        "Hoof Pick": {
+          "description": "A well-used hoof pick belonging to Hesta",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Hesta initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Hesta before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Hesta"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Hesta"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Bone Dice": {
+          "description": "A worn bone dice kept by Hesta",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Hesta"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"stable keeper","caravanMember":false}
+    },
+    "Iven": {
+      "entityName": "Iven",
+      "entityType": "npc",
+      "inventory": {
+        "Measuring String": {
+          "description": "A well-used measuring string belonging to Iven",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Iven initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Iven before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Iven"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Iven"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Shell Pendant": {
+          "description": "A worn shell pendant kept by Iven",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Iven"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"map seller","caravanMember":false}
+    },
+    "Jora": {
+      "entityName": "Jora",
+      "entityType": "npc",
+      "inventory": {
+        "Message Satchel": {
+          "description": "A well-used message satchel belonging to Jora",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Jora initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Jora before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Jora"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Jora"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tin Cup": {
+          "description": "A worn tin cup kept by Jora",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Jora"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"post runner","caravanMember":false}
+    },
+    "Kellan": {
+      "entityName": "Kellan",
+      "entityType": "npc",
+      "inventory": {
+        "Stamp Pad": {
+          "description": "A well-used stamp pad belonging to Kellan",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Kellan initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Kellan before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Kellan"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Kellan"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Comb": {
+          "description": "A worn wooden comb kept by Kellan",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Kellan"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"trade clerk","caravanMember":false}
+    },
+    "Lysa": {
+      "entityName": "Lysa",
+      "entityType": "npc",
+      "inventory": {
+        "Thimble": {
+          "description": "A well-used thimble belonging to Lysa",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Lysa initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Lysa before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Lysa"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Lysa"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pocket Notebook": {
+          "description": "A worn pocket notebook kept by Lysa",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Lysa"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"tailor","caravanMember":false}
+    },
+    "Marek": {
+      "entityName": "Marek",
+      "entityType": "npc",
+      "inventory": {
+        "Leather Gloves": {
+          "description": "A well-used leather gloves belonging to Marek",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Marek initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Marek before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Marek"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Marek"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Copper Token": {
+          "description": "A worn copper token kept by Marek",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Marek"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"porter","caravanMember":false}
+    },
+    "Nessa": {
+      "entityName": "Nessa",
+      "entityType": "npc",
+      "inventory": {
+        "Spare Linchpin": {
+          "description": "A well-used spare linchpin belonging to Nessa",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Nessa initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Nessa before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Nessa"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Nessa"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Bone Dice": {
+          "description": "A worn bone dice kept by Nessa",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Nessa"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"wagon driver","caravanMember":false}
+    },
+    "Orin": {
+      "entityName": "Orin",
+      "entityType": "npc",
+      "inventory": {
+        "Wooden Oarlock": {
+          "description": "A well-used wooden oarlock belonging to Orin",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Orin initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Orin before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Orin"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Orin"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Shell Pendant": {
+          "description": "A worn shell pendant kept by Orin",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Orin"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"ferryman","caravanMember":false}
+    },
+    "Pella": {
+      "entityName": "Pella",
+      "entityType": "npc",
+      "inventory": {
+        "Canvas Apron": {
+          "description": "A well-used canvas apron belonging to Pella",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Pella initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Pella before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Pella"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Pella"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tin Cup": {
+          "description": "A worn tin cup kept by Pella",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Pella"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"market runner","caravanMember":false}
+    },
+    "Quill": {
+      "entityName": "Quill",
+      "entityType": "npc",
+      "inventory": {
+        "Quill Pen": {
+          "description": "A well-used quill pen belonging to Quill",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Quill initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Quill before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Quill"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Quill"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Comb": {
+          "description": "A worn wooden comb kept by Quill",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Quill"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"scribe","caravanMember":false}
+    },
+    "Rhea": {
+      "entityName": "Rhea",
+      "entityType": "npc",
+      "inventory": {
+        "Needle Case": {
+          "description": "A well-used needle case belonging to Rhea",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Rhea initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Rhea before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Rhea"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Rhea"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pocket Notebook": {
+          "description": "A worn pocket notebook kept by Rhea",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Rhea"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"seamstress","caravanMember":false}
+    },
+    "Soren": {
+      "entityName": "Soren",
+      "entityType": "npc",
+      "inventory": {
+        "Corkscrew": {
+          "description": "A well-used corkscrew belonging to Soren",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Soren initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Soren before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Soren"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Soren"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Copper Token": {
+          "description": "A worn copper token kept by Soren",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Soren"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"innkeeper","caravanMember":false}
+    },
+    "Tamsin": {
+      "entityName": "Tamsin",
+      "entityType": "npc",
+      "inventory": {
+        "Grooming Brush": {
+          "description": "A well-used grooming brush belonging to Tamsin",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Tamsin initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Tamsin before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Tamsin"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Tamsin"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Bone Dice": {
+          "description": "A worn bone dice kept by Tamsin",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Tamsin"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"hostler","caravanMember":false}
+    },
+    "Ulric": {
+      "entityName": "Ulric",
+      "entityType": "npc",
+      "inventory": {
+        "Folding Ruler": {
+          "description": "A well-used folding ruler belonging to Ulric",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Ulric initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Ulric before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Ulric"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Ulric"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Shell Pendant": {
+          "description": "A worn shell pendant kept by Ulric",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Ulric"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"retired surveyor","caravanMember":false}
+    },
+    "Vela": {
+      "entityName": "Vela",
+      "entityType": "npc",
+      "inventory": {
+        "Serving Cloth": {
+          "description": "A well-used serving cloth belonging to Vela",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Vela initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Vela before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Vela"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Vela"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tin Cup": {
+          "description": "A worn tin cup kept by Vela",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Vela"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"tavern server","caravanMember":false}
+    },
+    "Wren": {
+      "entityName": "Wren",
+      "entityType": "npc",
+      "inventory": {
+        "Spectacles": {
+          "description": "A well-used spectacles belonging to Wren",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Wren initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Wren before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Wren"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Wren"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Comb": {
+          "description": "A worn wooden comb kept by Wren",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Wren"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"guild representative","caravanMember":false}
+    },
+    "Xara": {
+      "entityName": "Xara",
+      "entityType": "npc",
+      "inventory": {
+        "Soap Tin": {
+          "description": "A well-used soap tin belonging to Xara",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Xara initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Xara before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Xara"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Xara"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pocket Notebook": {
+          "description": "A worn pocket notebook kept by Xara",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Xara"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"laundress","caravanMember":false}
+    },
+    "Yorik": {
+      "entityName": "Yorik",
+      "entityType": "npc",
+      "inventory": {
+        "Watch Badge": {
+          "description": "A well-used watch badge belonging to Yorik",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Yorik initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Yorik before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Yorik"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Yorik"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Copper Token": {
+          "description": "A worn copper token kept by Yorik",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Yorik"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"night watchman","caravanMember":false}
+    },
+    "Zara": {
+      "entityName": "Zara",
+      "entityType": "npc",
+      "inventory": {
+        "Boot Brush": {
+          "description": "A well-used boot brush belonging to Zara",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Zara initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Zara before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Zara"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Zara"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Bone Dice": {
+          "description": "A worn bone dice kept by Zara",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Zara"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"morning stable hand","caravanMember":false}
+    },
+    "Ansel": {
+      "entityName": "Ansel",
+      "entityType": "npc",
+      "inventory": {
+        "Carved Pipe": {
+          "description": "A well-used carved pipe belonging to Ansel",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Ansel initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Ansel before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Ansel"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Ansel"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Shell Pendant": {
+          "description": "A worn shell pendant kept by Ansel",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Ansel"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"breakfast guest","caravanMember":false}
+    },
+    "Bex": {
+      "entityName": "Bex",
+      "entityType": "npc",
+      "inventory": {
+        "Ribbon Spool": {
+          "description": "A well-used ribbon spool belonging to Bex",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Bex initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Bex before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Bex"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Bex"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tin Cup": {
+          "description": "A worn tin cup kept by Bex",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Bex"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"morning messenger","caravanMember":false}
+    },
+    "Corin": {
+      "entityName": "Corin",
+      "entityType": "npc",
+      "inventory": {
+        "Receipt Book": {
+          "description": "A well-used receipt book belonging to Corin",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Corin initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Corin before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Corin"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Corin"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Wooden Comb": {
+          "description": "A worn wooden comb kept by Corin",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Corin"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"market inspector","caravanMember":false}
+    },
+    "Della": {
+      "entityName": "Della",
+      "entityType": "npc",
+      "inventory": {
+        "Wooden Spoon": {
+          "description": "A well-used wooden spoon belonging to Della",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"marking":"Della initials"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Della before reaching Greyford"
+        },
+        "Rations": {
+          "description": "Individually wrapped portions of oatcake and dried fruit",
+          "quantity": 3,
+          "type": "food",
+          "tags": ["nonmagical"],
+          "properties": {"wrapperMark":"Della"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Chalk": {
+          "description": "Short white chalk sticks",
+          "quantity": 2,
+          "type": "supply",
+          "tags": ["nonmagical"],
+          "properties": {"pouchMark":"Della"},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pocket Notebook": {
+          "description": "A worn pocket notebook kept by Della",
+          "quantity": 1,
+          "type": "mundane gear",
+          "tags": ["nonmagical"],
+          "properties": {"sentimental":true,"marking":"Della"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Greyford",
+      "flags": {"role":"breakfast cook","caravanMember":false}
+    }
+  }
+}

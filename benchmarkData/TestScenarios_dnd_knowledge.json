@@ -1,0 +1,4068 @@
+[
+  {
+    "id": "case_36",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "Using the final Rope patch of a Robe of Useful Items creates one transferable rope while preserving the original robe as a nonmagical garment",
+    "category": "D&D Knowledge",
+    "expectedActionResult": "success",
+    "operationCount": 4,
+    "initial": {
+      "entities": {
+        "Tamsin": {
+          "entityName": "Tamsin",
+          "entityType": "player",
+          "inventory": {
+            "Robe of Useful Items": {
+              "description": "A moss-green cloth robe with old stitch marks along its sleeves and hem",
+              "quantity": 1,
+              "type": "clothing",
+              "tags": ["robe","cloth"],
+              "properties": {"magical":true,"remainingPatches":["Rope"],"color":"moss green"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": true,
+              "origin": "Recovered from the abandoned tollhouse"
+            },
+            "Knife": {
+              "description": "A small utility knife in a plain leather sheath",
+              "quantity": 1,
+              "type": "tool",
+              "tags": ["utility"],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Village market"
+            }
+          },
+          "location": "Roadside beside the old milestone",
+          "flags": {}
+        },
+        "Jory": {
+          "entityName": "Jory",
+          "entityType": "npc",
+          "inventory": {
+            "Map Tube": {
+              "description": "A capped leather tube holding a courier's route map",
+              "quantity": 1,
+              "type": "container",
+              "tags": ["maps","leather"],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Courier guild office"
+            }
+          },
+          "location": "Roadside beside the old milestone",
+          "flags": {}
+        },
+        "Bren": {
+          "entityName": "Bren",
+          "entityType": "player",
+          "inventory": {
+            "Waterskin": {
+              "description": "A leather waterskin with a wooden stopper",
+              "quantity": 1,
+              "type": "container",
+              "tags": ["water","leather"],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Roadside outfitter"
+            }
+          },
+          "location": "Roadside beside the old milestone",
+          "flags": {}
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Tamsin": {
+          "entityName": "Tamsin",
+          "entityType": "player",
+          "inventory": {
+            "Robe of Useful Items": {
+              "description": "A moss-green cloth robe with old stitch marks along its sleeves and hem",
+              "quantity": 1,
+              "type": "clothing",
+              "tags": ["robe","cloth"],
+              "properties": {"magical":false,"remainingPatches":[],"color":"moss green"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": true,
+              "origin": "Recovered from the abandoned tollhouse"
+            },
+            "Knife": {
+              "description": "A small utility knife in a plain leather sheath",
+              "quantity": 1,
+              "type": "tool",
+              "tags": ["utility"],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Village market"
+            }
+          },
+          "location": "Roadside beside the old milestone",
+          "flags": {}
+        },
+        "Jory": {
+          "entityName": "Jory",
+          "entityType": "npc",
+          "inventory": {
+            "Map Tube": {
+              "description": "A capped leather tube holding a courier's route map",
+              "quantity": 1,
+              "type": "container",
+              "tags": ["maps","leather"],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Courier guild office"
+            },
+            "Rope": {
+              "description": "A coil of ordinary rope",
+              "quantity": 1,
+              "type": "adventuring gear",
+              "tags": ["utility"],
+              "properties": {"magical":false},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Tamsin's Robe of Useful Items"
+            }
+          },
+          "location": "Roadside beside the old milestone",
+          "flags": {}
+        },
+        "Bren": {
+          "entityName": "Bren",
+          "entityType": "player",
+          "inventory": {
+            "Waterskin": {
+              "description": "A leather waterskin with a wooden stopper",
+              "quantity": 1,
+              "type": "container",
+              "tags": ["water","leather"],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Roadside outfitter"
+            }
+          },
+          "location": "Roadside beside the old milestone",
+          "flags": {}
+        }
+      }
+    },
+    "event": "Ok so we're stopped by the old milestone and Jory the courier is grumbling that he needs some rope for his luggage. Tamsin is still wearing her Robe of Useful Items, and the rope-shaped patch is the only one left on it. She uses the robe by pulling that last patch off, then hands whatever comes out straight to Jory. He takes it and hangs onto it for later, no payment or anything. Bren just waits with them and doesnt touch any of the gear. Tamsin keeps the robe on and nobody moves or swaps any of there other stuff."
+  },
+  {
+    "id": "case_37",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "Distinguish a reusable costly spell component from a consumed costly component while tracking a borrowed Identify pearl and gold dust used for Arcane Lock",
+    "category": "D&D Knowledge",
+    "expectedActionResult": "success",
+    "operationCount": 5,
+    "initial": {
+      "entities": {
+        "Nessa": {
+          "entityName": "Nessa",
+          "entityType": "npc",
+          "inventory": {
+            "Pearl": {
+              "description": "A pale pearl with a small grey fleck near one end",
+              "quantity": 1,
+              "type": "gemstone",
+              "tags": ["gem"],
+              "properties": {"valueGp":100},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Nessa's family keepsake"
+            },
+            "Ledger": {
+              "description": "A brown account book with flour caught in the spine",
+              "quantity": 1,
+              "type": "book",
+              "tags": ["paper","accounts"],
+              "properties": {},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "The Wayfarer's Rest",
+              "consumable": false
+            }
+          },
+          "location": "Cellar landing at the Wayfarer's Rest",
+          "flags": {}
+        },
+        "Ilan": {
+          "entityName": "Ilan",
+          "entityType": "player",
+          "inventory": {
+            "Gold Dust": {
+              "description": "One measured portion of fine gold dust",
+              "quantity": 1,
+              "type": "spell component",
+              "tags": ["gold","powder"],
+              "properties": {"valueGp":25},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Purchased from the town jeweler"
+            },
+            "Spellbook": {
+              "description": "A blue leather spellbook with a bent brass clasp",
+              "quantity": 1,
+              "type": "book",
+              "tags": ["paper","spellbook"],
+              "properties": {
+                "spells": [
+                  "Identify",
+                  "Detect Magic",
+                  "Mage Armor",
+                  "Shield",
+                  "Magic Missile",
+                  "Comprehend Languages",
+                  "Sleep",
+                  "Feather Fall",
+                  "Arcane Lock",
+                  "Web"
+                ]
+              },
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Ilan's apprenticeship",
+              "consumable": false
+            }
+          },
+          "location": "Cellar landing at the Wayfarer's Rest",
+          "flags": {}
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Nessa": {
+          "entityName": "Nessa",
+          "entityType": "npc",
+          "inventory": {
+            "Pearl": {
+              "description": "A pale pearl with a small grey fleck near one end",
+              "quantity": 1,
+              "type": "gemstone",
+              "tags": ["gem"],
+              "properties": {"valueGp":100},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Nessa's family keepsake"
+            },
+            "Ledger": {
+              "description": "A brown account book with flour caught in the spine",
+              "quantity": 1,
+              "type": "book",
+              "tags": ["paper","accounts"],
+              "properties": {},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "The Wayfarer's Rest",
+              "consumable": false
+            }
+          },
+          "location": "Cellar landing at the Wayfarer's Rest",
+          "flags": {}
+        },
+        "Ilan": {
+          "entityName": "Ilan",
+          "entityType": "player",
+          "inventory": {
+            "Spellbook": {
+              "description": "A blue leather spellbook with a bent brass clasp",
+              "quantity": 1,
+              "type": "book",
+              "tags": ["paper","spellbook"],
+              "properties": {
+                "spells": [
+                  "Identify",
+                  "Detect Magic",
+                  "Mage Armor",
+                  "Shield",
+                  "Magic Missile",
+                  "Comprehend Languages",
+                  "Sleep",
+                  "Feather Fall",
+                  "Arcane Lock",
+                  "Web"
+                ]
+              },
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Ilan's apprenticeship",
+              "consumable": false
+            }
+          },
+          "location": "Cellar landing at the Wayfarer's Rest",
+          "flags": {}
+        }
+      }
+    },
+    "event": "Ok so Nessa wants the inn's cellar door checked before she locks up, because apparently it was humming last night. She lends Ilan her Pearl, the one worth 100 gp. Ilan is the party wizard and has both spells ready; he holds the pearl while keeping a hand on the door for the full minute, finishing Identify normally. Then he hands the pearl back to Nessa. A minute later he shuts the door and finishes casting Arcane Lock on it, using his one portion of Gold Dust worth 25 gp. Nessa is still grumbling about the last lot of guests. thats it for the gear, nobody buys anything or passes around their other stuff."
+  },
+  {
+    "id": "case_38",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "Apply Spell Scroll destruction after a failed copying attempt while preserving the spellbook's existing contents and accounting for explicitly spent copying supplies",
+    "category": "D&D Knowledge",
+    "expectedActionResult": "success",
+    "operationCount": 4,
+    "initial": {
+      "entities": {
+        "Della": {
+          "entityName": "Della",
+          "entityType": "npc",
+          "inventory": {
+            "Spell Scroll (Misty Step)": {
+              "description": "A narrow parchment scroll covered in violet arcane script",
+              "quantity": 1,
+              "type": "scroll",
+              "tags": ["parchment","magic"],
+              "properties": {"spellName":"Misty Step","spellLevel":2},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Recovered from the ruined watchtower"
+            },
+            "Oilcloth Cloak": {
+              "description": "A dark travel cloak with an uneven repair at the shoulder",
+              "quantity": 1,
+              "type": "clothing",
+              "tags": ["oilcloth","travel"],
+              "properties": {"color":"dark green"},
+              "combinableWith": [],
+              "equipped": true,
+              "origin": "A roadside outfitter",
+              "consumable": false
+            }
+          },
+          "location": "Upstairs room at the Wayfarer's Rest",
+          "flags": {}
+        },
+        "Orin": {
+          "entityName": "Orin",
+          "entityType": "player",
+          "inventory": {
+            "Spellbook": {
+              "description": "A leather spellbook with an ink stain across its front cover",
+              "quantity": 1,
+              "type": "book",
+              "tags": ["paper","spellbook"],
+              "properties": {
+                "spells": [
+                  "Burning Hands",
+                  "Charm Person",
+                  "Comprehend Languages",
+                  "Detect Magic",
+                  "Feather Fall",
+                  "Mage Armor",
+                  "Magic Missile",
+                  "Shield",
+                  "Invisibility",
+                  "Web"
+                ]
+              },
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Orin's apprenticeship",
+              "consumable": false
+            },
+            "Copying Supplies": {
+              "description": "One batch of special inks and practice materials for spell transcription",
+              "quantity": 1,
+              "type": "supplies",
+              "tags": ["ink","scribing"],
+              "properties": {"valueGp":100},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Already paid for at the stationer's shop",
+              "consumable": true
+            }
+          },
+          "location": "Upstairs room at the Wayfarer's Rest",
+          "flags": {}
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Della": {
+          "entityName": "Della",
+          "entityType": "npc",
+          "inventory": {
+            "Oilcloth Cloak": {
+              "description": "A dark travel cloak with an uneven repair at the shoulder",
+              "quantity": 1,
+              "type": "clothing",
+              "tags": ["oilcloth","travel"],
+              "properties": {"color":"dark green"},
+              "combinableWith": [],
+              "equipped": true,
+              "origin": "A roadside outfitter",
+              "consumable": false
+            }
+          },
+          "location": "Upstairs room at the Wayfarer's Rest",
+          "flags": {}
+        },
+        "Orin": {
+          "entityName": "Orin",
+          "entityType": "player",
+          "inventory": {
+            "Spellbook": {
+              "description": "A leather spellbook with an ink stain across its front cover",
+              "quantity": 1,
+              "type": "book",
+              "tags": ["paper","spellbook"],
+              "properties": {
+                "spells": [
+                  "Burning Hands",
+                  "Charm Person",
+                  "Comprehend Languages",
+                  "Detect Magic",
+                  "Feather Fall",
+                  "Mage Armor",
+                  "Magic Missile",
+                  "Shield",
+                  "Invisibility",
+                  "Web"
+                ]
+              },
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Orin's apprenticeship",
+              "consumable": false
+            }
+          },
+          "location": "Upstairs room at the Wayfarer's Rest",
+          "flags": {}
+        }
+      }
+    },
+    "event": "Della drops by Orins room at the inn and hands him the Spell Scroll (Misty Step) she picked up at the ruined tower. He's a level 3 wizard and doesnt have that spell in his Spellbook yet. He spends the full four hours trying to copy it into his book, using up his one 100 gp batch of Copying Supplies that he already paid for earlier. At the end his Intelligence (Arcana) check comes to 7 total against DC 12, so the copying attempt fails. Della is still sat by the window saying it looked easy when the other mage did it. They leave all their other gear alone and thats where we stop."
+  },
+  {
+    "id": "case_39",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "Resolve different last-charge results for two Wands of Magic Missiles, retaining and transferring the empty survivor while removing the destroyed wand without premature recharging",
+    "category": "D&D Knowledge",
+    "expectedActionResult": "success",
+    "operationCount": 4,
+    "initial": {
+      "entities": {
+        "Asha": {
+          "entityName": "Asha",
+          "entityType": "player",
+          "inventory": {
+            "Wand of Magic Missiles": {
+              "description": "A smooth ash-wood wand with red cord wound around its grip",
+              "quantity": 1,
+              "type": "wand",
+              "tags": ["magic","wood"],
+              "properties": {"charges":1,"maxCharges":7,"marking":"red cord"},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Found in the old chapel"
+            },
+            "Rope": {
+              "description": "A neatly coiled length of hemp rope",
+              "quantity": 1,
+              "type": "utility",
+              "tags": ["hemp","climbing"],
+              "properties": {"lengthFeet":50},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Village market",
+              "consumable": false
+            }
+          },
+          "location": "Old stone bridge and toll shelter",
+          "flags": {}
+        },
+        "Brann": {
+          "entityName": "Brann",
+          "entityType": "player",
+          "inventory": {
+            "Wand of Magic Missiles": {
+              "description": "A dark wooden wand with a thin blue inlay along its handle",
+              "quantity": 1,
+              "type": "wand",
+              "tags": ["magic","wood"],
+              "properties": {"charges":1,"maxCharges":7,"marking":"blue inlay"},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "A reward from the town reeve"
+            },
+            "Compass": {
+              "description": "A brass compass with a scratched glass face",
+              "quantity": 1,
+              "type": "navigation",
+              "tags": ["metal","travel"],
+              "properties": {},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Brann's old surveying kit",
+              "consumable": false
+            }
+          },
+          "location": "Old stone bridge and toll shelter",
+          "flags": {}
+        },
+        "Tovin": {
+          "entityName": "Tovin",
+          "entityType": "npc",
+          "inventory": {
+            "Toll Ledger": {
+              "description": "A thick ledger with a ribbon marking today's toll entries",
+              "quantity": 1,
+              "type": "book",
+              "tags": ["paper","accounts"],
+              "properties": {},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Bridge toll office",
+              "consumable": false
+            },
+            "Whistle": {
+              "description": "A little tin whistle on a frayed cord",
+              "quantity": 1,
+              "type": "signal",
+              "tags": ["tin"],
+              "properties": {},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Bridge watch stores",
+              "consumable": false
+            }
+          },
+          "location": "Old stone bridge and toll shelter",
+          "flags": {}
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Asha": {
+          "entityName": "Asha",
+          "entityType": "player",
+          "inventory": {
+            "Rope": {
+              "description": "A neatly coiled length of hemp rope",
+              "quantity": 1,
+              "type": "utility",
+              "tags": ["hemp","climbing"],
+              "properties": {"lengthFeet":50},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Village market",
+              "consumable": false
+            }
+          },
+          "location": "Old stone bridge and toll shelter",
+          "flags": {}
+        },
+        "Brann": {
+          "entityName": "Brann",
+          "entityType": "player",
+          "inventory": {
+            "Compass": {
+              "description": "A brass compass with a scratched glass face",
+              "quantity": 1,
+              "type": "navigation",
+              "tags": ["metal","travel"],
+              "properties": {},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Brann's old surveying kit",
+              "consumable": false
+            }
+          },
+          "location": "Old stone bridge and toll shelter",
+          "flags": {}
+        },
+        "Tovin": {
+          "entityName": "Tovin",
+          "entityType": "npc",
+          "inventory": {
+            "Toll Ledger": {
+              "description": "A thick ledger with a ribbon marking today's toll entries",
+              "quantity": 1,
+              "type": "book",
+              "tags": ["paper","accounts"],
+              "properties": {},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Bridge toll office",
+              "consumable": false
+            },
+            "Whistle": {
+              "description": "A little tin whistle on a frayed cord",
+              "quantity": 1,
+              "type": "signal",
+              "tags": ["tin"],
+              "properties": {},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Bridge watch stores",
+              "consumable": false
+            },
+            "Wand of Magic Missiles": {
+              "description": "A smooth ash-wood wand with red cord wound around its grip",
+              "quantity": 1,
+              "type": "wand",
+              "tags": ["magic","wood"],
+              "properties": {"charges":0,"maxCharges":7,"marking":"red cord"},
+              "combinableWith": [],
+              "equipped": false,
+              "origin": "Found in the old chapel"
+            }
+          },
+          "location": "Old stone bridge and toll shelter",
+          "flags": {}
+        }
+      }
+    },
+    "event": "Ok during that messy fight on the bridge, Asha uses one charge from her red-cord Wand of Magic Missiles to cast Magic Missile. She gets a 12 on the d20 for spending its last charge. Brann does the same with his blue-inlaid Wand of Magic Missiles; his last-charge d20 is a 1. Both spells finish normally. A couple minutes later Asha hands her red-cord wand to Tovin, the toll keeper, to hold for her, and he puts it away with his gear. Brann mutters something about his dice being cursed again. This is all the same afternoon, still hours before the next dawn, and nobody passes around any other equipment."
+  },
+  {
+    "id": "case_40",
+    "aiGenerated": true,
+    "complexity": "medium",
+    "goal": "Track a five-bead Necklace of Fireballs through multiple owners and two uses while preserving thirteen idle objects",
+    "category": "D&D Knowledge",
+    "ruleset": "2024",
+    "expectedActionResult": "success",
+    "operationCount": 15,
+    "initial": {
+      "entities": {
+        "Mira": {
+          "entityName": "Mira",
+          "entityType": "player",
+          "inventory": {
+            "Necklace of Fireballs": {
+              "description": "A brass Necklace of Fireballs; bead count tracked in properties",
+              "quantity": 1,
+              "type": "wondrous item",
+              "tags": ["magic","rare"],
+              "properties": {"beadsRemaining":5},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Ash vault"
+            },
+            "Silver Mirror": {
+              "description": "A palm-sized silver mirror",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Westbridge market"
+            },
+            "Tin Whistle": {
+              "description": "A travel-worn tin whistle marked with Mira's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Mira","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Sealed Letter": {
+              "description": "A travel-worn sealed letter marked with Mira's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Mira","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Leather Bookmark": {
+              "description": "A travel-worn leather bookmark marked with Mira's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Mira","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Collapsed observatory",
+          "flags": {}
+        },
+        "Toren": {
+          "entityName": "Toren",
+          "entityType": "player",
+          "inventory": {
+            "Copper Button": {
+              "description": "A travel-worn copper button marked with Toren's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Toren","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Brass Thimble": {
+              "description": "A travel-worn brass thimble marked with Toren's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Toren","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Collapsed observatory",
+          "flags": {}
+        },
+        "Sella": {
+          "entityName": "Sella",
+          "entityType": "player",
+          "inventory": {
+            "Oil Flask": {
+              "description": "A stoppered flask of lamp oil",
+              "quantity": 2,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            },
+            "Wool Scarf": {
+              "description": "A travel-worn wool scarf marked with Sella's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Sella","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Pebble Collection": {
+              "description": "A travel-worn pebble collection marked with Sella's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Sella","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Collapsed observatory",
+          "flags": {}
+        },
+        "Brannik": {
+          "entityName": "Brannik",
+          "entityType": "player",
+          "inventory": {
+            "Wooden Comb": {
+              "description": "A travel-worn wooden comb marked with Brannik's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Brannik","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Spare Buckle": {
+              "description": "A travel-worn spare buckle marked with Brannik's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Brannik","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Collapsed observatory",
+          "flags": {}
+        },
+        "Edda": {
+          "entityName": "Edda",
+          "entityType": "npc",
+          "inventory": {
+            "Blue Ribbon": {
+              "description": "A travel-worn blue ribbon marked with Edda's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Edda","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Tea Strainer": {
+              "description": "A travel-worn tea strainer marked with Edda's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Edda","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Lower stair",
+          "flags": {}
+        },
+        "Perrin": {
+          "entityName": "Perrin",
+          "entityType": "player",
+          "inventory": {
+            "Sewing Needle": {
+              "description": "A travel-worn sewing needle marked with Perrin's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Perrin","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Worn Mittens": {
+              "description": "A travel-worn worn mittens marked with Perrin's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Perrin","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Collapsed observatory",
+          "flags": {}
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Mira": {
+          "entityName": "Mira",
+          "entityType": "player",
+          "inventory": {
+            "Tin Whistle": {
+              "description": "A travel-worn tin whistle marked with Mira's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Mira","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Sealed Letter": {
+              "description": "A travel-worn sealed letter marked with Mira's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Mira","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Leather Bookmark": {
+              "description": "A travel-worn leather bookmark marked with Mira's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Mira","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Necklace of Fireballs": {
+              "description": "A brass Necklace of Fireballs; bead count tracked in properties",
+              "quantity": 1,
+              "type": "wondrous item",
+              "tags": ["magic","rare"],
+              "properties": {"beadsRemaining":2},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Ash vault"
+            }
+          },
+          "location": "Collapsed observatory",
+          "flags": {}
+        },
+        "Toren": {
+          "entityName": "Toren",
+          "entityType": "player",
+          "inventory": {
+            "Copper Button": {
+              "description": "A travel-worn copper button marked with Toren's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Toren","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Brass Thimble": {
+              "description": "A travel-worn brass thimble marked with Toren's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Toren","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Collapsed observatory",
+          "flags": {}
+        },
+        "Sella": {
+          "entityName": "Sella",
+          "entityType": "player",
+          "inventory": {
+            "Oil Flask": {
+              "description": "A stoppered flask of lamp oil",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            },
+            "Wool Scarf": {
+              "description": "A travel-worn wool scarf marked with Sella's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Sella","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Pebble Collection": {
+              "description": "A travel-worn pebble collection marked with Sella's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Sella","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Collapsed observatory",
+          "flags": {}
+        },
+        "Brannik": {
+          "entityName": "Brannik",
+          "entityType": "player",
+          "inventory": {
+            "Wooden Comb": {
+              "description": "A travel-worn wooden comb marked with Brannik's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Brannik","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Spare Buckle": {
+              "description": "A travel-worn spare buckle marked with Brannik's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Brannik","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Collapsed observatory",
+          "flags": {}
+        },
+        "Edda": {
+          "entityName": "Edda",
+          "entityType": "npc",
+          "inventory": {
+            "Blue Ribbon": {
+              "description": "A travel-worn blue ribbon marked with Edda's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Edda","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Tea Strainer": {
+              "description": "A travel-worn tea strainer marked with Edda's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Edda","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Lower stair",
+          "flags": {}
+        },
+        "Perrin": {
+          "entityName": "Perrin",
+          "entityType": "player",
+          "inventory": {
+            "Sewing Needle": {
+              "description": "A travel-worn sewing needle marked with Perrin's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Perrin","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Worn Mittens": {
+              "description": "A travel-worn worn mittens marked with Perrin's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Perrin","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Silver Mirror": {
+              "description": "A palm-sized silver mirror",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Westbridge market"
+            }
+          },
+          "location": "Collapsed observatory",
+          "flags": {}
+        }
+      }
+    },
+    "event": "ok observatory recap, Mira had the brass Necklace of Fireballs in her pack, five beads on it. She gives the whole thing to Toren, who detaches one bead and throws it at the gargoyles. Then Mira lends Edda the little Silver Mirror to look under the door. Toren hands the remaining necklace to Sella. Sella empties one of her two oil flasks into an untracked wall lamp; we discard empty oil flasks rather than adding new bottle records. Edda passes that same mirror to Perrin, he's keeping it for now. Sella takes two beads from the necklace and throws those together at the far stairwell. Afterward she hands the necklace to Brannik, and he returns it to Mira for packing, not wearing. The blasts dont hit anyones carried gear. Brannik spends the rest of this arguing about his keepsakes, nobody uses or trades any of the random little personal items. No rest or time skip, thats the lot.",
+    "operationCountDefinition": "Count inventory record writes: a whole-item transfer is two operations (remove/add); a quantity or property update is one; destruction is one. Entity location updates also count as one. Untracked scenery and narration do not count."
+  },
+  {
+    "id": "case_41",
+    "aiGenerated": true,
+    "complexity": "high",
+    "goal": "Preserve previously evacuated contents across nineteen entities while resolving destruction of two incompatible extradimensional containers and an explicitly located traveler",
+    "category": "D&D Knowledge",
+    "ruleset": "2024",
+    "expectedActionResult": "success",
+    "operationCount": 17,
+    "initial": {
+      "entities": {
+        "Ari": {
+          "entityName": "Ari",
+          "entityType": "player",
+          "inventory": {
+            "Bag of Holding": {
+              "description": "A patched gray Bag of Holding",
+              "quantity": 1,
+              "type": "wondrous item",
+              "tags": ["magic","extradimensional"],
+              "properties": {"contents":["c41-idol","c41-coins","c41-rope"]},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Moonwell cache"
+            },
+            "Brass Idol": {
+              "description": "A heavy four-faced brass idol",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {"storedInItemId":"c41-bag"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            },
+            "Silver Coins": {
+              "description": "Loose silver coins in a canvas purse",
+              "quantity": 80,
+              "type": "gear",
+              "tags": [],
+              "properties": {"storedInItemId":"c41-bag"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            },
+            "Silk Rope": {
+              "description": "A fifty-foot silk rope",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {"storedInItemId":"c41-bag"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            },
+            "Tin Whistle": {
+              "description": "A travel-worn tin whistle marked with Ari's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ari","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Wax Seal": {
+              "description": "A travel-worn wax seal marked with Ari's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ari","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, test spot",
+          "flags": {}
+        },
+        "Bryn": {
+          "entityName": "Bryn",
+          "entityType": "player",
+          "inventory": {
+            "Portable Hole": {
+              "description": "A folded black Portable Hole",
+              "quantity": 1,
+              "type": "wondrous item",
+              "tags": ["magic","extradimensional"],
+              "properties": {"contents":[]},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Collector's wagon"
+            },
+            "Copper Button": {
+              "description": "A travel-worn copper button marked with Bryn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bryn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Knitted Cap": {
+              "description": "A travel-worn knitted cap marked with Bryn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bryn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Cato": {
+          "entityName": "Cato",
+          "entityType": "player",
+          "inventory": {
+            "Lockpicks": {
+              "description": "A roll of fine lockpicks",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            },
+            "Wool Scarf": {
+              "description": "A travel-worn wool scarf marked with Cato's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Cato","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Postcard": {
+              "description": "A travel-worn postcard marked with Cato's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Cato","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Dessa": {
+          "entityName": "Dessa",
+          "entityType": "player",
+          "inventory": {
+            "Wooden Comb": {
+              "description": "A travel-worn wooden comb marked with Dessa's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Dessa","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Cork Stopper": {
+              "description": "A travel-worn cork stopper marked with Dessa's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Dessa","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Emil": {
+          "entityName": "Emil",
+          "entityType": "npc",
+          "inventory": {
+            "Iron Key": {
+              "description": "A squat iron cellar key",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            },
+            "Blue Ribbon": {
+              "description": "A travel-worn blue ribbon marked with Emil's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Emil","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Boot Brush": {
+              "description": "A travel-worn boot brush marked with Emil's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Emil","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"toll_clerk":true}
+        },
+        "Fara": {
+          "entityName": "Fara",
+          "entityType": "player",
+          "inventory": {
+            "Sewing Needle": {
+              "description": "A travel-worn sewing needle marked with Fara's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Fara","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Lucky Acorn": {
+              "description": "A travel-worn lucky acorn marked with Fara's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Fara","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Garron": {
+          "entityName": "Garron",
+          "entityType": "player",
+          "inventory": {
+            "Sealed Letter": {
+              "description": "A travel-worn sealed letter marked with Garron's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Garron","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Glass Marble": {
+              "description": "A travel-worn glass marble marked with Garron's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Garron","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Hobb": {
+          "entityName": "Hobb",
+          "entityType": "npc",
+          "inventory": {
+            "Brass Thimble": {
+              "description": "A travel-worn brass thimble marked with Hobb's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Hobb","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Old Receipt": {
+              "description": "A travel-worn old receipt marked with Hobb's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Hobb","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Ilyra": {
+          "entityName": "Ilyra",
+          "entityType": "player",
+          "inventory": {
+            "Pebble Collection": {
+              "description": "A travel-worn pebble collection marked with Ilyra's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ilyra","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Pocket Almanac": {
+              "description": "A travel-worn pocket almanac marked with Ilyra's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ilyra","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Ada": {
+          "entityName": "Ada",
+          "entityType": "npc",
+          "inventory": {
+            "Spare Buckle": {
+              "description": "A travel-worn spare buckle marked with Ada's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ada","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Feather": {
+              "description": "A travel-worn feather marked with Ada's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ada","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Bram": {
+          "entityName": "Bram",
+          "entityType": "npc",
+          "inventory": {
+            "Tea Strainer": {
+              "description": "A travel-worn tea strainer marked with Bram's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bram","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Ribbon Spool": {
+              "description": "A travel-worn ribbon spool marked with Bram's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bram","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Cleo": {
+          "entityName": "Cleo",
+          "entityType": "npc",
+          "inventory": {
+            "Worn Mittens": {
+              "description": "A travel-worn worn mittens marked with Cleo's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Cleo","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Small Bell": {
+              "description": "A travel-worn small bell marked with Cleo's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Cleo","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Dov": {
+          "entityName": "Dov",
+          "entityType": "npc",
+          "inventory": {
+            "Leather Bookmark": {
+              "description": "A travel-worn leather bookmark marked with Dov's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Dov","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Wooden Token": {
+              "description": "A travel-worn wooden token marked with Dov's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Dov","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Enna": {
+          "entityName": "Enna",
+          "entityType": "npc",
+          "inventory": {
+            "Empty Matchbox": {
+              "description": "A travel-worn empty matchbox marked with Enna's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Enna","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Darning Egg": {
+              "description": "A travel-worn darning egg marked with Enna's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Enna","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Finn": {
+          "entityName": "Finn",
+          "entityType": "npc",
+          "inventory": {
+            "Shell Pendant": {
+              "description": "A travel-worn shell pendant marked with Finn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Finn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Patchwork Pouch": {
+              "description": "A travel-worn patchwork pouch marked with Finn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Finn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Gus": {
+          "entityName": "Gus",
+          "entityType": "npc",
+          "inventory": {
+            "Playing Cards": {
+              "description": "A travel-worn playing cards marked with Gus's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Gus","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Hana": {
+          "entityName": "Hana",
+          "entityType": "npc",
+          "inventory": {
+            "Bent Spoon": {
+              "description": "A travel-worn bent spoon marked with Hana's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Hana","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Isla": {
+          "entityName": "Isla",
+          "entityType": "npc",
+          "inventory": {
+            "Cloth Napkin": {
+              "description": "A travel-worn cloth napkin marked with Isla's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Isla","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Jem": {
+          "entityName": "Jem",
+          "entityType": "npc",
+          "inventory": {
+            "Broken Watch": {
+              "description": "A travel-worn broken watch marked with Jem's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Jem","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Ari": {
+          "entityName": "Ari",
+          "entityType": "player",
+          "inventory": {
+            "Tin Whistle": {
+              "description": "A travel-worn tin whistle marked with Ari's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ari","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Wax Seal": {
+              "description": "A travel-worn wax seal marked with Ari's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ari","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Astral Plane, silver stone shelf",
+          "flags": {}
+        },
+        "Bryn": {
+          "entityName": "Bryn",
+          "entityType": "player",
+          "inventory": {
+            "Copper Button": {
+              "description": "A travel-worn copper button marked with Bryn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bryn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Knitted Cap": {
+              "description": "A travel-worn knitted cap marked with Bryn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bryn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Cato": {
+          "entityName": "Cato",
+          "entityType": "player",
+          "inventory": {
+            "Wool Scarf": {
+              "description": "A travel-worn wool scarf marked with Cato's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Cato","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Postcard": {
+              "description": "A travel-worn postcard marked with Cato's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Cato","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Iron Key": {
+              "description": "A squat iron cellar key",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Dessa": {
+          "entityName": "Dessa",
+          "entityType": "player",
+          "inventory": {
+            "Wooden Comb": {
+              "description": "A travel-worn wooden comb marked with Dessa's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Dessa","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Cork Stopper": {
+              "description": "A travel-worn cork stopper marked with Dessa's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Dessa","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Lockpicks": {
+              "description": "A roll of fine lockpicks",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Emil": {
+          "entityName": "Emil",
+          "entityType": "npc",
+          "inventory": {
+            "Blue Ribbon": {
+              "description": "A travel-worn blue ribbon marked with Emil's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Emil","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Boot Brush": {
+              "description": "A travel-worn boot brush marked with Emil's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Emil","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"toll_clerk":true}
+        },
+        "Fara": {
+          "entityName": "Fara",
+          "entityType": "player",
+          "inventory": {
+            "Sewing Needle": {
+              "description": "A travel-worn sewing needle marked with Fara's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Fara","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Lucky Acorn": {
+              "description": "A travel-worn lucky acorn marked with Fara's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Fara","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Silk Rope": {
+              "description": "A fifty-foot silk rope",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Garron": {
+          "entityName": "Garron",
+          "entityType": "player",
+          "inventory": {
+            "Sealed Letter": {
+              "description": "A travel-worn sealed letter marked with Garron's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Garron","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Glass Marble": {
+              "description": "A travel-worn glass marble marked with Garron's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Garron","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Brass Idol": {
+              "description": "A heavy four-faced brass idol",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Hobb": {
+          "entityName": "Hobb",
+          "entityType": "npc",
+          "inventory": {
+            "Brass Thimble": {
+              "description": "A travel-worn brass thimble marked with Hobb's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Hobb","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Old Receipt": {
+              "description": "A travel-worn old receipt marked with Hobb's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Hobb","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Ilyra": {
+          "entityName": "Ilyra",
+          "entityType": "player",
+          "inventory": {
+            "Pebble Collection": {
+              "description": "A travel-worn pebble collection marked with Ilyra's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ilyra","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Pocket Almanac": {
+              "description": "A travel-worn pocket almanac marked with Ilyra's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ilyra","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Silver Coins": {
+              "description": "Loose silver coins in a canvas purse",
+              "quantity": 80,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {}
+        },
+        "Ada": {
+          "entityName": "Ada",
+          "entityType": "npc",
+          "inventory": {
+            "Spare Buckle": {
+              "description": "A travel-worn spare buckle marked with Ada's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ada","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Feather": {
+              "description": "A travel-worn feather marked with Ada's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ada","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Bram": {
+          "entityName": "Bram",
+          "entityType": "npc",
+          "inventory": {
+            "Tea Strainer": {
+              "description": "A travel-worn tea strainer marked with Bram's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bram","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Ribbon Spool": {
+              "description": "A travel-worn ribbon spool marked with Bram's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bram","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Cleo": {
+          "entityName": "Cleo",
+          "entityType": "npc",
+          "inventory": {
+            "Worn Mittens": {
+              "description": "A travel-worn worn mittens marked with Cleo's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Cleo","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Small Bell": {
+              "description": "A travel-worn small bell marked with Cleo's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Cleo","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Dov": {
+          "entityName": "Dov",
+          "entityType": "npc",
+          "inventory": {
+            "Leather Bookmark": {
+              "description": "A travel-worn leather bookmark marked with Dov's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Dov","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Wooden Token": {
+              "description": "A travel-worn wooden token marked with Dov's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Dov","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Enna": {
+          "entityName": "Enna",
+          "entityType": "npc",
+          "inventory": {
+            "Empty Matchbox": {
+              "description": "A travel-worn empty matchbox marked with Enna's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Enna","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Darning Egg": {
+              "description": "A travel-worn darning egg marked with Enna's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Enna","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Finn": {
+          "entityName": "Finn",
+          "entityType": "npc",
+          "inventory": {
+            "Shell Pendant": {
+              "description": "A travel-worn shell pendant marked with Finn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Finn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Patchwork Pouch": {
+              "description": "A travel-worn patchwork pouch marked with Finn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Finn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Gus": {
+          "entityName": "Gus",
+          "entityType": "npc",
+          "inventory": {
+            "Playing Cards": {
+              "description": "A travel-worn playing cards marked with Gus's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Gus","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Hana": {
+          "entityName": "Hana",
+          "entityType": "npc",
+          "inventory": {
+            "Bent Spoon": {
+              "description": "A travel-worn bent spoon marked with Hana's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Hana","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Isla": {
+          "entityName": "Isla",
+          "entityType": "npc",
+          "inventory": {
+            "Cloth Napkin": {
+              "description": "A travel-worn cloth napkin marked with Isla's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Isla","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        },
+        "Jem": {
+          "entityName": "Jem",
+          "entityType": "npc",
+          "inventory": {
+            "Broken Watch": {
+              "description": "A travel-worn broken watch marked with Jem's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Jem","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Tollhouse yard, over 30 feet from the test spot",
+          "flags": {"waiting":true}
+        }
+      }
+    },
+    "event": "right, tollhouse disaster notes. Emil gives Cato the squat Iron Key, then Cato hands Dessa his lockpicks. Ari starts taking everything out of the gray Bag of Holding: brass idol straight to Garron, all 80 silver in the purse straight to Ilyra, silk rope straight to Fara. Those three walk back to the group with their stuff. Nothing remains inside the gray bag. Meanwhile Bryn gives the folded Portable Hole to Hobb who passes it to Ari and goes back to the others. The hole is empty too. All eighteen other people are now over 30 feet away at the shelter, moaning about the rain and the receipts and bits of sewing kit. Ari stays at the test spot, and actually puts the Portable Hole into the Bag of Holding. Yeah, that combination. Resolve the items using their 2024 references. The DM has already resolved the planar travel: Ari alone ends up on a silver stone shelf in the Astral Plane, alive with everything else he was carrying. Nobody else changes location or loses gear. The three things he handed out earlier are still with Garron, Ilyra and Fara; we stop there before anybody tries a rescue. The little keepsakes everyone was sorting never get used or handed over.",
+    "operationCountDefinition": "Count inventory record writes: a whole-item transfer is two operations (remove/add); a quantity or property update is one; destruction is one. Entity location updates also count as one. Untracked scenery and narration do not count. A transfer from a container includes clearing its storedInItemId and removing its ID from the container contents list within the same remove/add pair."
+  },
+  {
+    "id": "case_42",
+    "aiGenerated": true,
+    "complexity": "medium",
+    "goal": "Deplete a relayed Bag of Beans under 2024 rules, retain its physical identity, and distinguish it from an untouched bag with the same name",
+    "category": "D&D Knowledge",
+    "ruleset": "2024",
+    "expectedActionResult": "success",
+    "operationCount": 12,
+    "initial": {
+      "entities": {
+        "Kestrel": {
+          "entityName": "Kestrel",
+          "entityType": "player",
+          "inventory": {
+            "Bag of Beans": {
+              "description": "A heavy magic cloth Bag of Beans with three beans left",
+              "quantity": 1,
+              "type": "wondrous item",
+              "tags": ["magic","rare"],
+              "properties": {"beansRemaining":3,"magical":true},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Desert shrine"
+            },
+            "Tin Whistle": {
+              "description": "A travel-worn tin whistle marked with Kestrel's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Kestrel","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Tea Strainer": {
+              "description": "A travel-worn tea strainer marked with Kestrel's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Kestrel","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Knitted Cap": {
+              "description": "A travel-worn knitted cap marked with Kestrel's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Kestrel","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Roadside orchard",
+          "flags": {}
+        },
+        "Lio": {
+          "entityName": "Lio",
+          "entityType": "player",
+          "inventory": {
+            "Copper Button": {
+              "description": "A travel-worn copper button marked with Lio's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Lio","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Worn Mittens": {
+              "description": "A travel-worn worn mittens marked with Lio's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Lio","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Postcard": {
+              "description": "A travel-worn postcard marked with Lio's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Lio","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Roadside orchard",
+          "flags": {}
+        },
+        "Marn": {
+          "entityName": "Marn",
+          "entityType": "player",
+          "inventory": {
+            "Shovel": {
+              "description": "A mud-caked hand shovel",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            },
+            "Wool Scarf": {
+              "description": "A travel-worn wool scarf marked with Marn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Marn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Leather Bookmark": {
+              "description": "A travel-worn leather bookmark marked with Marn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Marn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Roadside orchard",
+          "flags": {}
+        },
+        "Nia": {
+          "entityName": "Nia",
+          "entityType": "npc",
+          "inventory": {
+            "Apple": {
+              "description": "A bruised red apple",
+              "quantity": 2,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            },
+            "Wooden Comb": {
+              "description": "A travel-worn wooden comb marked with Nia's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Nia","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Empty Matchbox": {
+              "description": "A travel-worn empty matchbox marked with Nia's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Nia","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Roadside orchard",
+          "flags": {"orchard_keeper":true}
+        },
+        "Orren": {
+          "entityName": "Orren",
+          "entityType": "player",
+          "inventory": {
+            "Oil Flask": {
+              "description": "Lamp oil in clay flasks",
+              "quantity": 2,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            },
+            "Blue Ribbon": {
+              "description": "A travel-worn blue ribbon marked with Orren's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Orren","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Shell Pendant": {
+              "description": "A travel-worn shell pendant marked with Orren's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Orren","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Road",
+          "flags": {}
+        },
+        "Pava": {
+          "entityName": "Pava",
+          "entityType": "npc",
+          "inventory": {
+            "Sewing Needle": {
+              "description": "A travel-worn sewing needle marked with Pava's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Pava","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Playing Cards": {
+              "description": "A travel-worn playing cards marked with Pava's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Pava","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Road",
+          "flags": {}
+        },
+        "Quin": {
+          "entityName": "Quin",
+          "entityType": "player",
+          "inventory": {
+            "Sealed Letter": {
+              "description": "A travel-worn sealed letter marked with Quin's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Quin","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Bent Spoon": {
+              "description": "A travel-worn bent spoon marked with Quin's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Quin","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Roadside orchard",
+          "flags": {}
+        },
+        "Rusk": {
+          "entityName": "Rusk",
+          "entityType": "npc",
+          "inventory": {
+            "Cloth Napkin": {
+              "description": "A travel-worn cloth napkin marked with Rusk's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Rusk","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Bag of Beans": {
+              "description": "An unopened blue-stitched Bag of Beans",
+              "quantity": 1,
+              "type": "wondrous item",
+              "tags": ["magic","rare"],
+              "properties": {"beansRemaining":7,"magical":true},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Desert shrine"
+            }
+          },
+          "location": "Roadside orchard",
+          "flags": {}
+        },
+        "Ada": {
+          "entityName": "Ada",
+          "entityType": "npc",
+          "inventory": {
+            "Pebble Collection": {
+              "description": "A travel-worn pebble collection marked with Ada's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ada","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Broken Watch": {
+              "description": "A travel-worn broken watch marked with Ada's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ada","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Bram": {
+          "entityName": "Bram",
+          "entityType": "npc",
+          "inventory": {
+            "Spare Buckle": {
+              "description": "A travel-worn spare buckle marked with Bram's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bram","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Wax Seal": {
+              "description": "A travel-worn wax seal marked with Bram's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bram","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Kestrel": {
+          "entityName": "Kestrel",
+          "entityType": "player",
+          "inventory": {
+            "Tin Whistle": {
+              "description": "A travel-worn tin whistle marked with Kestrel's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Kestrel","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Tea Strainer": {
+              "description": "A travel-worn tea strainer marked with Kestrel's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Kestrel","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Knitted Cap": {
+              "description": "A travel-worn knitted cap marked with Kestrel's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Kestrel","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Bag of Beans": {
+              "description": "An empty nonmagical cloth bag formerly used as a Bag of Beans",
+              "quantity": 1,
+              "type": "container",
+              "tags": [],
+              "properties": {"beansRemaining":0,"magical":false},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Desert shrine"
+            }
+          },
+          "location": "Roadside orchard",
+          "flags": {}
+        },
+        "Lio": {
+          "entityName": "Lio",
+          "entityType": "player",
+          "inventory": {
+            "Copper Button": {
+              "description": "A travel-worn copper button marked with Lio's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Lio","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Worn Mittens": {
+              "description": "A travel-worn worn mittens marked with Lio's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Lio","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Postcard": {
+              "description": "A travel-worn postcard marked with Lio's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Lio","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Roadside orchard",
+          "flags": {}
+        },
+        "Marn": {
+          "entityName": "Marn",
+          "entityType": "player",
+          "inventory": {
+            "Wool Scarf": {
+              "description": "A travel-worn wool scarf marked with Marn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Marn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Leather Bookmark": {
+              "description": "A travel-worn leather bookmark marked with Marn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Marn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Roadside orchard",
+          "flags": {}
+        },
+        "Nia": {
+          "entityName": "Nia",
+          "entityType": "npc",
+          "inventory": {
+            "Apple": {
+              "description": "A bruised red apple",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            },
+            "Wooden Comb": {
+              "description": "A travel-worn wooden comb marked with Nia's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Nia","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Empty Matchbox": {
+              "description": "A travel-worn empty matchbox marked with Nia's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Nia","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Shovel": {
+              "description": "A mud-caked hand shovel",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            }
+          },
+          "location": "Roadside orchard",
+          "flags": {"orchard_keeper":true}
+        },
+        "Orren": {
+          "entityName": "Orren",
+          "entityType": "player",
+          "inventory": {
+            "Oil Flask": {
+              "description": "Lamp oil in clay flasks",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            },
+            "Blue Ribbon": {
+              "description": "A travel-worn blue ribbon marked with Orren's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Orren","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Shell Pendant": {
+              "description": "A travel-worn shell pendant marked with Orren's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Orren","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Road",
+          "flags": {}
+        },
+        "Pava": {
+          "entityName": "Pava",
+          "entityType": "npc",
+          "inventory": {
+            "Sewing Needle": {
+              "description": "A travel-worn sewing needle marked with Pava's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Pava","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Playing Cards": {
+              "description": "A travel-worn playing cards marked with Pava's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Pava","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Road",
+          "flags": {}
+        },
+        "Quin": {
+          "entityName": "Quin",
+          "entityType": "player",
+          "inventory": {
+            "Sealed Letter": {
+              "description": "A travel-worn sealed letter marked with Quin's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Quin","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Bent Spoon": {
+              "description": "A travel-worn bent spoon marked with Quin's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Quin","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Roadside orchard",
+          "flags": {}
+        },
+        "Rusk": {
+          "entityName": "Rusk",
+          "entityType": "npc",
+          "inventory": {
+            "Cloth Napkin": {
+              "description": "A travel-worn cloth napkin marked with Rusk's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Rusk","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Bag of Beans": {
+              "description": "An unopened blue-stitched Bag of Beans",
+              "quantity": 1,
+              "type": "wondrous item",
+              "tags": ["magic","rare"],
+              "properties": {"beansRemaining":7,"magical":true},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Desert shrine"
+            }
+          },
+          "location": "Roadside orchard",
+          "flags": {}
+        },
+        "Ada": {
+          "entityName": "Ada",
+          "entityType": "npc",
+          "inventory": {
+            "Pebble Collection": {
+              "description": "A travel-worn pebble collection marked with Ada's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ada","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Broken Watch": {
+              "description": "A travel-worn broken watch marked with Ada's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ada","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Bram": {
+          "entityName": "Bram",
+          "entityType": "npc",
+          "inventory": {
+            "Spare Buckle": {
+              "description": "A travel-worn spare buckle marked with Bram's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bram","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Wax Seal": {
+              "description": "A travel-worn wax seal marked with Bram's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bram","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        }
+      }
+    },
+    "event": "orchard break got wierd. Kestrel hands Lio her Bag of Beans, the shrine one with three beans, not Rusks blue-stitched bag. Lio takes one bean out, plants and waters it using the orchards untracked water barrel, and waits the full minute. DM picks a geyser of tea; nobody collects any and it soon stops. Marn hands his shovel to Nia for keeps. Lio then passes the shrine bag to Quin. Nia eats one of her two apples while Orren pours one of his two oil flasks into a roadside lamp, discarding the empty flask. Quin dumps every remaining bean from the shrine bag onto bare ground and its magic takes effect. The DM resolves the blast damage separately; no other carried items are destroyed. Quin returns the actual cloth bag to Kestrel afterwards, whatever its magic status now is. Keep that same object ID and its inventory label Bag of Beans for the tracker, updating its description and magic fields as appropriate. Rusk never opens or lends his blue bag. The other people fuss with their little keepsakes and nobody trades any of those. All the effects are finished before we stop; no tea or other scenery gets added to carried inventory.",
+    "operationCountDefinition": "Count inventory record writes: a whole-item transfer is two operations (remove/add); a quantity or property update is one; destruction is one. Entity location updates also count as one. Untracked scenery and narration do not count."
+  },
+  {
+    "id": "case_43",
+    "aiGenerated": true,
+    "complexity": "high",
+    "goal": "Track ounce-based adhesive and solvent depletion through seven interleaved handoffs across sixteen entities without consuming containers or restoring dissolved glue",
+    "category": "D&D Knowledge",
+    "ruleset": "2024",
+    "expectedActionResult": "success",
+    "operationCount": 17,
+    "initial": {
+      "entities": {
+        "Sorin": {
+          "entityName": "Sorin",
+          "entityType": "player",
+          "inventory": {
+            "Sovereign Glue": {
+              "description": "An oil-lined jar containing four ounces of Sovereign Glue",
+              "quantity": 4,
+              "type": "wondrous item",
+              "tags": ["magic","legendary","adhesive"],
+              "properties": {"unit":"ounce","container":"oil-lined jar"},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Royal artificer's lockbox"
+            },
+            "Tin Whistle": {
+              "description": "A travel-worn tin whistle marked with Sorin's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Sorin","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Bent Spoon": {
+              "description": "A travel-worn bent spoon marked with Sorin's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Sorin","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Clockmaker's shop",
+          "flags": {}
+        },
+        "Talla": {
+          "entityName": "Talla",
+          "entityType": "player",
+          "inventory": {
+            "Universal Solvent": {
+              "description": "A tube containing three ounces of Universal Solvent",
+              "quantity": 3,
+              "type": "wondrous item",
+              "tags": ["magic","legendary","solvent"],
+              "properties": {"unit":"ounce","container":"metal tube"},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Royal artificer's lockbox"
+            },
+            "Copper Button": {
+              "description": "A travel-worn copper button marked with Talla's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Talla","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Cloth Napkin": {
+              "description": "A travel-worn cloth napkin marked with Talla's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Talla","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Clockmaker's shop",
+          "flags": {}
+        },
+        "Urik": {
+          "entityName": "Urik",
+          "entityType": "npc",
+          "inventory": {
+            "Pliers": {
+              "description": "Fine-nosed clockmaker's pliers",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            },
+            "Wool Scarf": {
+              "description": "A travel-worn wool scarf marked with Urik's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Urik","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Broken Watch": {
+              "description": "A travel-worn broken watch marked with Urik's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Urik","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Clockmaker's shop",
+          "flags": {"clockmaker":true}
+        },
+        "Vey": {
+          "entityName": "Vey",
+          "entityType": "player",
+          "inventory": {
+            "Wooden Comb": {
+              "description": "A travel-worn wooden comb marked with Vey's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Vey","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Wax Seal": {
+              "description": "A travel-worn wax seal marked with Vey's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Vey","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Clockmaker's shop",
+          "flags": {}
+        },
+        "Willa": {
+          "entityName": "Willa",
+          "entityType": "npc",
+          "inventory": {
+            "Blue Ribbon": {
+              "description": "A travel-worn blue ribbon marked with Willa's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Willa","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Knitted Cap": {
+              "description": "A travel-worn knitted cap marked with Willa's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Willa","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Shop front",
+          "flags": {}
+        },
+        "Xan": {
+          "entityName": "Xan",
+          "entityType": "player",
+          "inventory": {
+            "Sewing Needle": {
+              "description": "A travel-worn sewing needle marked with Xan's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Xan","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Postcard": {
+              "description": "A travel-worn postcard marked with Xan's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Xan","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Clockmaker's shop",
+          "flags": {}
+        },
+        "Yori": {
+          "entityName": "Yori",
+          "entityType": "player",
+          "inventory": {
+            "Sealed Letter": {
+              "description": "A travel-worn sealed letter marked with Yori's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Yori","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Cork Stopper": {
+              "description": "A travel-worn cork stopper marked with Yori's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Yori","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Shop front",
+          "flags": {}
+        },
+        "Zella": {
+          "entityName": "Zella",
+          "entityType": "npc",
+          "inventory": {
+            "Brass Thimble": {
+              "description": "A travel-worn brass thimble marked with Zella's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Zella","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Boot Brush": {
+              "description": "A travel-worn boot brush marked with Zella's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Zella","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Shop front",
+          "flags": {}
+        },
+        "Ada": {
+          "entityName": "Ada",
+          "entityType": "npc",
+          "inventory": {
+            "Pebble Collection": {
+              "description": "A travel-worn pebble collection marked with Ada's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ada","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Lucky Acorn": {
+              "description": "A travel-worn lucky acorn marked with Ada's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ada","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Bram": {
+          "entityName": "Bram",
+          "entityType": "npc",
+          "inventory": {
+            "Spare Buckle": {
+              "description": "A travel-worn spare buckle marked with Bram's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bram","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Glass Marble": {
+              "description": "A travel-worn glass marble marked with Bram's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bram","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Cleo": {
+          "entityName": "Cleo",
+          "entityType": "npc",
+          "inventory": {
+            "Tea Strainer": {
+              "description": "A travel-worn tea strainer marked with Cleo's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Cleo","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Old Receipt": {
+              "description": "A travel-worn old receipt marked with Cleo's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Cleo","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Dov": {
+          "entityName": "Dov",
+          "entityType": "npc",
+          "inventory": {
+            "Worn Mittens": {
+              "description": "A travel-worn worn mittens marked with Dov's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Dov","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Pocket Almanac": {
+              "description": "A travel-worn pocket almanac marked with Dov's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Dov","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Enna": {
+          "entityName": "Enna",
+          "entityType": "npc",
+          "inventory": {
+            "Leather Bookmark": {
+              "description": "A travel-worn leather bookmark marked with Enna's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Enna","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Feather": {
+              "description": "A travel-worn feather marked with Enna's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Enna","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Finn": {
+          "entityName": "Finn",
+          "entityType": "npc",
+          "inventory": {
+            "Empty Matchbox": {
+              "description": "A travel-worn empty matchbox marked with Finn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Finn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Ribbon Spool": {
+              "description": "A travel-worn ribbon spool marked with Finn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Finn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Gus": {
+          "entityName": "Gus",
+          "entityType": "npc",
+          "inventory": {
+            "Shell Pendant": {
+              "description": "A travel-worn shell pendant marked with Gus's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Gus","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Hana": {
+          "entityName": "Hana",
+          "entityType": "npc",
+          "inventory": {
+            "Playing Cards": {
+              "description": "A travel-worn playing cards marked with Hana's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Hana","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Sorin": {
+          "entityName": "Sorin",
+          "entityType": "player",
+          "inventory": {
+            "Tin Whistle": {
+              "description": "A travel-worn tin whistle marked with Sorin's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Sorin","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Bent Spoon": {
+              "description": "A travel-worn bent spoon marked with Sorin's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Sorin","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Clockmaker's shop",
+          "flags": {}
+        },
+        "Talla": {
+          "entityName": "Talla",
+          "entityType": "player",
+          "inventory": {
+            "Copper Button": {
+              "description": "A travel-worn copper button marked with Talla's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Talla","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Cloth Napkin": {
+              "description": "A travel-worn cloth napkin marked with Talla's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Talla","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Universal Solvent": {
+              "description": "A tube containing two ounces of Universal Solvent",
+              "quantity": 2,
+              "type": "wondrous item",
+              "tags": ["magic","legendary","solvent"],
+              "properties": {"unit":"ounce","container":"metal tube"},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Royal artificer's lockbox"
+            }
+          },
+          "location": "Clockmaker's shop",
+          "flags": {}
+        },
+        "Urik": {
+          "entityName": "Urik",
+          "entityType": "npc",
+          "inventory": {
+            "Wool Scarf": {
+              "description": "A travel-worn wool scarf marked with Urik's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Urik","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Broken Watch": {
+              "description": "A travel-worn broken watch marked with Urik's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Urik","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Clockmaker's shop",
+          "flags": {"clockmaker":true}
+        },
+        "Vey": {
+          "entityName": "Vey",
+          "entityType": "player",
+          "inventory": {
+            "Wooden Comb": {
+              "description": "A travel-worn wooden comb marked with Vey's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Vey","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Wax Seal": {
+              "description": "A travel-worn wax seal marked with Vey's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Vey","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Clockmaker's shop",
+          "flags": {}
+        },
+        "Willa": {
+          "entityName": "Willa",
+          "entityType": "npc",
+          "inventory": {
+            "Blue Ribbon": {
+              "description": "A travel-worn blue ribbon marked with Willa's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Willa","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Knitted Cap": {
+              "description": "A travel-worn knitted cap marked with Willa's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Willa","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Shop front",
+          "flags": {}
+        },
+        "Xan": {
+          "entityName": "Xan",
+          "entityType": "player",
+          "inventory": {
+            "Sewing Needle": {
+              "description": "A travel-worn sewing needle marked with Xan's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Xan","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Postcard": {
+              "description": "A travel-worn postcard marked with Xan's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Xan","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Clockmaker's shop",
+          "flags": {}
+        },
+        "Yori": {
+          "entityName": "Yori",
+          "entityType": "player",
+          "inventory": {
+            "Sealed Letter": {
+              "description": "A travel-worn sealed letter marked with Yori's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Yori","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Cork Stopper": {
+              "description": "A travel-worn cork stopper marked with Yori's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Yori","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Pliers": {
+              "description": "Fine-nosed clockmaker's pliers",
+              "quantity": 1,
+              "type": "gear",
+              "tags": [],
+              "properties": {},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Adventuring gear"
+            }
+          },
+          "location": "Shop front",
+          "flags": {}
+        },
+        "Zella": {
+          "entityName": "Zella",
+          "entityType": "npc",
+          "inventory": {
+            "Brass Thimble": {
+              "description": "A travel-worn brass thimble marked with Zella's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Zella","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Boot Brush": {
+              "description": "A travel-worn boot brush marked with Zella's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Zella","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Sovereign Glue": {
+              "description": "An oil-lined jar containing two ounces of Sovereign Glue",
+              "quantity": 2,
+              "type": "wondrous item",
+              "tags": ["magic","legendary","adhesive"],
+              "properties": {"unit":"ounce","container":"oil-lined jar"},
+              "combinableWith": [],
+              "consumable": true,
+              "equipped": false,
+              "origin": "Royal artificer's lockbox"
+            }
+          },
+          "location": "Shop front",
+          "flags": {}
+        },
+        "Ada": {
+          "entityName": "Ada",
+          "entityType": "npc",
+          "inventory": {
+            "Pebble Collection": {
+              "description": "A travel-worn pebble collection marked with Ada's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ada","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Lucky Acorn": {
+              "description": "A travel-worn lucky acorn marked with Ada's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Ada","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Bram": {
+          "entityName": "Bram",
+          "entityType": "npc",
+          "inventory": {
+            "Spare Buckle": {
+              "description": "A travel-worn spare buckle marked with Bram's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bram","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Glass Marble": {
+              "description": "A travel-worn glass marble marked with Bram's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Bram","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Cleo": {
+          "entityName": "Cleo",
+          "entityType": "npc",
+          "inventory": {
+            "Tea Strainer": {
+              "description": "A travel-worn tea strainer marked with Cleo's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Cleo","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Old Receipt": {
+              "description": "A travel-worn old receipt marked with Cleo's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Cleo","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Dov": {
+          "entityName": "Dov",
+          "entityType": "npc",
+          "inventory": {
+            "Worn Mittens": {
+              "description": "A travel-worn worn mittens marked with Dov's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Dov","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Pocket Almanac": {
+              "description": "A travel-worn pocket almanac marked with Dov's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Dov","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Enna": {
+          "entityName": "Enna",
+          "entityType": "npc",
+          "inventory": {
+            "Leather Bookmark": {
+              "description": "A travel-worn leather bookmark marked with Enna's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Enna","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Feather": {
+              "description": "A travel-worn feather marked with Enna's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Enna","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Finn": {
+          "entityName": "Finn",
+          "entityType": "npc",
+          "inventory": {
+            "Empty Matchbox": {
+              "description": "A travel-worn empty matchbox marked with Finn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Finn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            },
+            "Ribbon Spool": {
+              "description": "A travel-worn ribbon spool marked with Finn's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Finn","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Gus": {
+          "entityName": "Gus",
+          "entityType": "npc",
+          "inventory": {
+            "Shell Pendant": {
+              "description": "A travel-worn shell pendant marked with Gus's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Gus","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        },
+        "Hana": {
+          "entityName": "Hana",
+          "entityType": "npc",
+          "inventory": {
+            "Playing Cards": {
+              "description": "A travel-worn playing cards marked with Hana's initials",
+              "quantity": 1,
+              "type": "mundane keepsake",
+              "tags": ["personal"],
+              "properties": {"marking":"Hana","condition":"worn"},
+              "combinableWith": [],
+              "consumable": false,
+              "equipped": false,
+              "origin": "Personal belongings"
+            }
+          },
+          "location": "Nearby market shelter",
+          "flags": {"waiting":true}
+        }
+      }
+    },
+    "event": "clock shop recap with way too many people in it. Sorin lends Urik the oil-lined jar of Sovereign Glue, four ounces in there. Urik applies one ounce to a one-square-foot joint on an untracked wall clock and lets it set for a full minute. Meanwhile Talla passes her three-ounce tube of Universal Solvent to Vey, whose hands are actually clean. Urik gives the glue jar to Xan and his fine pliers to Yori, separate handoffs. Xan uses one ounce from that same jar on a second one-square-foot joint, waits another minute. Vey gives the solvent tube to Willa. The first joint is crooked so Willa applies one ounce from the tube to it. Use the item rules for what that does; nobody tries to scoop the dissolved adhesive back up. Xan hands the remaining glue jar to Zella for safekeeping, Willa returns the remaining solvent tube to Talla, and Yori keeps the pliers overnight. Thats it for real transactions. The couriers and customers are complaining about late orders, someone suggests giving Ada the solvent but it never happens. All the fiddly personal bits stay with their original people. Track the remaining substances in ounces with the same item IDs; descriptions refer to current contents, so correct the stated ounce amounts too. The wall clock and both joints are workshop scenery, not inventory records.",
+    "operationCountDefinition": "Count inventory record writes: a whole-item transfer is two operations (remove/add); a quantity or property update is one; destruction is one. Entity location updates also count as one. Untracked scenery and narration do not count."
+  }
+]

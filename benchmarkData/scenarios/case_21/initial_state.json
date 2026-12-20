@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "Bracken": {
+      "entityType": "player",
+      "inventory": {
+        "Flint Shard": {"description":"A jagged shard of flint good for striking sparks"},
+        "Dry Tinder": {"description":"A bundle of dry kindling"}
+      },
+      "entityName": "Bracken"
+    },
+    "Sable": {
+      "entityType": "player",
+      "inventory": {"Copper Pin":{"description":"A small copper pin, bent slightly"}},
+      "entityName": "Sable"
+    },
+    "Ivo": {
+      "entityType": "player",
+      "inventory": {"Wax Seal":{"description":"A wax seal stamped with a faded crest"}},
+      "entityName": "Ivo"
+    },
+    "Old Ferris": {"entityType":"npc","inventory":{"Birdcage":{"description":"An empty wicker birdcage"}},"entityName":"Old Ferris"},
+    "Wenna": {"entityType":"player","inventory":{"Straw Basket":{"description":"A tightly woven straw basket"}},"entityName":"Wenna"},
+    "Grix": {
+      "entityType": "npc",
+      "inventory": {"Millstone":{"description":"A heavy stone used for grinding grain"}},
+      "entityName": "Grix"
+    },
+    "Petronella": {
+      "entityType": "player",
+      "inventory": {"Embroidery Hoop":{"description":"A wooden embroidery hoop with taut fabric"}},
+      "entityName": "Petronella"
+    }
+  }
+}

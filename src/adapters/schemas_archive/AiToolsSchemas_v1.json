@@ -1,0 +1,189 @@
+{
+  "storageToolsVersion": 1,
+  "openai_tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "GetAllPlayers",
+        "description": "Returns a list of all player IDs currently in the storage system.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetAllNPCs",
+        "description": "Returns a list of all NPC IDs currently in the storage system.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "AddEntity",
+        "description": "Add a new player or NPC with an empty inventory. Use ONLY when the scenario explicitly states that a new entity appears, enters, or joins the playable environment. Do not use this to recover from a misspelled or unknown entity ID.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityType": {
+              "type": "string",
+              "enum": ["players", "NPCs"],
+              "description": "Whether the new entity is a player or an NPC."
+            },
+            "entityId": {
+              "type": "string",
+              "description": "The exact ID of the explicitly introduced player or NPC."
+            }
+          },
+          "required": ["entityType", "entityId"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "RemoveEntity",
+        "description": "Remove an existing player or NPC and their complete inventory. Use ONLY when the scenario explicitly states that the entity dies, permanently leaves, disappears from, or is removed from the playable environment. Do not use this for temporary absence or to repair another operation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityType": {
+              "type": "string",
+              "enum": ["players", "NPCs"],
+              "description": "Whether the entity being removed is a player or an NPC."
+            },
+            "entityId": {
+              "type": "string",
+              "description": "The exact ID of the explicitly removed player or NPC."
+            }
+          },
+          "required": ["entityType", "entityId"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetPlayerInventory",
+        "description": "Returns the inventory items of a specific player.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "player_id": {
+              "type": "string",
+              "description": "The ID of the player whose inventory you want to get."
+            }
+          },
+          "required": ["player_id"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetNPCInventory",
+        "description": "Returns the inventory items of a specific NPC.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "npc_id": {
+              "type": "string",
+              "description": "The ID of the NPC whose inventory you want to get."
+            }
+          },
+          "required": ["npc_id"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetItemDetails",
+        "description": "Get detailed description of a specific item belonging to an entity.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityType": {
+              "type": "string",
+              "enum": ["players", "NPCs"],
+              "description": "Whether the entity is a player or an NPC."
+            },
+            "entityId": {
+              "type": "string",
+              "description": "The ID of the entity (player or NPC)."
+            },
+            "itemName": {
+              "type": "string",
+              "description": "The exact name of the item."
+            }
+          },
+          "required": ["entityType", "entityId", "itemName"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "AddItem",
+        "description": "Add an item to an existing player's or NPC's inventory. This does not create entities; use AddEntity only when the scenario explicitly introduces one.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityType": {
+              "type": "string",
+              "enum": ["players", "NPCs"],
+              "description": "Whether the entity is a player or an NPC."
+            },
+            "entityId": {
+              "type": "string",
+              "description": "The ID of the entity (player or NPC) receiving the item."
+            },
+            "itemName": {
+              "type": "string",
+              "description": "The name of the item being added."
+            },
+            "itemDescription": {
+              "type": "string",
+              "description": "Detailed description of the item."
+            }
+          },
+          "required": ["entityType", "entityId", "itemName", "itemDescription"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "RemoveItem",
+        "description": "Remove an item from a player's or NPC's inventory.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityType": {
+              "type": "string",
+              "enum": ["players", "NPCs"],
+              "description": "Whether the entity is a player or an NPC."
+            },
+            "entityId": {
+              "type": "string",
+              "description": "The ID of the entity losing the item."
+            },
+            "itemName": {
+              "type": "string",
+              "description": "The exact name of the item to remove."
+            }
+          },
+          "required": ["entityType", "entityId", "itemName"]
+        }
+      }
+    }
+  ]
+}

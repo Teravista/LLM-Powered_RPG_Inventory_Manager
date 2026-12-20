@@ -1,0 +1,17 @@
+{
+  "entities": {
+    "Kestrel": {
+      "entityType": "player",
+      "inventory": {"Chainmail Vest":{"description":"A vest of interlocking iron rings","equipped":false}},
+      "entityName": "Kestrel"
+    },
+    "Denna": {
+      "entityType": "player",
+      "inventory": {"Copper Kettle":{"description":"A dented copper kettle for boiling water"}},
+      "entityName": "Denna"
+    },
+    "Oskar": {"entityType":"player","inventory":{"Tin Cup":{"description":"A dented tin cup, well used"}},"entityName":"Oskar"},
+    "Old Villem": {"entityType":"npc","inventory":{"Lute":{"description":"A well-tuned wooden lute"}},"entityName":"Old Villem"},
+    "Bram": {"entityType":"npc","inventory":{"Sling":{"description":"A leather hunting sling"}},"entityName":"Bram"}
+  }
+}

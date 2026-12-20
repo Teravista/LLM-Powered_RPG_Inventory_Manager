@@ -1,0 +1,1 @@
+Thorin encounters a locked door and attempts to unlock it using his Thieves' Tools. Update the inventory.

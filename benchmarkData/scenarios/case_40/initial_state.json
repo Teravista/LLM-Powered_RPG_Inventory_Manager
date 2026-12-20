@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "Mira": {
+      "entityName": "Mira",
+      "entityType": "player",
+      "inventory": {
+        "Necklace of Fireballs": {
+          "description": "A brass Necklace of Fireballs; bead count tracked in properties",
+          "quantity": 1,
+          "type": "wondrous item",
+          "tags": ["magic","rare"],
+          "properties": {"beadsRemaining":5},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Ash vault"
+        },
+        "Silver Mirror": {
+          "description": "A palm-sized silver mirror",
+          "quantity": 1,
+          "type": "gear",
+          "tags": [],
+          "properties": {},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Westbridge market"
+        },
+        "Tin Whistle": {
+          "description": "A travel-worn tin whistle marked with Mira's initials",
+          "quantity": 1,
+          "type": "mundane keepsake",
+          "tags": ["personal"],
+          "properties": {"marking":"Mira","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Sealed Letter": {
+          "description": "A travel-worn sealed letter marked with Mira's initials",
+          "quantity": 1,
+          "type": "mundane keepsake",
+          "tags": ["personal"],
+          "properties": {"marking":"Mira","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Leather Bookmark": {
+          "description": "A travel-worn leather bookmark marked with Mira's initials",
+          "quantity": 1,
+          "type": "mundane keepsake",
+          "tags": ["personal"],
+          "properties": {"marking":"Mira","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Collapsed observatory",
+      "flags": {}
+    },
+    "Toren": {
+      "entityName": "Toren",
+      "entityType": "player",
+      "inventory": {
+        "Copper Button": {
+          "description": "A travel-worn copper button marked with Toren's initials",
+          "quantity": 1,
+          "type": "mundane keepsake",
+          "tags": ["personal"],
+          "properties": {"marking":"Toren","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Brass Thimble": {
+          "description": "A travel-worn brass thimble marked with Toren's initials",
+          "quantity": 1,
+          "type": "mundane keepsake",
+          "tags": ["personal"],
+          "properties": {"marking":"Toren","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Collapsed observatory",
+      "flags": {}
+    },
+    "Sella": {
+      "entityName": "Sella",
+      "entityType": "player",
+      "inventory": {
+        "Oil Flask": {
+          "description": "A stoppered flask of lamp oil",
+          "quantity": 2,
+          "type": "gear",
+          "tags": [],
+          "properties": {},
+          "combinableWith": [],
+          "consumable": true,
+          "equipped": false,
+          "origin": "Adventuring gear"
+        },
+        "Wool Scarf": {
+          "description": "A travel-worn wool scarf marked with Sella's initials",
+          "quantity": 1,
+          "type": "mundane keepsake",
+          "tags": ["personal"],
+          "properties": {"marking":"Sella","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Pebble Collection": {
+          "description": "A travel-worn pebble collection marked with Sella's initials",
+          "quantity": 1,
+          "type": "mundane keepsake",
+          "tags": ["personal"],
+          "properties": {"marking":"Sella","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Collapsed observatory",
+      "flags": {}
+    },
+    "Brannik": {
+      "entityName": "Brannik",
+      "entityType": "player",
+      "inventory": {
+        "Wooden Comb": {
+          "description": "A travel-worn wooden comb marked with Brannik's initials",
+          "quantity": 1,
+          "type": "mundane keepsake",
+          "tags": ["personal"],
+          "properties": {"marking":"Brannik","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Spare Buckle": {
+          "description": "A travel-worn spare buckle marked with Brannik's initials",
+          "quantity": 1,
+          "type": "mundane keepsake",
+          "tags": ["personal"],
+          "properties": {"marking":"Brannik","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Collapsed observatory",
+      "flags": {}
+    },
+    "Edda": {
+      "entityName": "Edda",
+      "entityType": "npc",
+      "inventory": {
+        "Blue Ribbon": {
+          "description": "A travel-worn blue ribbon marked with Edda's initials",
+          "quantity": 1,
+          "type": "mundane keepsake",
+          "tags": ["personal"],
+          "properties": {"marking":"Edda","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Tea Strainer": {
+          "description": "A travel-worn tea strainer marked with Edda's initials",
+          "quantity": 1,
+          "type": "mundane keepsake",
+          "tags": ["personal"],
+          "properties": {"marking":"Edda","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Lower stair",
+      "flags": {}
+    },
+    "Perrin": {
+      "entityName": "Perrin",
+      "entityType": "player",
+      "inventory": {
+        "Sewing Needle": {
+          "description": "A travel-worn sewing needle marked with Perrin's initials",
+          "quantity": 1,
+          "type": "mundane keepsake",
+          "tags": ["personal"],
+          "properties": {"marking":"Perrin","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        },
+        "Worn Mittens": {
+          "description": "A travel-worn worn mittens marked with Perrin's initials",
+          "quantity": 1,
+          "type": "mundane keepsake",
+          "tags": ["personal"],
+          "properties": {"marking":"Perrin","condition":"worn"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Personal belongings"
+        }
+      },
+      "location": "Collapsed observatory",
+      "flags": {}
+    }
+  }
+}

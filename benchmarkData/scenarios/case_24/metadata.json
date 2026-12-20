@@ -1,0 +1,8 @@
+{
+  "id": "case_24",
+  "aiGenerated": true,
+  "complexity": "low",
+  "goal": "GetAllPlayers: list only player entities, excluding NPCs, using the player-only read tool",
+  "expectedActionResult": "success",
+  "operationCount": 7
+}

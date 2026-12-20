@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "Nessa": {
+      "entityName": "Nessa",
+      "entityType": "npc",
+      "inventory": {
+        "Pearl": {
+          "description": "A pale pearl with a small grey fleck near one end",
+          "quantity": 1,
+          "type": "gemstone",
+          "tags": ["gem"],
+          "properties": {"valueGp":100},
+          "combinableWith": [],
+          "equipped": false,
+          "origin": "Nessa's family keepsake"
+        },
+        "Ledger": {
+          "description": "A brown account book with flour caught in the spine",
+          "quantity": 1,
+          "type": "book",
+          "tags": ["paper","accounts"],
+          "properties": {},
+          "combinableWith": [],
+          "equipped": false,
+          "origin": "The Wayfarer's Rest",
+          "consumable": false
+        }
+      },
+      "location": "Cellar landing at the Wayfarer's Rest",
+      "flags": {}
+    },
+    "Ilan": {
+      "entityName": "Ilan",
+      "entityType": "player",
+      "inventory": {
+        "Spellbook": {
+          "description": "A blue leather spellbook with a bent brass clasp",
+          "quantity": 1,
+          "type": "book",
+          "tags": ["paper","spellbook"],
+          "properties": {
+            "spells": [
+              "Identify",
+              "Detect Magic",
+              "Mage Armor",
+              "Shield",
+              "Magic Missile",
+              "Comprehend Languages",
+              "Sleep",
+              "Feather Fall",
+              "Arcane Lock",
+              "Web"
+            ]
+          },
+          "combinableWith": [],
+          "equipped": false,
+          "origin": "Ilan's apprenticeship",
+          "consumable": false
+        }
+      },
+      "location": "Cellar landing at the Wayfarer's Rest",
+      "flags": {}
+    }
+  }
+}

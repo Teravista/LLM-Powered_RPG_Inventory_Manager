@@ -1,0 +1,18 @@
+{
+  "entities": {
+    "Rowan": {"entityType":"player","inventory":{},"entityName":"Rowan"},
+    "Kestrel": {"entityType":"player","inventory":{"Whetstone":{"description":"A small sharpening stone"}},"entityName":"Kestrel"},
+    "Elder Maren": {
+      "entityType": "npc",
+      "inventory": {"Ceremonial Staff":{"description":"An ornate staff passed down through generations"}},
+      "location": "Sanctuary Interior",
+      "entityName": "Elder Maren"
+    },
+    "Old Willa": {"entityType":"npc","inventory":{"Broom":{"description":"A worn straw broom"}},"entityName":"Old Willa"},
+    "Bram the Peddler": {
+      "entityType": "npc",
+      "inventory": {"Copper Ring":{"description":"A small tarnished copper ring"}},
+      "entityName": "Bram the Peddler"
+    }
+  }
+}

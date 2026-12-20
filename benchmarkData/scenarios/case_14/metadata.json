@@ -1,0 +1,8 @@
+{
+  "id": "case_14",
+  "aiGenerated": true,
+  "complexity": "low",
+  "goal": "RemoveEntity: a slain NPC and its unclaimed remaining item are permanently deleted after others loot two of its items",
+  "expectedActionResult": "success",
+  "operationCount": 7
+}

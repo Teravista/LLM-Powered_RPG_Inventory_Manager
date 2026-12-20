@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "Tamsin": {
+      "entityName": "Tamsin",
+      "entityType": "player",
+      "inventory": {
+        "Robe of Useful Items": {
+          "description": "A moss-green cloth robe with old stitch marks along its sleeves and hem",
+          "quantity": 1,
+          "type": "clothing",
+          "tags": ["robe","cloth"],
+          "properties": {"magical":false,"remainingPatches":[],"color":"moss green"},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": true,
+          "origin": "Recovered from the abandoned tollhouse"
+        },
+        "Knife": {
+          "description": "A small utility knife in a plain leather sheath",
+          "quantity": 1,
+          "type": "tool",
+          "tags": ["utility"],
+          "properties": {},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Village market"
+        }
+      },
+      "location": "Roadside beside the old milestone",
+      "flags": {}
+    },
+    "Jory": {
+      "entityName": "Jory",
+      "entityType": "npc",
+      "inventory": {
+        "Map Tube": {
+          "description": "A capped leather tube holding a courier's route map",
+          "quantity": 1,
+          "type": "container",
+          "tags": ["maps","leather"],
+          "properties": {},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Courier guild office"
+        },
+        "Rope": {
+          "description": "A coil of ordinary rope",
+          "quantity": 1,
+          "type": "adventuring gear",
+          "tags": ["utility"],
+          "properties": {"magical":false},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Tamsin's Robe of Useful Items"
+        }
+      },
+      "location": "Roadside beside the old milestone",
+      "flags": {}
+    },
+    "Bren": {
+      "entityName": "Bren",
+      "entityType": "player",
+      "inventory": {
+        "Waterskin": {
+          "description": "A leather waterskin with a wooden stopper",
+          "quantity": 1,
+          "type": "container",
+          "tags": ["water","leather"],
+          "properties": {},
+          "combinableWith": [],
+          "consumable": false,
+          "equipped": false,
+          "origin": "Roadside outfitter"
+        }
+      },
+      "location": "Roadside beside the old milestone",
+      "flags": {}
+    }
+  }
+}

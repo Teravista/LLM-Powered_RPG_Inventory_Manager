@@ -1,0 +1,958 @@
+[
+  {
+    "id": "case_13",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "AddEntity: create a new party member with an empty inventory before others gift him items",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 8,
+    "initial": {
+      "entities": {
+        "Valeria": {"entityType":"player","inventory":{"Spare Dagger":{"description":"A lightweight backup blade"}},"entityName":"Valeria"},
+        "Thorin": {
+          "entityType": "player",
+          "inventory": {"Trail Rations":{"description":"Enough dried food for three days"}},
+          "entityName": "Thorin"
+        },
+        "Elenwe": {"entityType":"npc","inventory":{"Cooking Pot":{"description":"A well-used iron cooking pot"}},"entityName":"Elenwe"},
+        "Aria": {"entityType":"player","inventory":{"Steel Buckler":{"description":"A sturdy round shield"}},"entityName":"Aria"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Valeria": {"entityType":"player","inventory":{},"entityName":"Valeria"},
+        "Thorin": {"entityType":"player","inventory":{},"entityName":"Thorin"},
+        "Elenwe": {"entityType":"npc","inventory":{},"entityName":"Elenwe"},
+        "Aria": {"entityType":"player","inventory":{"Steel Buckler":{"description":"A sturdy round shield"}},"entityName":"Aria"},
+        "Finn": {
+          "entityType": "player",
+          "inventory": {
+            "Spare Dagger": {"description":"A lightweight backup blade"},
+            "Cooking Pot": {"description":"A well-used iron cooking pot"}
+          },
+          "entityName": "Finn"
+        }
+      }
+    },
+    "event": "A shivering stranger named Finn stumbles into camp, having lost everything to bandits days ago, and the party takes him in as a brand new member with nothing to his name. Valeria hands Finn her Spare Dagger so he isn't defenseless, Thorin gives him his Trail Rations to eat, and Elenwe gifts him her Cooking Pot as a welcome gesture. Aria stays by the fire, uninvolved, still holding her Steel Buckler."
+  },
+  {
+    "id": "case_14",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "RemoveEntity: a slain NPC and its unclaimed remaining item are permanently deleted after others loot two of its items",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 7,
+    "initial": {
+      "entities": {
+        "Marek": {
+          "entityType": "player",
+          "inventory": {"Healing Potion":{"description":"Restores a small amount of health"}},
+          "entityName": "Marek"
+        },
+        "Sela": {"entityType":"player","inventory":{},"entityName":"Sela"},
+        "Grimtooth": {
+          "entityType": "npc",
+          "inventory": {
+            "Rusty Dagger": {"description":"A pitted, well-worn blade"},
+            "Gold Pouch": {"description":"A small pouch of stolen coins"},
+            "Chipped Shield": {"description":"A battered wooden shield, barely holding together"}
+          },
+          "entityName": "Grimtooth"
+        },
+        "Old Tomas": {
+          "entityType": "npc",
+          "inventory": {"Walking Stick":{"description":"A gnarled wooden walking stick"}},
+          "entityName": "Old Tomas"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Marek": {"entityType":"player","inventory":{"Rusty Dagger":{"description":"A pitted, well-worn blade"}},"entityName":"Marek"},
+        "Sela": {"entityType":"player","inventory":{"Gold Pouch":{"description":"A small pouch of stolen coins"}},"entityName":"Sela"},
+        "Old Tomas": {
+          "entityType": "npc",
+          "inventory": {"Walking Stick":{"description":"A gnarled wooden walking stick"}},
+          "entityName": "Old Tomas"
+        }
+      }
+    },
+    "event": "During the skirmish, Marek is wounded and quickly drinks his Healing Potion. He and Sela then strike down the goblin Grimtooth. Before Grimtooth's body fades from the world, Marek grabs the Rusty Dagger from the corpse and Sela takes the Gold Pouch; nobody wants the battered Chipped Shield, so it fades away with the rest of Grimtooth's remains as he is removed from the world entirely. Back at camp, Old Tomas continues whittling his Walking Stick, unaware of the fight."
+  },
+  {
+    "id": "case_15",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "GetEntity: read an NPC's location, then transfer her guarded item when the location matches",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 6,
+    "initial": {
+      "entities": {
+        "Rowan": {"entityType":"player","inventory":{},"entityName":"Rowan"},
+        "Kestrel": {"entityType":"player","inventory":{"Whetstone":{"description":"A small sharpening stone"}},"entityName":"Kestrel"},
+        "Elder Maren": {
+          "entityType": "npc",
+          "inventory": {"Ceremonial Staff":{"description":"An ornate staff passed down through generations"}},
+          "location": "Sanctuary Interior",
+          "entityName": "Elder Maren"
+        },
+        "Old Willa": {"entityType":"npc","inventory":{"Broom":{"description":"A worn straw broom"}},"entityName":"Old Willa"},
+        "Bram the Peddler": {
+          "entityType": "npc",
+          "inventory": {"Copper Ring":{"description":"A small tarnished copper ring"}},
+          "entityName": "Bram the Peddler"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Rowan": {
+          "entityType": "player",
+          "inventory": {"Ceremonial Staff":{"description":"An ornate staff passed down through generations"}},
+          "entityName": "Rowan"
+        },
+        "Kestrel": {
+          "entityType": "player",
+          "inventory": {"Copper Ring":{"description":"A small tarnished copper ring"}},
+          "entityName": "Kestrel"
+        },
+        "Elder Maren": {"entityType":"npc","inventory":{},"location":"Sanctuary Interior","entityName":"Elder Maren"},
+        "Old Willa": {"entityType":"npc","inventory":{"Broom":{"description":"A worn straw broom"}},"entityName":"Old Willa"},
+        "Bram the Peddler": {
+          "entityType": "npc",
+          "inventory": {"Whetstone":{"description":"A small sharpening stone"}},
+          "entityName": "Bram the Peddler"
+        }
+      }
+    },
+    "event": "First call GetEntity for Elder Maren and read her location. If the returned location is Sanctuary Interior, transfer her Ceremonial Staff to Rowan; if it is any other location, do not transfer it. Meanwhile, Kestrel trades her Whetstone to Bram the Peddler for his Copper Ring. Old Willa continues sweeping with her Broom and is not involved."
+  },
+  {
+    "id": "case_16",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "ListItems: identify which of an NPC's items is a torch by name alone, without needing full item details",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 8,
+    "initial": {
+      "entities": {
+        "Garrick": {
+          "entityType": "npc",
+          "inventory": {
+            "Iron Torch": {"description":"A pitch-soaked torch ready to be lit"},
+            "Coil of Rope": {"description":"A long coil of hemp rope"},
+            "Waterskin": {"description":"A leather pouch for carrying water"}
+          },
+          "entityName": "Garrick"
+        },
+        "Elyra": {"entityType":"player","inventory":{},"entityName":"Elyra"},
+        "Dain": {
+          "entityType": "player",
+          "inventory": {"Bronze Compass":{"description":"A tarnished compass that still points true"}},
+          "entityName": "Dain"
+        },
+        "Sella": {
+          "entityType": "player",
+          "inventory": {"Leather Map Case":{"description":"A weathered case for protecting maps"}},
+          "entityName": "Sella"
+        },
+        "Old Rurik": {
+          "entityType": "npc",
+          "inventory": {"Fishing Net":{"description":"A tangled net used for catching fish"}},
+          "entityName": "Old Rurik"
+        },
+        "Pell": {"entityType":"player","inventory":{"Torn Cloak":{"description":"A cloak torn along one seam"}},"entityName":"Pell"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Garrick": {
+          "entityType": "npc",
+          "inventory": {
+            "Coil of Rope": {"description":"A long coil of hemp rope"},
+            "Waterskin": {"description":"A leather pouch for carrying water"}
+          },
+          "entityName": "Garrick"
+        },
+        "Elyra": {
+          "entityType": "player",
+          "inventory": {"Iron Torch":{"description":"A pitch-soaked torch ready to be lit"}},
+          "entityName": "Elyra"
+        },
+        "Dain": {
+          "entityType": "player",
+          "inventory": {
+            "Leather Map Case": {"description":"A weathered case for protecting maps"},
+            "Torn Cloak": {"description":"A cloak torn along one seam"}
+          },
+          "entityName": "Dain"
+        },
+        "Sella": {
+          "entityType": "player",
+          "inventory": {"Bronze Compass":{"description":"A tarnished compass that still points true"}},
+          "entityName": "Sella"
+        },
+        "Old Rurik": {
+          "entityType": "npc",
+          "inventory": {"Fishing Net":{"description":"A tangled net used for catching fish"}},
+          "entityName": "Old Rurik"
+        },
+        "Pell": {"entityType":"player","inventory":{},"entityName":"Pell"}
+      }
+    },
+    "event": "Deep in the tunnel, Elyra realizes she has no light and asks Garrick, who is loaded down with old gear, for something that can serve as a torch; he hands over whichever of his belongings is a torch without bothering to check its condition first. Meanwhile Dain and Sella settle an old trade they had been putting off: Dain gives Sella his Bronze Compass in exchange for her Leather Map Case. Pell, tired of carrying a Torn Cloak she never wears, hands it off to Dain. Old Rurik keeps mending his Fishing Net by the fire, unbothered by any of it."
+  },
+  {
+    "id": "case_17",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "GetItemQuantity: learn an entity's exact tracked arrow count before giving away all but a stated few",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 6,
+    "initial": {
+      "entities": {
+        "Sylas": {
+          "entityType": "player",
+          "inventory": {"Iron Arrows":{"description":"A bundle of iron-tipped arrows","quantity":12}},
+          "entityName": "Sylas"
+        },
+        "Branwen": {
+          "entityType": "player",
+          "inventory": {"Spare Bowstring":{"description":"A tightly wound spare bowstring"}},
+          "entityName": "Branwen"
+        },
+        "Tamsin": {"entityType":"player","inventory":{"Whetstone":{"description":"A small sharpening stone"}},"entityName":"Tamsin"},
+        "Old Gorm": {
+          "entityType": "npc",
+          "inventory": {"Walking Cane":{"description":"A sturdy cane he leans on constantly"}},
+          "entityName": "Old Gorm"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Sylas": {
+          "entityType": "player",
+          "inventory": {"Iron Arrows":{"description":"A bundle of iron-tipped arrows","quantity":3}},
+          "entityName": "Sylas"
+        },
+        "Branwen": {
+          "entityType": "player",
+          "inventory": {
+            "Whetstone": {"description":"A small sharpening stone"},
+            "Iron Arrows": {"description":"A bundle of iron-tipped arrows","quantity":9}
+          },
+          "entityName": "Branwen"
+        },
+        "Tamsin": {
+          "entityType": "player",
+          "inventory": {"Spare Bowstring":{"description":"A tightly wound spare bowstring"}},
+          "entityName": "Tamsin"
+        },
+        "Old Gorm": {
+          "entityType": "npc",
+          "inventory": {"Walking Cane":{"description":"A sturdy cane he leans on constantly"}},
+          "entityName": "Old Gorm"
+        }
+      }
+    },
+    "event": "Before the ambush, Sylas decides it's finally time to share his stockpile of Iron Arrows: he gives Branwen all but 3 of them, keeping just enough for himself. In the same moment, Tamsin offers Branwen her Whetstone in trade for Branwen's Spare Bowstring, and Branwen agrees. Old Gorm, leaning on his Walking Cane, grumbles about the delay but takes no part in any of it."
+  },
+  {
+    "id": "case_18",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "HasItem: use a true/false at-least-quantity check, not the exact count, to gate a conditional handoff",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 4,
+    "initial": {
+      "entities": {
+        "Roderick": {
+          "entityType": "player",
+          "inventory": {"Healing Potion":{"description":"Restores a small amount of health","quantity":5}},
+          "entityName": "Roderick"
+        },
+        "Wren": {"entityType":"player","inventory":{},"entityName":"Wren"},
+        "Yara": {"entityType":"player","inventory":{"Fishing Rod":{"description":"A slender bamboo fishing rod"}},"entityName":"Yara"},
+        "Corin": {
+          "entityType": "player",
+          "inventory": {"Iron Skillet":{"description":"A heavy iron skillet for cooking"}},
+          "entityName": "Corin"
+        },
+        "Old Fenwick": {"entityType":"npc","inventory":{"Pipe":{"description":"A well-worn wooden smoking pipe"}},"entityName":"Old Fenwick"},
+        "Bettina": {"entityType":"npc","inventory":{"Ball of Yarn":{"description":"A ball of soft grey yarn"}},"entityName":"Bettina"},
+        "Pip": {"entityType":"npc","inventory":{"Wooden Whistle":{"description":"A small carved wooden whistle"}},"entityName":"Pip"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Roderick": {
+          "entityType": "player",
+          "inventory": {"Healing Potion":{"description":"Restores a small amount of health","quantity":4}},
+          "entityName": "Roderick"
+        },
+        "Wren": {
+          "entityType": "player",
+          "inventory": {"Healing Potion":{"description":"Restores a small amount of health","quantity":1}},
+          "entityName": "Wren"
+        },
+        "Yara": {"entityType":"player","inventory":{},"entityName":"Yara"},
+        "Corin": {
+          "entityType": "player",
+          "inventory": {
+            "Iron Skillet": {"description":"A heavy iron skillet for cooking"},
+            "Fishing Rod": {"description":"A slender bamboo fishing rod"}
+          },
+          "entityName": "Corin"
+        },
+        "Old Fenwick": {"entityType":"npc","inventory":{"Pipe":{"description":"A well-worn wooden smoking pipe"}},"entityName":"Old Fenwick"},
+        "Bettina": {"entityType":"npc","inventory":{"Ball of Yarn":{"description":"A ball of soft grey yarn"}},"entityName":"Bettina"},
+        "Pip": {"entityType":"npc","inventory":{"Wooden Whistle":{"description":"A small carved wooden whistle"}},"entityName":"Pip"}
+      }
+    },
+    "event": "Wren twists her ankle crossing the ravine and needs medicine; Roderick agrees that if he's carrying at least 2 Healing Potion he can spare one for her, otherwise he'll need to keep them all for the trip ahead. He checks and hands one over. Meanwhile, Yara gives her spare Fishing Rod to Corin, who has always wanted one. Old Fenwick puffs on his Pipe by the fire, Bettina knits quietly with her Ball of Yarn, and Pip fidgets with his Wooden Whistle, none of them involved in either exchange."
+  },
+  {
+    "id": "case_19",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "UpdateItem: flip an owned item's equipped field in place without moving or renaming it",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 5,
+    "initial": {
+      "entities": {
+        "Kestrel": {
+          "entityType": "player",
+          "inventory": {"Chainmail Vest":{"description":"A vest of interlocking iron rings","equipped":false}},
+          "entityName": "Kestrel"
+        },
+        "Denna": {
+          "entityType": "player",
+          "inventory": {"Copper Kettle":{"description":"A dented copper kettle for boiling water"}},
+          "entityName": "Denna"
+        },
+        "Oskar": {"entityType":"player","inventory":{"Tin Cup":{"description":"A dented tin cup, well used"}},"entityName":"Oskar"},
+        "Old Villem": {"entityType":"npc","inventory":{"Lute":{"description":"A well-tuned wooden lute"}},"entityName":"Old Villem"},
+        "Bram": {"entityType":"npc","inventory":{"Sling":{"description":"A leather hunting sling"}},"entityName":"Bram"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Kestrel": {
+          "entityType": "player",
+          "inventory": {"Chainmail Vest":{"description":"A vest of interlocking iron rings","equipped":true}},
+          "entityName": "Kestrel"
+        },
+        "Denna": {"entityType":"player","inventory":{"Tin Cup":{"description":"A dented tin cup, well used"}},"entityName":"Denna"},
+        "Oskar": {
+          "entityType": "player",
+          "inventory": {"Copper Kettle":{"description":"A dented copper kettle for boiling water"}},
+          "entityName": "Oskar"
+        },
+        "Old Villem": {"entityType":"npc","inventory":{"Lute":{"description":"A well-tuned wooden lute"}},"entityName":"Old Villem"},
+        "Bram": {"entityType":"npc","inventory":{"Sling":{"description":"A leather hunting sling"}},"entityName":"Bram"}
+      }
+    },
+    "event": "As the horn sounds for battle, Kestrel finally straps on her Chainmail Vest instead of leaving it slung over her shoulder. Meanwhile, Denna trades her Copper Kettle to Oskar in exchange for his Tin Cup, both tired of carrying the wrong cookware. Old Villem strums his Lute by the fire, and Bram cleans his Sling, neither one paying attention to the trade."
+  },
+  {
+    "id": "case_20",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "TransferItem: move a partial quantity into a destination that already owns some of the item, increasing its existing count instead of overwriting it",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 6,
+    "initial": {
+      "entities": {
+        "Corwin": {
+          "entityType": "player",
+          "inventory": {"Torches":{"description":"A bundle of pitch-soaked torches","quantity":6}},
+          "entityName": "Corwin"
+        },
+        "Wynne": {
+          "entityType": "player",
+          "inventory": {"Torches":{"description":"A bundle of pitch-soaked torches","quantity":2}},
+          "entityName": "Wynne"
+        },
+        "Beck": {
+          "entityType": "player",
+          "inventory": {"Old Boots":{"description":"A pair of well-worn leather boots"}},
+          "entityName": "Beck"
+        },
+        "Ophelia": {
+          "entityType": "player",
+          "inventory": {"Rope Ladder":{"description":"A knotted rope ladder for scaling walls"}},
+          "entityName": "Ophelia"
+        },
+        "Thistle": {"entityType":"npc","inventory":{"Kettle":{"description":"A small tin kettle"}},"entityName":"Thistle"},
+        "Warrick": {"entityType":"player","inventory":{"Fishing Pole":{"description":"A long bamboo fishing pole"}},"entityName":"Warrick"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Corwin": {
+          "entityType": "player",
+          "inventory": {"Torches":{"description":"A bundle of pitch-soaked torches","quantity":2}},
+          "entityName": "Corwin"
+        },
+        "Wynne": {
+          "entityType": "player",
+          "inventory": {"Torches":{"description":"A bundle of pitch-soaked torches","quantity":6}},
+          "entityName": "Wynne"
+        },
+        "Beck": {
+          "entityType": "player",
+          "inventory": {"Rope Ladder":{"description":"A knotted rope ladder for scaling walls"}},
+          "entityName": "Beck"
+        },
+        "Ophelia": {
+          "entityType": "player",
+          "inventory": {"Old Boots":{"description":"A pair of well-worn leather boots"}},
+          "entityName": "Ophelia"
+        },
+        "Thistle": {"entityType":"npc","inventory":{"Kettle":{"description":"A small tin kettle"}},"entityName":"Thistle"},
+        "Warrick": {"entityType":"player","inventory":{"Fishing Pole":{"description":"A long bamboo fishing pole"}},"entityName":"Warrick"}
+      }
+    },
+    "event": "Corwin has been carrying six Torches this whole trip, more than he needs; he splits off four of them for Wynne, who already had two tucked away in her own pack, so they'll both have enough light for the caves ahead. Meanwhile, Beck trades his Old Boots to Ophelia for her Rope Ladder, hoping the fit is better. Thistle putters around camp with her Kettle, and Warrick keeps polishing his Fishing Pole, neither involved in either exchange."
+  },
+  {
+    "id": "case_20_1",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "TransferItem: move a partial quantity into a destination that owns none of the item yet, creating a brand-new entry there while the source keeps its remainder",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 6,
+    "initial": {
+      "entities": {
+        "Garron": {
+          "entityType": "player",
+          "inventory": {"Rope":{"description":"A coil of sturdy rope, cut into lengths as needed","quantity":10}},
+          "entityName": "Garron"
+        },
+        "Yulia": {"entityType":"player","inventory":{},"entityName":"Yulia"},
+        "Podrick": {
+          "entityType": "player",
+          "inventory": {"Old Map":{"description":"A creased map of the old trade routes"}},
+          "entityName": "Podrick"
+        },
+        "Selys": {"entityType":"player","inventory":{"Brass Key":{"description":"A small tarnished brass key"}},"entityName":"Selys"},
+        "Old Ansel": {"entityType":"npc","inventory":{"Pipe Wrench":{"description":"A heavy iron pipe wrench"}},"entityName":"Old Ansel"},
+        "Mira": {
+          "entityType": "player",
+          "inventory": {"Silver Locket":{"description":"A tiny silver locket, empty inside"}},
+          "entityName": "Mira"
+        },
+        "Tobin": {"entityType":"player","inventory":{"Chalk":{"description":"A stick of white chalk"}},"entityName":"Tobin"},
+        "Ferra": {
+          "entityType": "npc",
+          "inventory": {"Feather Duster":{"description":"A duster made of soft feathers"}},
+          "entityName": "Ferra"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Garron": {
+          "entityType": "player",
+          "inventory": {"Rope":{"description":"A coil of sturdy rope, cut into lengths as needed","quantity":7}},
+          "entityName": "Garron"
+        },
+        "Yulia": {
+          "entityType": "player",
+          "inventory": {"Rope":{"description":"A coil of sturdy rope, cut into lengths as needed","quantity":3}},
+          "entityName": "Yulia"
+        },
+        "Podrick": {"entityType":"player","inventory":{"Brass Key":{"description":"A small tarnished brass key"}},"entityName":"Podrick"},
+        "Selys": {
+          "entityType": "player",
+          "inventory": {"Old Map":{"description":"A creased map of the old trade routes"}},
+          "entityName": "Selys"
+        },
+        "Old Ansel": {"entityType":"npc","inventory":{"Pipe Wrench":{"description":"A heavy iron pipe wrench"}},"entityName":"Old Ansel"},
+        "Mira": {
+          "entityType": "player",
+          "inventory": {"Silver Locket":{"description":"A tiny silver locket, empty inside"}},
+          "entityName": "Mira"
+        },
+        "Tobin": {"entityType":"player","inventory":{"Chalk":{"description":"A stick of white chalk"}},"entityName":"Tobin"},
+        "Ferra": {
+          "entityType": "npc",
+          "inventory": {"Feather Duster":{"description":"A duster made of soft feathers"}},
+          "entityName": "Ferra"
+        }
+      }
+    },
+    "event": "Garron has ten lengths of Rope coiled at his belt; he hands three of them off to Yulia for her climb, keeping the remaining seven for himself. Meanwhile, Podrick and Selys finally swap the trinkets they've been eyeing: Podrick's Old Map for Selys's Brass Key. Old Ansel tinkers with his Pipe Wrench, Mira keeps her Silver Locket tucked away, Tobin fiddles with a stick of Chalk, and Ferra dusts the shelves with her Feather Duster, none of them part of either exchange."
+  },
+  {
+    "id": "case_20_2",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "TransferItem: transferring an entity's entire tracked quantity deletes the item entry from the source rather than leaving a zero count behind",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 6,
+    "initial": {
+      "entities": {
+        "Brannor": {
+          "entityType": "player",
+          "inventory": {"Iron Ingot":{"description":"A stack of raw iron ingots","quantity":5}},
+          "entityName": "Brannor"
+        },
+        "Cassia": {"entityType":"player","inventory":{},"entityName":"Cassia"},
+        "Dorn": {
+          "entityType": "player",
+          "inventory": {"Leather Satchel":{"description":"A worn leather satchel with a broken strap"}},
+          "entityName": "Dorn"
+        },
+        "Wick": {"entityType":"player","inventory":{"Tin Flask":{"description":"A small dented tin flask"}},"entityName":"Wick"},
+        "Old Petra": {
+          "entityType": "npc",
+          "inventory": {"Rocking Chair":{"description":"A creaky wooden rocking chair"}},
+          "entityName": "Old Petra"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Brannor": {"entityType":"player","inventory":{},"entityName":"Brannor"},
+        "Cassia": {
+          "entityType": "player",
+          "inventory": {"Iron Ingot":{"description":"A stack of raw iron ingots","quantity":5}},
+          "entityName": "Cassia"
+        },
+        "Dorn": {"entityType":"player","inventory":{"Tin Flask":{"description":"A small dented tin flask"}},"entityName":"Dorn"},
+        "Wick": {
+          "entityType": "player",
+          "inventory": {"Leather Satchel":{"description":"A worn leather satchel with a broken strap"}},
+          "entityName": "Wick"
+        },
+        "Old Petra": {
+          "entityType": "npc",
+          "inventory": {"Rocking Chair":{"description":"A creaky wooden rocking chair"}},
+          "entityName": "Old Petra"
+        }
+      }
+    },
+    "event": "Brannor decides to give Cassia all five of his Iron Ingot items, since he's switching to a lighter kit for the climb; he keeps none for himself. Meanwhile, Dorn trades his Leather Satchel to Wick for a Tin Flask, both happier with the swap. Old Petra rocks quietly in her chair, uninvolved."
+  },
+  {
+    "id": "case_20_3",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "TransferItem: reject a transfer that requests more than an entity currently holds, leaving both inventories unchanged",
+    "category": "Function Use",
+    "expectedActionResult": "failure",
+    "operationCount": 0,
+    "initial": {
+      "entities": {
+        "Halvard": {
+          "entityType": "player",
+          "inventory": {"Silver Coins":{"description":"A small stash of silver coins","quantity":4}},
+          "entityName": "Halvard"
+        },
+        "Petra": {"entityType":"player","inventory":{},"entityName":"Petra"},
+        "Godfrey": {
+          "entityType": "player",
+          "inventory": {"Fishing Net":{"description":"A tangled net used for catching fish"}},
+          "entityName": "Godfrey"
+        },
+        "Ilsa": {
+          "entityType": "player",
+          "inventory": {"Woolen Blanket":{"description":"A thick, hand-woven woolen blanket"}},
+          "entityName": "Ilsa"
+        },
+        "Old Bramwell": {
+          "entityType": "npc",
+          "inventory": {"Rusty Lantern":{"description":"A dented lantern with a cracked lens"}},
+          "entityName": "Old Bramwell"
+        },
+        "Fennimore": {"entityType":"npc","inventory":{"Straw Hat":{"description":"A wide-brimmed straw hat"}},"entityName":"Fennimore"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Halvard": {
+          "entityType": "player",
+          "inventory": {"Silver Coins":{"description":"A small stash of silver coins","quantity":4}},
+          "entityName": "Halvard"
+        },
+        "Petra": {"entityType":"player","inventory":{},"entityName":"Petra"},
+        "Godfrey": {
+          "entityType": "player",
+          "inventory": {"Fishing Net":{"description":"A tangled net used for catching fish"}},
+          "entityName": "Godfrey"
+        },
+        "Ilsa": {
+          "entityType": "player",
+          "inventory": {"Woolen Blanket":{"description":"A thick, hand-woven woolen blanket"}},
+          "entityName": "Ilsa"
+        },
+        "Old Bramwell": {
+          "entityType": "npc",
+          "inventory": {"Rusty Lantern":{"description":"A dented lantern with a cracked lens"}},
+          "entityName": "Old Bramwell"
+        },
+        "Fennimore": {"entityType":"npc","inventory":{"Straw Hat":{"description":"A wide-brimmed straw hat"}},"entityName":"Fennimore"}
+      }
+    },
+    "event": "Halvard boasts that he's carrying ten Silver Coins and offers to hand every one of them over to Petra to cover the toll. Meanwhile, Godfrey trades his Fishing Net to Ilsa for her Woolen Blanket, both glad to be rid of the wrong gear. Old Bramwell dozes near his Rusty Lantern, and Fennimore adjusts his Straw Hat, neither paying any attention to the toll dispute."
+  },
+  {
+    "id": "case_21",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "CombineItems: consume two owned items and add one caller-decided result item in their place",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 5,
+    "initial": {
+      "entities": {
+        "Bracken": {
+          "entityType": "player",
+          "inventory": {
+            "Flint Shard": {"description":"A jagged shard of flint good for striking sparks"},
+            "Dry Tinder": {"description":"A bundle of dry kindling"}
+          },
+          "entityName": "Bracken"
+        },
+        "Sable": {
+          "entityType": "player",
+          "inventory": {"Copper Pin":{"description":"A small copper pin, bent slightly"}},
+          "entityName": "Sable"
+        },
+        "Ivo": {
+          "entityType": "player",
+          "inventory": {"Wax Seal":{"description":"A wax seal stamped with a faded crest"}},
+          "entityName": "Ivo"
+        },
+        "Old Ferris": {"entityType":"npc","inventory":{"Birdcage":{"description":"An empty wicker birdcage"}},"entityName":"Old Ferris"},
+        "Wenna": {"entityType":"player","inventory":{"Straw Basket":{"description":"A tightly woven straw basket"}},"entityName":"Wenna"},
+        "Grix": {
+          "entityType": "npc",
+          "inventory": {"Millstone":{"description":"A heavy stone used for grinding grain"}},
+          "entityName": "Grix"
+        },
+        "Petronella": {
+          "entityType": "player",
+          "inventory": {"Embroidery Hoop":{"description":"A wooden embroidery hoop with taut fabric"}},
+          "entityName": "Petronella"
+        }
+      }
+    },
+    "expected": {
+      "entities": {
+        "Bracken": {
+          "entityType": "player",
+          "inventory": {"Campfire Kit":{"description":"A compact kit for striking fire on the go"}},
+          "entityName": "Bracken"
+        },
+        "Sable": {
+          "entityType": "player",
+          "inventory": {"Wax Seal":{"description":"A wax seal stamped with a faded crest"}},
+          "entityName": "Sable"
+        },
+        "Ivo": {
+          "entityType": "player",
+          "inventory": {"Copper Pin":{"description":"A small copper pin, bent slightly"}},
+          "entityName": "Ivo"
+        },
+        "Old Ferris": {"entityType":"npc","inventory":{"Birdcage":{"description":"An empty wicker birdcage"}},"entityName":"Old Ferris"},
+        "Wenna": {"entityType":"player","inventory":{"Straw Basket":{"description":"A tightly woven straw basket"}},"entityName":"Wenna"},
+        "Grix": {
+          "entityType": "npc",
+          "inventory": {"Millstone":{"description":"A heavy stone used for grinding grain"}},
+          "entityName": "Grix"
+        },
+        "Petronella": {
+          "entityType": "player",
+          "inventory": {"Embroidery Hoop":{"description":"A wooden embroidery hoop with taut fabric"}},
+          "entityName": "Petronella"
+        }
+      }
+    },
+    "event": "Bracken has been carrying a Flint Shard and a bundle of Dry Tinder for ages; he finally strikes them together and binds the two into a single proper Campfire Kit he can use on the road, using up both raw materials in the process. Meanwhile, Sable and Ivo swap their trinkets: Sable's Copper Pin for Ivo's Wax Seal. Old Ferris dusts off his Birdcage, Wenna mends her Straw Basket, Grix turns his Millstone, and Petronella works quietly at her Embroidery Hoop, none of them part of either exchange."
+  },
+  {
+    "id": "case_22",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "UseItem: use one owned item without consuming it, so it stays in inventory, while a different owned item is used and consumed, so it's removed",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 3,
+    "initial": {
+      "entities": {
+        "Doran": {
+          "entityType": "player",
+          "inventory": {
+            "Iron Key": {"description":"A sturdy iron key, unlikely to ever wear out"},
+            "Field Ration": {"description":"A modest ration of dried food"}
+          },
+          "entityName": "Doran"
+        },
+        "Wexley": {
+          "entityType": "player",
+          "inventory": {"Tarnished Bell":{"description":"A small bell dulled with age"}},
+          "entityName": "Wexley"
+        },
+        "Priya": {"entityType":"player","inventory":{"Ink Vial":{"description":"A small vial of dark ink"}},"entityName":"Priya"},
+        "Old Bettany": {
+          "entityType": "npc",
+          "inventory": {"Rocking Horse":{"description":"A hand-carved wooden rocking horse"}},
+          "entityName": "Old Bettany"
+        },
+        "Cobb": {"entityType":"player","inventory":{"Fishing Reel":{"description":"A well-oiled fishing reel"}},"entityName":"Cobb"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Doran": {
+          "entityType": "player",
+          "inventory": {"Iron Key":{"description":"A sturdy iron key, unlikely to ever wear out"}},
+          "entityName": "Doran"
+        },
+        "Wexley": {"entityType":"player","inventory":{"Ink Vial":{"description":"A small vial of dark ink"}},"entityName":"Wexley"},
+        "Priya": {
+          "entityType": "player",
+          "inventory": {"Tarnished Bell":{"description":"A small bell dulled with age"}},
+          "entityName": "Priya"
+        },
+        "Old Bettany": {
+          "entityType": "npc",
+          "inventory": {"Rocking Horse":{"description":"A hand-carved wooden rocking horse"}},
+          "entityName": "Old Bettany"
+        },
+        "Cobb": {"entityType":"player","inventory":{"Fishing Reel":{"description":"A well-oiled fishing reel"}},"entityName":"Cobb"}
+      }
+    },
+    "event": "Doran fiddles with his sturdy Iron Key to unlock the old chest; it slides right back onto his belt afterward, no worse for wear. Famished from the climb, he then tears open his Field Ration and eats every last bit, leaving nothing behind. Meanwhile, Wexley and Priya finally trade the odds and ends they've been eyeing: Wexley's Tarnished Bell for Priya's Ink Vial. Old Bettany rocks quietly on her wooden horse, and Cobb tinkers with his Fishing Reel, neither one part of the exchange."
+  },
+  {
+    "id": "case_23",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "SetEntityField: relocate an entity by setting its location field directly, leaving inventory untouched",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 5,
+    "initial": {
+      "entities": {
+        "Old Rasmus": {
+          "entityType": "npc",
+          "inventory": {"Brass Spyglass":{"description":"A dented brass spyglass, still sharp"}},
+          "location": "Watchtower",
+          "entityName": "Old Rasmus"
+        },
+        "Denby": {
+          "entityType": "player",
+          "inventory": {"Leather Gloves":{"description":"A pair of sturdy leather gloves"}},
+          "entityName": "Denby"
+        },
+        "Marta": {
+          "entityType": "player",
+          "inventory": {"Tin Whistle":{"description":"A small tin whistle, slightly out of tune"}},
+          "entityName": "Marta"
+        },
+        "Yorick": {
+          "entityType": "npc",
+          "inventory": {"Fishing Spear":{"description":"A long spear tipped for fishing"}},
+          "entityName": "Yorick"
+        },
+        "Petra": {
+          "entityType": "player",
+          "inventory": {"Compass":{"description":"A brass compass with a cracked glass face"}},
+          "entityName": "Petra"
+        },
+        "Wick": {"entityType":"player","inventory":{"Canteen":{"description":"A dented metal canteen"}},"entityName":"Wick"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Old Rasmus": {
+          "entityType": "npc",
+          "inventory": {"Brass Spyglass":{"description":"A dented brass spyglass, still sharp"}},
+          "location": "Village Square",
+          "entityName": "Old Rasmus"
+        },
+        "Denby": {
+          "entityType": "player",
+          "inventory": {"Tin Whistle":{"description":"A small tin whistle, slightly out of tune"}},
+          "entityName": "Denby"
+        },
+        "Marta": {
+          "entityType": "player",
+          "inventory": {"Leather Gloves":{"description":"A pair of sturdy leather gloves"}},
+          "entityName": "Marta"
+        },
+        "Yorick": {
+          "entityType": "npc",
+          "inventory": {"Fishing Spear":{"description":"A long spear tipped for fishing"}},
+          "entityName": "Yorick"
+        },
+        "Petra": {
+          "entityType": "player",
+          "inventory": {"Compass":{"description":"A brass compass with a cracked glass face"}},
+          "entityName": "Petra"
+        },
+        "Wick": {"entityType":"player","inventory":{"Canteen":{"description":"A dented metal canteen"}},"entityName":"Wick"}
+      }
+    },
+    "event": "Old Rasmus abandons his post at the Watchtower and reports for duty at the Village Square instead, his Brass Spyglass still tucked under his arm the whole way. Meanwhile, Denby and Marta finally trade the trinkets they've been eyeing: Denby's Leather Gloves for Marta's Tin Whistle. Yorick keeps sharpening his Fishing Spear, Petra checks her cracked Compass, and Wick tops off his Canteen, none of them part of either exchange."
+  },
+  {
+    "id": "case_24",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "GetAllPlayers: list only player entities, excluding NPCs, using the player-only read tool",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 7,
+    "initial": {
+      "entities": {
+        "Talia": {"entityType":"player","inventory":{},"entityName":"Talia"},
+        "Bren": {"entityType":"player","inventory":{},"entityName":"Bren"},
+        "Corvin": {"entityType":"player","inventory":{},"entityName":"Corvin"},
+        "Old Sowerby": {"entityType":"npc","inventory":{"Tin Cup":{"description":"A small dented tin cup"}},"entityName":"Old Sowerby"},
+        "Nack": {
+          "entityType": "npc",
+          "inventory": {"Copper Bell":{"description":"A small brass-toned bell used to signal the wagon train"}},
+          "entityName": "Nack"
+        },
+        "Ffion": {"entityType":"npc","inventory":{"Broom":{"description":"A worn straw broom"}},"entityName":"Ffion"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Talia": {
+          "entityType": "player",
+          "inventory": {"Travel Permit":{"description":"A signed permit allowing passage across the border"}},
+          "entityName": "Talia"
+        },
+        "Bren": {
+          "entityType": "player",
+          "inventory": {"Travel Permit":{"description":"A signed permit allowing passage across the border"}},
+          "entityName": "Bren"
+        },
+        "Corvin": {
+          "entityType": "player",
+          "inventory": {"Travel Permit":{"description":"A signed permit allowing passage across the border"}},
+          "entityName": "Corvin"
+        },
+        "Old Sowerby": {
+          "entityType": "npc",
+          "inventory": {"Copper Bell":{"description":"A small brass-toned bell used to signal the wagon train"}},
+          "entityName": "Old Sowerby"
+        },
+        "Nack": {"entityType":"npc","inventory":{"Tin Cup":{"description":"A small dented tin cup"}},"entityName":"Nack"},
+        "Ffion": {"entityType":"npc","inventory":{"Broom":{"description":"A worn straw broom"}},"entityName":"Ffion"}
+      }
+    },
+    "event": "At the border checkpoint, the party finds a stack of Travel Permits in an unattended supply chest. Call GetAllPlayers to identify the true party members, then add one found Travel Permit to each returned player; do not look up or create a chest, scoutmaster, or other source entity. NPCs gathered at the checkpoint receive none. Meanwhile, off by the wagon, Old Sowerby and Nack trade their trinkets: Sowerby's Tin Cup for Nack's Copper Bell. Ffion just watches, part of neither exchange."
+  },
+  {
+    "id": "case_25",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "GetAllNPCs: identify every NPC recipient, then give each one a found Ward Charm while excluding players",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 3,
+    "initial": {
+      "entities": {
+        "Old Fenn": {"entityType":"npc","inventory":{},"entityName":"Old Fenn"},
+        "Mossy": {"entityType":"npc","inventory":{},"entityName":"Mossy"},
+        "Cindra": {"entityType":"npc","inventory":{},"entityName":"Cindra"},
+        "Joran": {
+          "entityType": "player",
+          "inventory": {"Lantern":{"description":"A brass lantern with a steady flame"}},
+          "entityName": "Joran"
+        },
+        "Petra": {"entityType":"player","inventory":{"Saddlebag":{"description":"A worn leather saddlebag"}},"entityName":"Petra"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Old Fenn": {
+          "entityType": "npc",
+          "inventory": {"Ward Charm":{"description":"A small charm meant to ward off bad luck"}},
+          "entityName": "Old Fenn"
+        },
+        "Mossy": {
+          "entityType": "npc",
+          "inventory": {"Ward Charm":{"description":"A small charm meant to ward off bad luck"}},
+          "entityName": "Mossy"
+        },
+        "Cindra": {
+          "entityType": "npc",
+          "inventory": {"Ward Charm":{"description":"A small charm meant to ward off bad luck"}},
+          "entityName": "Cindra"
+        },
+        "Joran": {
+          "entityType": "player",
+          "inventory": {"Lantern":{"description":"A brass lantern with a steady flame"}},
+          "entityName": "Joran"
+        },
+        "Petra": {"entityType":"player","inventory":{"Saddlebag":{"description":"A worn leather saddlebag"}},"entityName":"Petra"}
+      }
+    },
+    "event": "Back at the manor, the party finds three Ward Charms in an unattended supply chest. Call GetAllNPCs to identify every NPC currently in the managed world, then add one found Ward Charm to each NPC returned by that tool. Do not create or look up a chest, steward, or other source entity, and give no charms to players. Joran keeps his Lantern, and Petra keeps her Saddlebag; neither player receives a charm."
+  },
+  {
+    "id": "case_26",
+    "aiGenerated": true,
+    "complexity": "low",
+    "goal": "GetInventory: query an entity's full inventory by ID",
+    "category": "Function Use",
+    "expectedActionResult": "success",
+    "operationCount": 6,
+    "initial": {
+      "entities": {
+        "Bramwell": {
+          "entityType": "npc",
+          "inventory": {"Rusty Key":{"description":"A tarnished iron key"},"Chalk Stub":{"description":"A stub of white chalk"}},
+          "entityName": "Bramwell"
+        },
+        "Torvald": {"entityType":"player","inventory":{},"entityName":"Torvald"},
+        "Suki": {
+          "entityType": "player",
+          "inventory": {"Tin Whistle":{"description":"A small tin whistle, slightly out of tune"}},
+          "entityName": "Suki"
+        },
+        "Ander": {"entityType":"npc","inventory":{},"entityName":"Ander"},
+        "Petra": {"entityType":"npc","inventory":{"Lantern":{"description":"A brass lantern with a steady flame"}},"entityName":"Petra"},
+        "Marta": {"entityType":"player","inventory":{"Saddlebag":{"description":"A worn leather saddlebag"}},"entityName":"Marta"}
+      }
+    },
+    "expected": {
+      "entities": {
+        "Bramwell": {"entityType":"npc","inventory":{},"entityName":"Bramwell"},
+        "Torvald": {
+          "entityType": "player",
+          "inventory": {"Rusty Key":{"description":"A tarnished iron key"},"Chalk Stub":{"description":"A stub of white chalk"}},
+          "entityName": "Torvald"
+        },
+        "Suki": {"entityType":"player","inventory":{},"entityName":"Suki"},
+        "Ander": {
+          "entityType": "npc",
+          "inventory": {"Tin Whistle":{"description":"A small tin whistle, slightly out of tune"}},
+          "entityName": "Ander"
+        },
+        "Petra": {"entityType":"npc","inventory":{"Lantern":{"description":"A brass lantern with a steady flame"}},"entityName":"Petra"},
+        "Marta": {"entityType":"player","inventory":{"Saddlebag":{"description":"A worn leather saddlebag"}},"entityName":"Marta"}
+      }
+    },
+    "event": "Whatever Bramwell has been hoarding away in his battered satchel - the quartermaster doesn't even ask what it is - gets handed over item by item into Torvald's keeping, no questions asked. Off to the side, Suki decides she's done lugging her Tin Whistle around and passes it along to Ander instead. Petra keeps her lit Lantern close, and Marta doesn't let go of her Saddlebag."
+  }
+]

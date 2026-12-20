@@ -1,0 +1,40 @@
+{
+  "dndToolsVersion": 1,
+  "openai_tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "SearchLocalDndReference",
+        "description": "Search the local D&D reference catalogues for a named spell, magic item, equipment property, material component, charge, recharge, attunement, or transformation. Always pass ruleset 2024 first. Call before LookupDndReference. If 2024 has no usable result, the tool falls back to 2014 and returns resolvedRuleset. Named magical items such as Spell Scroll, Wand of Magic Missiles, Robe of Useful Items, and Pearl of Power use resourceType magic-items even when inventory type says scroll, wand, or clothing. This reads local data only and never changes inventory.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {"type": "string", "minLength": 1, "description": "Published name, exact index, partial name, or minor misspelling."},
+            "resourceType": {"type": "string", "enum": ["spells", "magic-items", "equipment", "rules", "rule-sections", "weapon-properties"], "description": "Reference category. Use magic-items for named magical items such as Spell Scroll or Wand of Magic Missiles."},
+            "ruleset": {"type": "string", "enum": ["2014", "2024"], "description": "Required preferred search year. Always pass 2024 first; use returned resolvedRuleset for the later lookup."},
+            "limit": {"type": "integer", "minimum": 1, "maximum": 20, "default": 5, "description": "Maximum candidates to return."}
+          },
+          "required": ["query", "ruleset"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "LookupDndReference",
+        "description": "Read a full local D&D reference entry using the exact index, resourceType, and resolved ruleset returned by SearchLocalDndReference. Call this before applying rule-dependent inventory changes. Read full mechanics for consumption, destruction, charges, transformations, and preservation. This reads local data only and never changes inventory.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "resourceType": {"type": "string", "enum": ["spells", "magic-items", "equipment", "rules", "rule-sections", "weapon-properties"]},
+            "index": {"type": "string", "minLength": 1, "description": "Exact index returned by SearchLocalDndReference."},
+            "ruleset": {"type": "string", "enum": ["2014", "2024"], "description": "Actual resolved source ruleset returned by SearchLocalDndReference."}
+          },
+          "required": ["resourceType", "index", "ruleset"],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

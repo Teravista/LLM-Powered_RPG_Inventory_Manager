@@ -1,0 +1,8 @@
+{
+  "id": "case_17",
+  "aiGenerated": true,
+  "complexity": "low",
+  "goal": "GetItemQuantity: learn an entity's exact tracked arrow count before giving away all but a stated few",
+  "expectedActionResult": "success",
+  "operationCount": 6
+}

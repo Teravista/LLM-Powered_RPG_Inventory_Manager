@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "Doran": {
+      "entityType": "player",
+      "inventory": {
+        "Iron Key": {"description":"A sturdy iron key, unlikely to ever wear out"},
+        "Field Ration": {"description":"A modest ration of dried food"}
+      },
+      "entityName": "Doran"
+    },
+    "Wexley": {
+      "entityType": "player",
+      "inventory": {"Tarnished Bell":{"description":"A small bell dulled with age"}},
+      "entityName": "Wexley"
+    },
+    "Priya": {"entityType":"player","inventory":{"Ink Vial":{"description":"A small vial of dark ink"}},"entityName":"Priya"},
+    "Old Bettany": {
+      "entityType": "npc",
+      "inventory": {"Rocking Horse":{"description":"A hand-carved wooden rocking horse"}},
+      "entityName": "Old Bettany"
+    },
+    "Cobb": {"entityType":"player","inventory":{"Fishing Reel":{"description":"A well-oiled fishing reel"}},"entityName":"Cobb"}
+  }
+}

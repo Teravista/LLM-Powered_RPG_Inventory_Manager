@@ -1,0 +1,220 @@
+{
+  "storageToolsVersion": 3,
+  "openai_tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "GetAllPlayers",
+        "description": "List every existing player ID. Call this before player-specific tools when an entity's type or exact ID is uncertain. An empty list means no players exist.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetAllNPCs",
+        "description": "List every existing NPC ID. Call this before NPC-specific tools when an entity's type or exact ID is uncertain. An empty list means no NPCs exist.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "AddEntity",
+        "description": "Create one explicitly introduced player or NPC with an empty inventory. Before calling, use GetAllPlayers and GetAllNPCs to confirm the exact ID does not already exist. Use only when the event clearly introduces a new entity; never create an entity merely because a lookup failed, an ID may be misspelled, or an item recipient is unknown. Returns a structured result with success, code, and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityType": {
+              "type": "string",
+              "enum": ["players", "NPCs"],
+              "description": "Exact destination collection: use 'players' for a player or 'NPCs' for an NPC."
+            },
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact ID of the explicitly introduced player or NPC."
+            }
+          },
+          "required": ["entityType", "entityId"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "RemoveEntity",
+        "description": "Permanently delete one existing player or NPC together with every item they hold. First confirm the exact entity type and ID. Use only when the event explicitly removes the entity from the managed world, such as permanent departure or death; never use for temporary absence, item removal, or error recovery. Returns a structured result with success, code, and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityType": {
+              "type": "string",
+              "enum": ["players", "NPCs"],
+              "description": "Exact source collection: use 'players' for a player or 'NPCs' for an NPC."
+            },
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact ID of the explicitly removed player or NPC."
+            }
+          },
+          "required": ["entityType", "entityId"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetPlayerInventory",
+        "description": "Return a structured result with success, code, message, and inventory for one player. An empty inventory with success true means the player exists; entity_not_found means the player does not exist. Pass only player_id; do not pass entityType.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "player_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact player ID returned by GetAllPlayers or established by the event and current state."
+            }
+          },
+          "required": ["player_id"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetNPCInventory",
+        "description": "Return a structured result with success, code, message, and inventory for one NPC. An empty inventory with success true means the NPC exists; entity_not_found means the NPC does not exist. Pass only npc_id; do not pass entityType.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "npc_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact NPC ID returned by GetAllNPCs or established by the event and current state."
+            }
+          },
+          "required": ["npc_id"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetItemDetails",
+        "description": "Return a structured result with success, code, message, and item for one exact owned item. Failure codes distinguish invalid input, unknown entity, and missing item. Use this to preserve existing item details during a transfer; do not invent replacement details when the source item already exists.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityType": {
+              "type": "string",
+              "enum": ["players", "NPCs"],
+              "description": "Exact owner collection: 'players' or 'NPCs'."
+            },
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact current owner ID."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact name of the item."
+            }
+          },
+          "required": ["entityType", "entityId", "itemName"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "AddItem",
+        "description": "Add one item to an existing player or NPC. This cannot create an entity. A same-name item already at the destination is overwritten, so inspect the destination first when overwrite is not explicitly intended. Before any multi-step event, verify every entity, source item, and other prerequisite before making mutations. For transfers, preserve the source item's exact name and description and call AddItem only as part of moving that existing item. Returns a structured result with success, code, and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityType": {
+              "type": "string",
+              "enum": ["players", "NPCs"],
+              "description": "Exact destination collection: 'players' or 'NPCs'."
+            },
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing destination entity ID."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact item name from the event or source inventory; preserve spelling and capitalization."
+            },
+            "itemDescription": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing description when moving an owned item; otherwise use only details supported by the event. Do not invent unsupported properties."
+            }
+          },
+          "required": ["entityType", "entityId", "itemName", "itemDescription"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "RemoveItem",
+        "description": "Remove one exact item from an existing player or NPC. Before any multi-step event, verify every entity, required item, destination, and other prerequisite before making mutations. For transfers, do not remove the source item until the complete transfer is known to be possible. Returns a structured result with success, code, and message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "entityType": {
+              "type": "string",
+              "enum": ["players", "NPCs"],
+              "description": "Exact current owner collection: 'players' or 'NPCs'."
+            },
+            "entityId": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Exact existing current owner ID."
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "The exact name of the item to remove."
+            }
+          },
+          "required": ["entityType", "entityId", "itemName"],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
